@@ -8,6 +8,7 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import GoldDivider from '@/components/ui/GoldDivider';
 import Button from '@/components/ui/Button';
 import { Link } from '@/i18n/navigation';
+import { truncateDescription } from '@/components/RichTextBody';
 
 const slugToImage: Record<string, { cdn: string; alt: string }> = {
   'tranh-chap-dan-su': IMAGES.practiceCivil,
@@ -84,7 +85,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       stats: [
         { value: '200+', label: 'Vụ việc dân sự đã giải quyết' },
         { value: '95%', label: 'Tỷ lệ thành công' },
-        { value: '15+', label: 'Năm kinh nghiệm' },
+        { value: '20+', label: 'Năm kinh nghiệm' },
         { value: '50 tỷ+', label: 'Giá trị tranh chấp lớn nhất' },
       ],
       whyChoose: [
@@ -120,7 +121,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       stats: [
         { value: '200+', label: 'Civil Cases Resolved' },
         { value: '95%', label: 'Success Rate' },
-        { value: '15+', label: 'Years of Experience' },
+        { value: '20+', label: 'Years of Experience' },
         { value: 'VND 50B+', label: 'Largest Dispute Value' },
       ],
       whyChoose: [
@@ -163,7 +164,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       ],
       whyChoose: [
         { title: 'Chuyên sâu pháp luật đất đai', description: 'Nắm vững toàn bộ hệ thống pháp luật đất đai qua các thời kỳ, từ trước 1975 đến Luật Đất đai 2024 mới nhất.' },
-        { title: 'Hiểu biết thực tiễn địa phương', description: 'Am hiểu sâu sắc thực tiễn quản lý đất đai tại TP. Hồ Chí Minh và các tỉnh Đông Nam Bộ, có quan hệ làm việc chuyên nghiệp với các cơ quan liên quan.' },
+        { title: 'Hiểu biết thực tiễn địa phương', description: 'Am hiểu sâu sắc thực tiễn quản lý đất đai tại Thành phố Hồ Chí Minh và các tỉnh Đông Nam Bộ, có quan hệ làm việc chuyên nghiệp với các cơ quan liên quan.' },
         { title: 'Khảo sát thực địa kỹ lưỡng', description: 'Luôn tiến hành khảo sát thực địa, đối chiếu hồ sơ địa chính gốc và bản đồ qua các thời kỳ để xây dựng chứng cứ vững chắc.' },
         { title: 'Kiên trì theo đuổi đến cùng', description: 'Cam kết đồng hành cùng khách hàng qua mọi giai đoạn tố tụng, từ hòa giải tại UBND đến giám đốc thẩm tại Tòa án Tối cao.' },
       ],
@@ -460,15 +461,17 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
         { title: 'Thi hành phán quyết hiệu quả', description: 'Hỗ trợ thi hành bản án và phán quyết trọng tài trong và ngoài nước.' },
       ],
       matters: [
-        { title: 'Tranh chấp hợp đồng cung cấp thiết bị trị giá 200 tỷ đồng', year: '2024', excerpt: 'Đại diện bên mua trong tranh chấp hợp đồng cung cấp thiết bị công nghiệp, thắng kiện tại VIAC.', slug: 'tranh-chap-thiet-bi-200-ty' },
-        { title: 'Tranh tụng thương mại quốc tế tại Tòa án TP. Hồ Chí Minh', year: '2023', excerpt: 'Đại diện doanh nghiệp FDI trong tranh chấp hợp đồng phân phối với đối tác Việt Nam.', slug: 'tranh-tung-thuong-mai-quoc-te' },
+        // No `slug`: these matters have no detail page yet — a slug here rendered
+        // a READ MORE link that 404'd (QA-VTH-040).
+        { title: 'Tranh chấp hợp đồng cung cấp thiết bị trị giá 200 tỷ đồng', year: '2024', excerpt: 'Đại diện bên mua trong tranh chấp hợp đồng cung cấp thiết bị công nghiệp, thắng kiện tại VIAC.' },
+        { title: 'Tranh tụng thương mại quốc tế tại Tòa án Thành phố Hồ Chí Minh', year: '2023', excerpt: 'Đại diện doanh nghiệp FDI trong tranh chấp hợp đồng phân phối với đối tác Việt Nam.' },
       ],
     },
     en: {
       title: 'Commercial Disputes',
       subtitle: 'Court Litigation & Commercial Arbitration',
       description: [
-        'Commercial dispute resolution is one of the most complex areas of Vietnamese law, requiring deep understanding of both commercial legislation and business practice. Attorney Vo Thien Hien has directly handled hundreds of commercial disputes with total values reaching billions of Vietnamese dong.',
+        'Commercial dispute resolution is one of the most complex areas of Vietnamese law, requiring deep understanding of both commercial legislation and business practice. Attorney Vo Thien Hien has directly handled hundreds of commercial disputes with total values reaching hundreds of billions of Vietnamese dong.',
         'Common commercial disputes include: sale of goods contracts, service agreements, shipping contracts, construction disputes, insurance claims, banking credit disputes, and shareholder/member disputes.',
         'For court litigation, Attorney Vo Thien Hien represents clients at all court levels from district courts to the Supreme People\'s Court. Proceedings follow the Code of Civil Procedure 2015 and the Commercial Law 2005, including mediation, first-instance trial, appeal, and cassation.',
         'For commercial arbitration, Attorney Vo Thien Hien has extensive experience at the Vietnam International Arbitration Centre (VIAC) and international arbitration institutions. Commercial arbitration offers key advantages: confidentiality, speed, finality of awards, and international enforcement under the New York Convention 1958.',
@@ -496,8 +499,8 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
         { title: 'Effective Enforcement', description: 'Supporting domestic and international enforcement of judgments and arbitral awards.' },
       ],
       matters: [
-        { title: 'Equipment supply contract dispute valued at VND 200 billion', year: '2024', excerpt: 'Represented the buyer in an industrial equipment supply contract dispute, winning at VIAC.', slug: 'equipment-supply-dispute-200b' },
-        { title: 'International commercial litigation at HCMC Court', year: '2023', excerpt: 'Represented an FDI enterprise in a distribution contract dispute with a Vietnamese partner.', slug: 'international-commercial-litigation' },
+        { title: 'Equipment supply contract dispute valued at VND 200 billion', year: '2024', excerpt: 'Represented the buyer in an industrial equipment supply contract dispute, winning at VIAC.' },
+        { title: 'International commercial litigation at HCMC Court', year: '2023', excerpt: 'Represented an FDI enterprise in a distribution contract dispute with a Vietnamese partner.' },
       ],
     },
   },
@@ -528,7 +531,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       stats: [
         { value: '80+', label: 'Vụ án hình sự đã bào chữa' },
         { value: '70%', label: 'Đạt kết quả giảm nhẹ hình phạt' },
-        { value: '15+', label: 'Năm kinh nghiệm bào chữa' },
+        { value: '20+', label: 'Năm kinh nghiệm bào chữa' },
         { value: '24/7', label: 'Sẵn sàng hỗ trợ khẩn cấp' },
       ],
       whyChoose: [
@@ -564,7 +567,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       stats: [
         { value: '80+', label: 'Criminal Cases Defended' },
         { value: '70%', label: 'Achieved Sentence Reduction' },
-        { value: '15+', label: 'Years of Defense Experience' },
+        { value: '20+', label: 'Years of Defense Experience' },
         { value: '24/7', label: 'Emergency Availability' },
       ],
       whyChoose: [
@@ -596,14 +599,14 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
         'Kháng cáo và giám đốc thẩm khi có căn cứ pháp lý rõ ràng',
       ],
       matters: [
-        { title: 'Kháng cáo thành công vụ tranh chấp hợp đồng 80 tỷ đồng', year: '2024', excerpt: 'Đại diện bị đơn kháng cáo bản án sơ thẩm, Tòa Phúc thẩm sửa bản án và chấp nhận toàn bộ yêu cầu kháng cáo.', slug: 'khang-cao-hop-dong-80-ty' },
+        { title: 'Kháng cáo thành công vụ tranh chấp hợp đồng 80 tỷ đồng', year: '2024', excerpt: 'Đại diện bị đơn kháng cáo bản án sơ thẩm, Tòa Phúc thẩm sửa bản án và chấp nhận toàn bộ yêu cầu kháng cáo.' },
         { title: 'Tranh tụng vụ án hành chính về thu hồi đất', year: '2023', excerpt: 'Đại diện người dân kiện quyết định hành chính, buộc cơ quan nhà nước phải điều chỉnh mức bồi thường giải phóng mặt bằng.' },
       ],
       stats: [
         { value: '300+', label: 'Vụ tranh tụng tại tòa' },
         { value: '88%', label: 'Tỷ lệ thắng kiện' },
         { value: '4', label: 'Cấp tòa đã tham gia' },
-        { value: '15+', label: 'Năm kinh nghiệm' },
+        { value: '20+', label: 'Năm kinh nghiệm' },
       ],
       whyChoose: [
         { title: 'Kinh nghiệm tranh tụng đa cấp', description: 'Đại diện khách hàng tại sơ thẩm, phúc thẩm, giám đốc thẩm và tái thẩm tại mọi cấp tòa án trên cả nước.' },
@@ -632,14 +635,14 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
         'Appeal and cassation when grounds are clear',
       ],
       matters: [
-        { title: 'Successful appeal in a VND 80 billion contract dispute', year: '2024', excerpt: 'Representing the defendant-appellant, the court of appeal reversed the first-instance judgment and granted all appellate claims.', slug: 'khang-cao-hop-dong-80-ty' },
+        { title: 'Successful appeal in a VND 80 billion contract dispute', year: '2024', excerpt: 'Representing the defendant-appellant, the court of appeal reversed the first-instance judgment and granted all appellate claims.' },
         { title: 'Administrative litigation on land acquisition', year: '2023', excerpt: 'Represented a landowner challenging an acquisition decision, forcing the authority to revise the compensation package.' },
       ],
       stats: [
         { value: '300+', label: 'Court Litigations' },
         { value: '88%', label: 'Win Rate' },
         { value: '4', label: 'Court Levels Represented' },
-        { value: '15+', label: 'Years of Advocacy' },
+        { value: '20+', label: 'Years of Advocacy' },
       ],
       whyChoose: [
         { title: 'Experience Across Court Levels', description: 'Representation at first-instance, appellate, cassation, and retrial proceedings at every court level nationwide.' },
@@ -670,7 +673,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
         'Theo đuổi thi hành phán quyết trong nước và quốc tế',
       ],
       matters: [
-        { title: 'Tranh chấp hợp đồng cung cấp thiết bị trị giá 200 tỷ đồng tại VIAC', year: '2024', excerpt: 'Đại diện bên mua trong tranh chấp hợp đồng cung cấp thiết bị công nghiệp, thắng kiện và thu hồi toàn bộ thiệt hại.', slug: 'tranh-chap-thiet-bi-200-ty' },
+        { title: 'Tranh chấp hợp đồng cung cấp thiết bị trị giá 200 tỷ đồng tại VIAC', year: '2024', excerpt: 'Đại diện bên mua trong tranh chấp hợp đồng cung cấp thiết bị công nghiệp, thắng kiện và thu hồi toàn bộ thiệt hại.' },
         { title: 'Trọng tài quốc tế ICC về hợp đồng phân phối độc quyền', year: '2023', excerpt: 'Đại diện doanh nghiệp Việt Nam trong vụ trọng tài ICC với giá trị tranh chấp 25 triệu USD, đạt được thỏa thuận có lợi.' },
       ],
       stats: [
@@ -706,7 +709,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
         'Pursuing domestic and cross-border award enforcement',
       ],
       matters: [
-        { title: 'VND 200 billion equipment supply dispute at VIAC', year: '2024', excerpt: 'Represented the buyer in an industrial-equipment supply dispute at VIAC; award granted with full damages recovery.', slug: 'tranh-chap-thiet-bi-200-ty' },
+        { title: 'VND 200 billion equipment supply dispute at VIAC', year: '2024', excerpt: 'Represented the buyer in an industrial-equipment supply dispute at VIAC; award granted with full damages recovery.' },
         { title: 'ICC arbitration on exclusive distribution contract', year: '2023', excerpt: 'Represented a Vietnamese enterprise in an ICC arbitration valued at USD 25 million; secured a favorable settlement mid-proceedings.' },
       ],
       stats: [
@@ -759,8 +762,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImage = slugToOg[canonicalSlug] || IMAGES.ogPractice.cdn;
 
   return {
-    title: `${content.title} | ${isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}`,
-    description: content.description[0],
+    // No brand suffix — the locale layout's title template appends it.
+    title: content.title,
+    // First paragraphs run 400+ chars; clamp to SERP length (QA-VTH-129/142).
+    description: truncateDescription(content.description[0]),
     alternates: {
       canonical: isVi ? `/vi/linh-vuc-hanh-nghe/${viSlug}` : `/en/practice-areas/${enSlug}`,
       languages: {
@@ -769,8 +774,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: `${content.title} | ${isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}`,
-      description: content.description[0],
+      title: content.title,
+      description: truncateDescription(content.description[0]),
       images: [
         {
           url: ogImage,

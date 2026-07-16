@@ -134,6 +134,14 @@ export default buildConfig({
     push: false,
     pool: {
       connectionString: process.env.DATABASE_URI || '',
+      // Small per-instance pool: on Vercel every serverless instance opens its
+      // own pool against the SHARED Supabase Authority session pooler, and the
+      // default (10) saturated it under trivial crawler load — public pages
+      // soft-404'd and /admin 500'd (QA-VTH-003/004/052). Fail fast instead of
+      // queueing forever when the pooler is briefly exhausted.
+      max: 2,
+      connectionTimeoutMillis: 10_000,
+      idleTimeoutMillis: 30_000,
     },
   }),
 

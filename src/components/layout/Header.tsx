@@ -41,7 +41,9 @@ export default function Header({ locale }: { locale: string }) {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
           scrolled
             ? 'bg-primary/95 backdrop-blur-md border-b border-accent/15'
-            : 'bg-transparent [text-shadow:0_1px_6px_rgba(0,0,0,0.55)]'
+            : // Top scrim instead of full transparency: keeps white nav labels
+              // legible over bright hero areas (sky in the portrait panel).
+              'bg-gradient-to-b from-primary/70 via-primary/35 to-transparent [text-shadow:0_1px_6px_rgba(0,0,0,0.55)]'
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -97,7 +99,7 @@ export default function Header({ locale }: { locale: string }) {
             </nav>
 
             {/* Right section: Language switcher + Mobile menu */}
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-5 ml-4 shrink-0">
               {/* Language Switcher */}
               <div className="flex items-center font-[family-name:var(--font-inter)] text-xs font-medium tracking-wider">
                 <button

@@ -23,7 +23,9 @@ export async function generateMetadata({ params }: Props) {
     title: { absolute: t('defaultTitle') },
     description: t('defaultDescription'),
     alternates: {
-      canonical: 'https://vothienhien.com',
+      // Per-locale canonical (the EN homepage previously canonicalized to the
+      // VI root, collapsing it out of the index — QA-VTH-055/117).
+      canonical: `https://vothienhien.com/${locale}`,
       languages: {
         vi: 'https://vothienhien.com/vi',
         en: 'https://vothienhien.com/en',
@@ -33,10 +35,18 @@ export async function generateMetadata({ params }: Props) {
     openGraph: {
       title: t('defaultTitle'),
       description: t('defaultDescription'),
-      url: 'https://vothienhien.com',
+      url: `https://vothienhien.com/${locale}`,
       siteName: 'Vo Thien Hien - Attorney at Law',
       locale: locale === 'vi' ? 'vi_VN' : 'en_US',
       type: 'website',
+      images: [
+        {
+          url: 'https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/og/og-default-a229973b.webp',
+          width: 1200,
+          height: 630,
+          alt: 'Võ Thiện Hiển — Apolo Lawyers',
+        },
+      ],
     },
   };
 }

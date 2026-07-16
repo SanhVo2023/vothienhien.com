@@ -21,12 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isVi = locale === 'vi';
 
   return {
-    title: isVi
-      ? 'Giới Thiệu Luật Sư Võ Thiện Hiển | Apolo Lawyers'
-      : 'Attorney Profile - Vo Thien Hien | Apolo Lawyers',
+    // No brand suffix — the locale layout's title template appends it.
+    title: isVi ? 'Giới Thiệu Luật Sư' : 'Attorney Profile',
     description: isVi
       ? 'Tìm hiểu về Luật sư Võ Thiện Hiển - Luật sư Điều hành tại Công ty Luật Apolo Lawyers. Hơn 20 năm kinh nghiệm trong tố tụng, trọng tài, giải quyết tranh chấp và tư vấn pháp lý tại Việt Nam.'
-      : 'Learn about Attorney Vo Thien Hien (Henry Vo) — Managing Partner at Apolo Lawyers. More than 20 years of legal practice in litigation, arbitration, dispute resolution and legal advisory in Vietnam.',
+      : 'Learn about Attorney Vo Thien Hien — Managing Partner at Apolo Lawyers. More than 20 years of legal practice in litigation, arbitration, dispute resolution and legal advisory in Vietnam.',
     alternates: {
       canonical: isVi ? '/vi/gioi-thieu-luat-su' : '/en/lawyer-profile',
       languages: {
@@ -90,9 +89,9 @@ export default async function LawyerProfilePage({ params }: Props) {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: 'Vo Thien Hien',
-      // VI alternate name is the Vietnamese diacritic form; EN exposes the
-      // English nickname per the 17/05/2026 client review.
-      alternateName: isVi ? 'Võ Thiện Hiển' : 'Henry Vo',
+      // Canonical name only. Per owner decision (Option A, 2026-07-13) the
+      // "Henry Vo" nickname is dropped ecosystem-wide — always "Vo Thien Hien".
+      alternateName: isVi ? 'Võ Thiện Hiển' : 'Vo Thien Hien',
       jobTitle: isVi ? 'Luật sư Điều hành' : 'Managing Partner',
       worksFor: {
         '@type': 'LegalService',
@@ -219,7 +218,7 @@ export default async function LawyerProfilePage({ params }: Props) {
                 {isVi ? (
                   <>
                     <p>
-                      Luật sư Võ Thiện Hiển, tên tiếng Anh là Henry Vo, là luật sư Việt Nam có hơn 20 năm kinh nghiệm hành nghề trong lĩnh vực tố tụng, trọng tài, giải quyết tranh chấp và tư vấn pháp lý tại Việt Nam. Từ năm 2018, ông giữ vai trò Luật sư Điều hành tại Apolo Lawyers, phụ trách định hướng chuyên môn và trực tiếp tham gia xử lý các vụ việc có yếu tố trong nước và nước ngoài.
+                      Luật sư Võ Thiện Hiển là luật sư Việt Nam có hơn 20 năm kinh nghiệm hành nghề trong lĩnh vực tố tụng, trọng tài, giải quyết tranh chấp và tư vấn pháp lý tại Việt Nam. Từ năm 2018, ông giữ vai trò Luật sư Điều hành tại Apolo Lawyers, phụ trách định hướng chuyên môn và trực tiếp tham gia xử lý các vụ việc có yếu tố trong nước và nước ngoài.
                     </p>
                     <p>
                       Trong quá trình hành nghề, Luật sư Võ Thiện Hiển đã tham gia hơn 500 vụ việc tại Tòa án, hơn 100 vụ việc trọng tài và hơn 300 hồ sơ tư vấn, hỗ trợ giải quyết tranh chấp. Kinh nghiệm thực tiễn này giúp ông tiếp cận vụ việc từ nhiều góc độ, bao gồm pháp lý, chứng cứ, thủ tục, đàm phán và khả năng thi hành kết quả giải quyết tranh chấp.
@@ -237,7 +236,7 @@ export default async function LawyerProfilePage({ params }: Props) {
                 ) : (
                   <>
                     <p>
-                      Attorney Vo Thien Hien, also known as Henry Vo, is a Vietnamese attorney with more than 20 years of legal practice experience in litigation, arbitration, dispute resolution and legal advisory work in Vietnam. Since 2018, he has served as the Managing Partner of Apolo Lawyers, overseeing professional direction and directly handling matters involving both domestic and foreign elements.
+                      Attorney Vo Thien Hien is a Vietnamese attorney with more than 20 years of legal practice experience in litigation, arbitration, dispute resolution and legal advisory work in Vietnam. Since 2018, he has served as the Managing Partner of Apolo Lawyers, overseeing professional direction and directly handling matters involving both domestic and foreign elements.
                     </p>
                     <p>
                       Throughout his legal career, Attorney Vo Thien Hien has been involved in more than 500 court cases, more than 100 arbitration matters and more than 300 advisory and dispute resolution matters. This practical experience allows him to approach each matter from multiple perspectives, including legal analysis, evidence, procedure, negotiation and the enforceability of dispute resolution outcomes.
@@ -301,7 +300,9 @@ export default async function LawyerProfilePage({ params }: Props) {
                   {/* Content */}
                   <ScrollReveal className={`ml-12 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:pl-16'}`}>
                     <span className="font-[family-name:var(--font-inter)] text-lg font-semibold text-accent">{item.year}</span>
-                    <h3 className="mt-1 font-heading text-xl font-semibold text-primary">{item.title}</h3>
+                    {/* text-balance: avoids single-word orphan lines that split
+                        compound words like "pháp / luật" (QA-VTH-155). */}
+                    <h3 className="mt-1 font-heading text-xl font-semibold text-primary text-balance">{item.title}</h3>
                     <p className="mt-2 text-text-secondary">{item.description}</p>
                   </ScrollReveal>
                 </div>

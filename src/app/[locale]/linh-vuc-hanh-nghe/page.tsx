@@ -16,9 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isVi = locale === 'vi';
 
   return {
-    title: isVi
-      ? 'Lĩnh Vực Hành Nghề | Luật sư Võ Thiện Hiển'
-      : 'Practice Areas | Attorney Vo Thien Hien',
+    // No brand suffix — the locale layout's title template appends it.
+    title: isVi ? 'Lĩnh Vực Hành Nghề' : 'Practice Areas',
     description: isVi
       ? 'Các lĩnh vực hành nghề chính của Luật sư Võ Thiện Hiển: tranh chấp dân sự, đất đai, hôn nhân gia đình, doanh nghiệp, lao động và hình sự.'
       : 'Key practice areas of Attorney Vo Thien Hien: civil disputes, land disputes, family law, corporate law, labor disputes, and criminal defense.',

@@ -15,9 +15,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isVi = locale === 'vi';
 
   return {
-    title: isVi
-      ? 'Quan Điểm Nghề Luật | Luật sư Võ Thiện Hiển'
-      : 'Professional Perspective | Attorney Vo Thien Hien',
+    // No brand suffix — the locale layout's title template appends it.
+    title: isVi ? 'Quan Điểm Nghề Luật' : 'Professional Perspective',
     description: isVi
       ? 'Những suy ngẫm và quan điểm của Luật sư Võ Thiện Hiển về nghề luật sư, đạo đức nghề nghiệp và hệ thống pháp luật Việt Nam.'
       : 'Reflections and perspectives from Attorney Vo Thien Hien on the legal profession, ethics, and Vietnam\'s legal system.',
@@ -40,7 +39,9 @@ const perspectiveThumbnails = [
   { src: IMAGES.perspectiveThought.cdn, alt: IMAGES.perspectiveThought.alt },
   { src: IMAGES.sectionClientMeeting.cdn, alt: IMAGES.sectionClientMeeting.alt },
   { src: IMAGES.sectionTeamDiscussion.cdn, alt: IMAGES.sectionTeamDiscussion.alt },
-  { src: IMAGES.bgSpeaking.cdn, alt: IMAGES.bgSpeaking.alt },
+  // Distinct from the page hero (bgSpeaking) — the 4th card previously
+  // duplicated the hero image on the same screen (QA-VTH-065/156).
+  { src: IMAGES.sectionConsultation.cdn, alt: IMAGES.sectionConsultation.alt },
 ];
 
 const perspectives = {

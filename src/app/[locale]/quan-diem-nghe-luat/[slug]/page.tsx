@@ -175,7 +175,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const heroImage = slugImageMap[canonical] || { src: IMAGES.perspectiveThought.cdn, alt: IMAGES.perspectiveThought.alt };
 
   return {
-    title: `${content.title} | ${isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}`,
+    // No brand suffix — the locale layout's title template appends it.
+    title: content.title,
     description: content.content[0].substring(0, 160),
     alternates: {
       canonical: isVi

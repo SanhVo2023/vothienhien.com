@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     template: '%s | Võ Thiện Hiển — Apolo Lawyers',
   },
   description:
-    'Luật sư Võ Thiện Hiển (Vo Thien Hien) - Managing Partner tại Apolo Lawyers. Chuyên gia tranh tụng, tư vấn pháp lý doanh nghiệp và giải quyết tranh chấp tại TP. Hồ Chí Minh.',
+    'Luật sư Võ Thiện Hiển (Vo Thien Hien) - Managing Partner tại Apolo Lawyers. Chuyên gia tranh tụng, tư vấn pháp lý doanh nghiệp và giải quyết tranh chấp tại Thành phố Hồ Chí Minh.',
   applicationName: 'Võ Thiện Hiển — Apolo Lawyers',
   authors: [{ name: 'Vo Thien Hien' }],
   creator: 'Apolo Lawyers',
   publisher: 'Apolo Lawyers',
   keywords: [
-    'Võ Thiện Hiển', 'Vo Thien Hien', 'Henry Vo', 'luật sư Apolo Lawyers',
+    'Võ Thiện Hiển', 'Vo Thien Hien', 'luật sư Apolo Lawyers',
     'luật sư tranh tụng', 'trọng tài thương mại', 'giải quyết tranh chấp',
     'attorney Vietnam', 'litigation lawyer Vietnam', 'arbitration', 'Apolo Lawyers',
   ],

@@ -231,7 +231,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const heroImage = getAreaImage(content.areaSlug);
 
   return {
-    title: `${content.title} | ${isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}`,
+    // No brand suffix — the locale layout's title template appends it.
+    title: content.title,
     description: content.challenge.substring(0, 160),
     alternates: {
       canonical: isVi

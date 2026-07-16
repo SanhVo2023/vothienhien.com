@@ -158,11 +158,12 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
                 <p className="font-[family-name:var(--font-inter)] text-white/80">
                   {isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-white/55">
+                {/* No middot separator: when the email wrapped to its own line the
+                    dot dangled orphaned at the end of the phone line. */}
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-white/55">
                   <a href={`tel:${PERSONAL_CONTACT.phoneE164}`} className="transition-colors hover:text-accent">
                     {personalPhone}
                   </a>
-                  <span className="text-white/20">·</span>
                   <a href={`mailto:${PERSONAL_CONTACT.email}`} className="break-words transition-colors hover:text-accent">
                     {PERSONAL_CONTACT.email}
                   </a>
@@ -309,7 +310,9 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
       <div className="gold-divider mx-6 lg:mx-8" />
       <div className="mx-auto max-w-7xl px-6 py-6 lg:px-8">
         <p className="text-center font-[family-name:var(--font-inter)] text-xs tracking-wider text-white/30">
-          {data?.copyright?.trim() || (
+          {/* Normalize CMS value: strip any stray space before punctuation
+              ("… bảo lưu ." was live via the footer global). */}
+          {data?.copyright?.trim().replace(/\s+([.,])/g, '$1') || (
             <>
               {tFooter('copyright')} &copy; {new Date().getFullYear()} Vo Thien Hien.{' '}
               {tFooter('allRightsReserved')}.

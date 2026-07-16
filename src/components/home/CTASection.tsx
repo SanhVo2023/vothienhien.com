@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
+import { Link } from '@/i18n/navigation';
 import { IMAGES } from '@/lib/images';
 import Button from '@/components/ui/Button';
 import ParallaxSection from '@/components/motion/ParallaxSection';
@@ -69,11 +70,14 @@ export default async function CTASection() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-            <MagneticButton>
-              <Button variant="primary" size="lg" href="/lien-he" className="btn-shimmer">
-                {t('contact')}
-              </Button>
-            </MagneticButton>
+            {/* Locale-aware Link (raw href="/lien-he" 404s without the /vi | /en prefix) */}
+            <Link href="/lien-he">
+              <MagneticButton>
+                <Button variant="primary" size="lg" className="btn-shimmer">
+                  {t('contact')}
+                </Button>
+              </MagneticButton>
+            </Link>
             <div className="whatsapp-pulse relative z-10">
               <Button
                 variant="outline"

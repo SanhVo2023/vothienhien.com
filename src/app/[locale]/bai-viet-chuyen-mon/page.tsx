@@ -27,9 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isVi = locale === 'vi';
 
   return {
-    title: isVi
-      ? 'Bài Viết Chuyên Môn | Luật sư Võ Thiện Hiển'
-      : 'Legal Insights | Attorney Vo Thien Hien',
+    // No brand suffix here — the locale layout's title template appends it
+    // (the old suffix produced a doubled name in every <title>).
+    title: isVi ? 'Bài Viết Chuyên Môn' : 'Legal Insights',
     description: isVi
       ? 'Các bài viết phân tích pháp luật, hướng dẫn pháp lý và bình luận chuyên môn của Luật sư Võ Thiện Hiển.'
       : 'Legal analysis articles, legal guides, and professional commentary by Attorney Vo Thien Hien.',
@@ -47,13 +47,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // Fallback rotation used only when a slug-specific image isn't found in IMAGES.
+// All six entries are DISTINCT so no two cards inside one visible grid row of
+// six share a thumbnail (QA-VTH-059/066: land-dispute appeared twice per grid).
 const articleThumbnails = [
   { src: IMAGES.articleLandDispute.cdn, alt: IMAGES.articleLandDispute.alt },
   { src: IMAGES.articleCorporateLaw.cdn, alt: IMAGES.articleCorporateLaw.alt },
   { src: IMAGES.articleLaborRights.cdn, alt: IMAGES.articleLaborRights.alt },
-  { src: IMAGES.articleLandDispute.cdn, alt: IMAGES.articleLandDispute.alt },
+  { src: IMAGES.articleForeignInvestment.cdn, alt: IMAGES.articleForeignInvestment.alt },
   { src: IMAGES.articleDivorceInternational.cdn, alt: IMAGES.articleDivorceInternational.alt },
-  { src: IMAGES.articleCorporateLaw.cdn, alt: IMAGES.articleCorporateLaw.alt },
+  { src: IMAGES.articleCriminalDefense.cdn, alt: IMAGES.articleCriminalDefense.alt },
 ];
 
 // Per-slug image lookup — `IMAGES['article' + PascalCase(slug)]`, populated by
@@ -214,12 +216,17 @@ async function fetchCmsPublications(locale: 'vi' | 'en'): Promise<ListArticle[]>
   // Source of truth for the 58 imported SEO articles. Hardcoded `publications`
   // above holds the 6 hand-tuned sample articles whose full body lives inline
   // in [slug]/page.tsx — they're kept and merged ahead of CMS results.
+  //
+  // EN requests disable Payload's locale fallback so Vietnamese-only articles
+  // are EXCLUDED from the English listing instead of appearing untranslated
+  // under English chrome (QA-VTH-016/030/038).
   const candidates = [process.env.NEXT_PUBLIC_SITE_URL, 'http://localhost:3000', 'http://localhost:3001'].filter(Boolean) as string[];
+  const fallbackParam = locale === 'en' ? '&fallback-locale=none' : '';
   for (const base of candidates) {
     try {
       // depth=1 so the related `featuredImage` upload is populated (with its url).
       const res = await fetch(
-        `${base}/api/publications?limit=100&depth=1&locale=${locale}&sort=-publishedDate`,
+        `${base}/api/publications?limit=100&depth=1&locale=${locale}${fallbackParam}&sort=-publishedDate`,
         { next: { revalidate: 3600 }, signal: AbortSignal.timeout(6000) },
       );
       if (!res.ok) continue;
@@ -239,7 +246,10 @@ async function fetchCmsPublications(locale: 'vi' | 'en'): Promise<ListArticle[]>
       // try next base URL
     }
   }
-  return [];
+  // Every base failed (typically pooler exhaustion, QA-VTH-003/004): fail the
+  // request with a 500 instead of silently rendering an article-less listing —
+  // a 500 is never indexed, a wrongly-empty page can be.
+  throw new Error('publications listing: CMS unreachable on all base URLs');
 }
 
 export default async function PublicationsPage({ params, searchParams }: Props) {
@@ -321,7 +331,7 @@ export default async function PublicationsPage({ params, searchParams }: Props) 
       {/* Category Tabs — server-side filter via ?cat=<slug>. */}
       <section className="bg-background border-b border-border-gold/20">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="flex gap-8 overflow-x-auto py-4">
+          <div className="flex gap-8 overflow-x-auto py-4 no-scrollbar">
             <Link
               href="/bai-viet-chuyen-mon"
               className={`text-sm uppercase tracking-wider font-medium pb-2 border-b-2 whitespace-nowrap transition-colors ${

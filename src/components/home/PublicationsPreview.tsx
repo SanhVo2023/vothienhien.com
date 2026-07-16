@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
@@ -29,15 +29,25 @@ const articleImages = [
   IMAGES.articleLaborRights,
 ];
 
+// Teaser cards mirror the three newest hand-tuned sample articles in
+// [slug]/page.tsx — title/category/date in messages MUST stay in sync with the
+// slug's real record (QA-VTH-029: cards previously linked to unrelated slugs).
+const TEASER_SLUGS = [
+  { vi: 'phan-tich-luat-dat-dai-2024', en: 'analysis-land-law-2024' },
+  { vi: 'huong-dan-thanh-lap-doanh-nghiep', en: 'guide-business-formation-vietnam' },
+  { vi: 'quyen-loi-nguoi-lao-dong-nghi-viec', en: 'employee-rights-termination' },
+] as const;
+
 export default function PublicationsPreview() {
   const t = useTranslations('publications');
   const ts = useTranslations('sections');
   const tc = useTranslations('common');
+  const locale = useLocale() === 'en' ? 'en' : 'vi';
 
   const articles = [
-    { category: t('category1'), title: t('title1'), excerpt: t('excerpt1'), date: t('date1'), slug: 'phan-tich-luat-dat-dai-2024' },
-    { category: t('category2'), title: t('title2'), excerpt: t('excerpt2'), date: t('date2'), slug: 'huong-dan-thanh-lap-doanh-nghiep' },
-    { category: t('category3'), title: t('title3'), excerpt: t('excerpt3'), date: t('date3'), slug: 'quyen-loi-nguoi-lao-dong-nghi-viec' },
+    { category: t('category1'), title: t('title1'), excerpt: t('excerpt1'), date: t('date1'), slug: TEASER_SLUGS[0][locale] },
+    { category: t('category2'), title: t('title2'), excerpt: t('excerpt2'), date: t('date2'), slug: TEASER_SLUGS[1][locale] },
+    { category: t('category3'), title: t('title3'), excerpt: t('excerpt3'), date: t('date3'), slug: TEASER_SLUGS[2][locale] },
   ];
 
   return (

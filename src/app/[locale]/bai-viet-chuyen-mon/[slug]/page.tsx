@@ -1,8 +1,14 @@
 import { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import JsonLd from '@/components/JsonLd';
+import RichTextBody, {
+  type LexicalContent,
+  lexicalFirstParagraph,
+  lexicalPlainText,
+  truncateDescription,
+} from '@/components/RichTextBody';
 import GoldDivider from '@/components/ui/GoldDivider';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { Link } from '@/i18n/navigation';
@@ -12,6 +18,11 @@ import { SHORT_NAME_VN, SHORT_NAME_EN, parentBrandUrl } from '@/lib/address';
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
 };
+
+// ISR: render once per hour instead of per-request, so article pages don't
+// open a DB round-trip on every hit (shared pooler saturates — QA-VTH-003/004)
+// and a transient fetch failure serves the last good page instead of a 404.
+export const revalidate = 3600;
 
 interface ArticleData {
   title: string;
@@ -295,16 +306,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let title: string;
   let description: string;
   let cmsImage: string | undefined;
+  let enAvailable = true;
   if (hardcoded) {
     const c = isVi ? hardcoded.vi : hardcoded.en;
     title = c.title;
-    description = (c.content[0] ?? '').slice(0, 160);
+    description = truncateDescription(c.content[0] ?? '');
   } else {
-    const cms = await fetchCmsArticle(slug, localeKey);
-    if (!cms) return { title: 'Not Found' };
+    const doc = await fetchCmsDoc(slug); // throws on CMS outage → 500, not 404
+    const cms = doc && docToArticle(doc, localeKey);
+    if (!cms) notFound();
     title = cms.title;
-    description = (cms.content[0] ?? '').slice(0, 160);
+    description = cms.description;
     cmsImage = cms.image;
+    enAvailable = Boolean(doc?.title?.en?.trim());
   }
 
   // Prefer the CMS featuredImage for the OG image; fall back to the images.ts map.
@@ -313,7 +327,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : slugImageMap[canonical] || getArticleImage(slug);
 
   return {
-    title: `${title} | ${isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}`,
+    // No brand suffix — the locale layout's title template appends it (the old
+    // per-page suffix doubled the name in every article <title>).
+    title,
     description,
     alternates: {
       canonical: isVi
@@ -321,7 +337,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         : `/en/legal-insights/${viToEn[canonical] || slug}`,
       languages: {
         vi: `/vi/bai-viet-chuyen-mon/${canonical}`,
-        en: `/en/legal-insights/${viToEn[canonical] || slug}`,
+        // The /en URL 301s to the VI article when no EN translation exists —
+        // never advertise it via hreflang in that case.
+        ...(enAvailable ? { en: `/en/legal-insights/${viToEn[canonical] || slug}` } : {}),
         'x-default': `/vi/bai-viet-chuyen-mon/${canonical}`,
       },
     },
@@ -341,29 +359,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Walk a Lexical JSON tree and flatten it into an ordered array of
-// paragraph-as-string entries so the existing renderer below stays untouched.
-// Headings, blockquotes, list items and table cells are surfaced as paragraphs
-// in source order; richer formatting (lists, headings, links) will be wired
-// up in a follow-up that swaps in @payloadcms/richtext-lexical/react RichText.
-type LexicalNode = { type?: string; text?: string; children?: LexicalNode[]; root?: LexicalNode };
-function flattenParagraph(node: LexicalNode): string {
-  if (!node) return '';
-  if (typeof node.text === 'string') return node.text;
-  return (node.children ?? []).map(flattenParagraph).join('');
-}
-function lexicalToParagraphs(content: { root?: LexicalNode } | null | undefined): string[] {
-  if (!content?.root?.children) return [];
-  const out: string[] = [];
-  for (const child of content.root.children) {
-    const text = flattenParagraph(child).trim();
-    if (text) out.push(text);
-  }
-  return out;
-}
-
-type CmsArticle = { title: string; category: string; date: string; content: string[]; relatedSlugs: string[]; image?: string };
-
 const CATEGORY_LABELS_DETAIL: Record<string, { vi: string; en: string }> = {
   analysis: { vi: 'Phân tích', en: 'Analysis' },
   guide: { vi: 'Hướng dẫn', en: 'Guide' },
@@ -371,42 +366,92 @@ const CATEGORY_LABELS_DETAIL: Record<string, { vi: string; en: string }> = {
   'case-study': { vi: 'Nghiên cứu vụ việc', en: 'Case Study' },
 };
 
-async function fetchCmsArticle(slug: string, locale: 'vi' | 'en'): Promise<CmsArticle | null> {
+// One fetch with locale=all: gives every locale's title/content/excerpt so we
+// can (a) tell "untranslated in EN" apart from "does not exist" and (b) reuse
+// the other locale's body without a second round-trip.
+type LocalizedField<T> = Partial<Record<'vi' | 'en', T>> | undefined;
+type CmsDoc = {
+  title?: LocalizedField<string>;
+  content?: LocalizedField<LexicalContent>;
+  excerpt?: LocalizedField<string>;
+  category?: string;
+  publishedDate?: string;
+  featuredImage?: { url?: string };
+};
+
+function formatArticleDate(isoDate: string | undefined, locale: 'vi' | 'en'): string {
+  if (!isoDate) return '';
+  const d = new Date(isoDate);
+  if (Number.isNaN(d.getTime())) return '';
+  return locale === 'vi'
+    ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`
+    : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+// Returns the raw doc, null when the slug genuinely has no published document,
+// and THROWS when the CMS could not be reached at all — a transient pooler
+// failure must surface as a 500 (never indexed), not a soft-404 for a live
+// article (QA-VTH-003).
+async function fetchCmsDoc(slug: string): Promise<CmsDoc | null> {
   const candidates = [process.env.NEXT_PUBLIC_SITE_URL, 'http://localhost:3000', 'http://localhost:3001'].filter(Boolean) as string[];
   for (const base of candidates) {
     try {
       const res = await fetch(
-        `${base}/api/publications?where[slug][equals]=${encodeURIComponent(slug)}&limit=1&depth=1&locale=${locale}`,
+        `${base}/api/publications?where[slug][equals]=${encodeURIComponent(slug)}&limit=1&depth=1&locale=all`,
         { next: { revalidate: 3600 }, signal: AbortSignal.timeout(6000) },
       );
       if (!res.ok) continue;
       const data = await res.json();
-      const doc = data?.docs?.[0];
-      if (!doc) return null;
-      const title = (doc.title ?? '').trim();
-      if (!title) return null;
-      const isoDate = doc.publishedDate as string | undefined;
-      const dateStr = isoDate
-        ? locale === 'vi'
-          ? (() => {
-              const d = new Date(isoDate);
-              return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-            })()
-          : new Date(isoDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-        : '';
-      return {
-        title,
-        category: CATEGORY_LABELS_DETAIL[doc.category ?? 'analysis']?.[locale] ?? (doc.category ?? ''),
-        date: dateStr,
-        content: lexicalToParagraphs(doc.content),
-        relatedSlugs: [],
-        image: doc.featuredImage?.url,
-      };
+      return (data?.docs?.[0] as CmsDoc | undefined) ?? null;
     } catch {
       // try next base URL
     }
   }
-  return null;
+  throw new Error(`publication "${slug}": CMS unreachable on all base URLs`);
+}
+
+type CmsArticle = {
+  title: string;
+  category: string;
+  date: string;
+  /** Structured Lexical body (rendered by RichTextBody). */
+  body: LexicalContent;
+  description: string;
+  image?: string;
+  /** Set when the requested locale had no body and the other locale's was used. */
+  bodyFallbackLocale: 'vi' | 'en' | null;
+  /** True when the requested locale has no translation at all (title missing). */
+  untranslated: boolean;
+};
+
+function pickLocalized<T>(field: LocalizedField<T>, locale: 'vi' | 'en'): { value: T | undefined; from: 'vi' | 'en' | null } {
+  const primary = field?.[locale];
+  if (primary !== undefined && primary !== null && primary !== '') return { value: primary, from: locale };
+  const other: 'vi' | 'en' = locale === 'vi' ? 'en' : 'vi';
+  const fallback = field?.[other];
+  if (fallback !== undefined && fallback !== null && fallback !== '') return { value: fallback, from: other };
+  return { value: undefined, from: null };
+}
+
+function docToArticle(doc: CmsDoc, locale: 'vi' | 'en'): CmsArticle | null {
+  const title = pickLocalized(doc.title, locale);
+  if (!title.value?.trim()) return null;
+  const body = pickLocalized(doc.content, locale);
+  const excerpt = pickLocalized(doc.excerpt, locale);
+  const bodyText = body.value ? lexicalPlainText(body.value.root).trim() : '';
+  const description = truncateDescription(
+    excerpt.value?.trim() || lexicalFirstParagraph(body.value, title.value) || bodyText,
+  );
+  return {
+    title: title.value.trim(),
+    category: CATEGORY_LABELS_DETAIL[doc.category ?? 'analysis']?.[locale] ?? (doc.category ?? ''),
+    date: formatArticleDate(doc.publishedDate, locale),
+    body: bodyText ? body.value : undefined,
+    description,
+    image: doc.featuredImage?.url,
+    bodyFallbackLocale: bodyText && body.from !== locale ? body.from : null,
+    untranslated: title.from !== locale,
+  };
 }
 
 export default async function PublicationDetailPage({ params }: Props) {
@@ -420,28 +465,41 @@ export default async function PublicationDetailPage({ params }: Props) {
   const hardcoded = articlesData[canonical];
 
   // Source order: hand-tuned hardcoded data first, CMS as fallback.
-  // For CMS articles, fall back to the other locale's body when the
-  // requested-locale body is empty (e.g. VI title translated but body not yet).
-  let content: CmsArticle;
+  type PageArticle = {
+    title: string;
+    category: string;
+    date: string;
+    /** Hardcoded sample bodies (plain paragraphs). */
+    paragraphs?: string[];
+    /** CMS Lexical body, rendered structured via RichTextBody. */
+    body?: LexicalContent;
+    image?: string;
+    relatedSlugs: string[];
+  };
+
+  let content: PageArticle;
   let bodyFallbackLocale: 'vi' | 'en' | null = null;
   if (hardcoded) {
     const c = isVi ? hardcoded.vi : hardcoded.en;
-    content = { title: c.title, category: c.category, date: c.date, content: c.content, relatedSlugs: c.relatedSlugs };
+    content = { title: c.title, category: c.category, date: c.date, paragraphs: c.content, relatedSlugs: c.relatedSlugs };
   } else {
-    const primary = await fetchCmsArticle(slug, localeKey);
-    if (!primary) notFound();
-    if (primary.content.length === 0) {
-      const otherLocale: 'vi' | 'en' = localeKey === 'vi' ? 'en' : 'vi';
-      const other = await fetchCmsArticle(slug, otherLocale);
-      if (other && other.content.length > 0) {
-        content = { ...primary, content: other.content };
-        bodyFallbackLocale = otherLocale;
-      } else {
-        content = primary;
-      }
-    } else {
-      content = primary;
+    const doc = await fetchCmsDoc(slug); // throws on CMS outage → 500, not 404
+    const cms = doc && docToArticle(doc, localeKey);
+    if (!cms) notFound();
+    // Vietnamese-only articles must not be served under the English locale
+    // with lang="en" (QA-VTH-016/030/038): 301 them to the VI URL instead.
+    if (!isVi && cms.untranslated) {
+      permanentRedirect(`/vi/bai-viet-chuyen-mon/${slug}`);
     }
+    content = {
+      title: cms.title,
+      category: cms.category,
+      date: cms.date,
+      body: cms.body,
+      image: cms.image,
+      relatedSlugs: [],
+    };
+    bodyFallbackLocale = cms.bodyFallbackLocale;
   }
 
   // Prefer the editor-managed CMS featuredImage; fall back to the images.ts map.
@@ -507,9 +565,11 @@ export default async function PublicationDetailPage({ params }: Props) {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-primary/75 via-primary/65 to-primary/85" />
         <div className="relative max-w-3xl mx-auto px-6 text-center">
+          {/* w-fit + mx-auto keeps this on its own centered line so the category
+              badge below never collides with the link text (QA-VTH-077/091). */}
           <Link
             href="/bai-viet-chuyen-mon"
-            className="inline-flex items-center gap-2 text-accent text-sm uppercase tracking-wider mb-8 hover:text-accent-secondary transition-colors"
+            className="flex w-fit mx-auto items-center gap-2 text-accent text-sm uppercase tracking-wider mb-8 hover:text-accent-secondary transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
@@ -570,12 +630,14 @@ export default async function PublicationDetailPage({ params }: Props) {
                 : 'Vietnamese full-body translation is in progress. The English text is shown below for reference.'}
             </div>
           )}
-          <div className="prose prose-lg max-w-none">
-            {content.content.map((paragraph, i) => (
-              <p key={i} className="text-text-secondary leading-relaxed mb-6">
-                {paragraph}
-              </p>
-            ))}
+          <div className="article-body max-w-none">
+            {content.body ? (
+              <RichTextBody content={content.body} title={content.title} />
+            ) : (
+              (content.paragraphs ?? []).map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))
+            )}
           </div>
 
           {/* Share buttons placeholder */}

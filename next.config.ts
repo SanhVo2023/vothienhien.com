@@ -34,6 +34,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // The homepage CTA shipped an unlocalized /lien-he for a while (QA-VTH-001):
+    // 301 the bare paths to the VI locale so any indexed/bookmarked copies land
+    // on the real contact page instead of a 404.
+    return [
+      { source: '/lien-he', destination: '/vi/lien-he', permanent: true },
+      { source: '/contact', destination: '/en/contact', permanent: true },
+    ];
+  },
   async rewrites() {
     // Serve the internal staff guide at /admin/help while the actual page lives
     // OUTSIDE the Payload route group (so it never depends on Payload init / DB).

@@ -16,9 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isVi = locale === 'vi';
 
   return {
-    title: isVi
-      ? 'Vụ Việc Tiêu Biểu | Luật sư Võ Thiện Hiển'
-      : 'Representative Experience | Attorney Vo Thien Hien',
+    // No brand suffix — the locale layout's title template appends it.
+    title: isVi ? 'Vụ Việc Tiêu Biểu' : 'Representative Experience',
     description: isVi
       ? 'Các vụ việc tiêu biểu đã được Luật sư Võ Thiện Hiển xử lý thành công trong các lĩnh vực dân sự, đất đai, doanh nghiệp và hình sự.'
       : 'Notable matters successfully handled by Attorney Vo Thien Hien across civil, land, corporate, and criminal law.',
@@ -50,7 +49,15 @@ const areaImageMap: Record<string, { src: string; alt: string }> = {
   'Family': { src: IMAGES.practiceFamily.cdn, alt: IMAGES.practiceFamily.alt },
 };
 
-function getAreaImage(area: string) {
+// Per-slug overrides so two cases sharing a practice area (both land matters)
+// don't show the identical thumbnail in one grid (QA-VTH-157).
+const matterSlugImageMap: Record<string, { src: string; alt: string }> = {
+  'khieu-nai-boi-thuong-giai-phong-mat-bang': { src: IMAGES.articleLandDispute.cdn, alt: IMAGES.articleLandDispute.alt },
+  'land-clearance-compensation-complaint': { src: IMAGES.articleLandDispute.cdn, alt: IMAGES.articleLandDispute.alt },
+};
+
+function getAreaImage(area: string, slug?: string) {
+  if (slug && matterSlugImageMap[slug]) return matterSlugImageMap[slug];
   return areaImageMap[area] || { src: IMAGES.practiceCivil.cdn, alt: IMAGES.practiceCivil.alt };
 }
 
@@ -86,7 +93,9 @@ const matters = {
     },
     {
       slug: 'ly-hon-phan-chia-tai-san-30-ty',
-      year: '2022',
+      // 2023 per the matter detail page + the hon-nhan-gia-dinh practice page
+      // (the 2022 here contradicted both — QA-VTH-147).
+      year: '2023',
       title: 'Ly hôn và phân chia tài sản chung 30 tỷ đồng',
       area: 'Gia đình',
       excerpt: 'Đại diện khách hàng trong vụ ly hôn phức tạp với tài sản chung lớn, thành công bảo vệ quyền lợi tài sản và quyền nuôi con.',
@@ -130,7 +139,7 @@ const matters = {
     },
     {
       slug: 'divorce-property-division-30b',
-      year: '2022',
+      year: '2023',
       title: 'Divorce and VND 30 billion marital property division',
       area: 'Family',
       excerpt: 'Represented client in complex divorce proceedings with substantial marital assets, successfully protecting property rights and child custody.',
@@ -200,7 +209,7 @@ export default async function RepresentativeMattersPage({ params }: Props) {
         <div className="max-w-5xl mx-auto px-6">
           <div className="space-y-6">
             {mattersList.map((matter) => {
-              const areaImg = getAreaImage(matter.area);
+              const areaImg = getAreaImage(matter.area, matter.slug);
               return (
                 <Link
                   key={matter.slug}

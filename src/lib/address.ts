@@ -27,7 +27,7 @@ export function protectAddress(address: string): string {
 
 // ─── Company name ──────────────────────────────────────────────────────────
 export const COMPANY_NAME_VN =
-  'Công ty Luật Apolo Lawyers, thuộc Đoàn Luật sư TP. Hồ Chí Minh, trực thuộc Liên đoàn Luật sư Việt Nam';
+  'Công ty Luật Apolo Lawyers, thuộc Đoàn Luật sư Thành phố Hồ Chí Minh, trực thuộc Liên đoàn Luật sư Việt Nam';
 export const COMPANY_NAME_EN =
   'APOLO LAWYERS - Solicitors & Litigators, a law practice organization belonging to the Ho Chi Minh City Bar Association, under the Vietnam Bar Federation';
 
@@ -114,7 +114,7 @@ export function parentBrandUrl(locale: string): string {
 export const POSTAL_ADDRESS = {
   vi: {
     streetAddress: '108 Trần Đình Xu',
-    addressLocality: 'Phường Cầu Ông Lãnh, TP. Hồ Chí Minh',
+    addressLocality: 'Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh',
     addressCountry: 'VN',
   },
   en: {

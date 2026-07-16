@@ -20,7 +20,7 @@
     "casesHandled": "500",
     "casesHandledLabel": "Vụ Việc Đã Thụ Lý",
     "jurisdictions": "3",
-    "jurisdictionsLabel": "Khu Vực Pháp Lý"
+    "jurisdictionsLabel": "Phương Thức Giải Quyết Tranh Chấp"
   },
   "sections": {
     "practiceAreas": "Lĩnh Vực Hành Nghề",
@@ -51,18 +51,18 @@
     "viewAll": "Xem Tất Cả Lĩnh Vực"
   },
   "publications": {
-    "category1": "Pháp Luật Doanh Nghiệp",
-    "title1": "Những Thay Đổi Quan Trọng Trong Luật Doanh Nghiệp 2024",
-    "excerpt1": "Phân tích các điểm mới đáng chú ý trong Luật Doanh Nghiệp sửa đổi và tác động đến hoạt động kinh doanh.",
-    "date1": "15 Tháng 3, 2026",
-    "category2": "Đất Đai & Bất Động Sản",
-    "title2": "Giải Quyết Tranh Chấp Đất Đai: Hướng Dẫn Thực Tiễn",
-    "excerpt2": "Hướng dẫn chi tiết quy trình giải quyết tranh chấp đất đai từ hòa giải đến khởi kiện tại tòa án.",
-    "date2": "28 Tháng 2, 2026",
-    "category3": "Đầu Tư Nước Ngoài",
-    "title3": "Hướng Dẫn Đầu Tư Tại Việt Nam Cho Nhà Đầu Tư Nước Ngoài",
-    "excerpt3": "Tổng quan về khung pháp lý, ưu đãi đầu tư và các bước thành lập doanh nghiệp có vốn nước ngoài.",
-    "date3": "10 Tháng 2, 2026",
+    "category1": "Phân Tích",
+    "title1": "Phân tích những điểm mới của Luật Đất đai 2024",
+    "excerpt1": "Luật Đất đai 2024 có nhiều thay đổi quan trọng ảnh hưởng trực tiếp đến quyền sử dụng đất của người dân và doanh nghiệp. Bài viết phân tích các điểm mới nổi bật và tác động thực tiễn.",
+    "date1": "15 Tháng 3, 2024",
+    "category2": "Hướng Dẫn",
+    "title2": "Hướng dẫn thủ tục thành lập doanh nghiệp tại Việt Nam 2024",
+    "excerpt2": "Hướng dẫn chi tiết các bước thành lập doanh nghiệp tại Việt Nam, bao gồm lựa chọn loại hình, hồ sơ cần thiết và các lưu ý pháp lý quan trọng.",
+    "date2": "28 Tháng 2, 2024",
+    "category3": "Phân Tích",
+    "title3": "Quyền lợi của người lao động khi bị đơn phương chấm dứt hợp đồng",
+    "excerpt3": "Phân tích quyền lợi mà người lao động được hưởng khi bị người sử dụng lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật.",
+    "date3": "10 Tháng 1, 2024",
     "viewAll": "Xem Tất Cả Bài Viết"
   },
   "testimonials": {
@@ -72,13 +72,13 @@
         "quote": "Khi đối tác đơn phương vi phạm hợp đồng phân phối, Luật sư Võ Thiện Hiển đã đại diện chúng tôi tại trọng tài thương mại một cách vững vàng và rõ ràng. Chưa đầy tám tháng, chúng tôi thu hồi gần như toàn bộ giá trị hợp đồng.",
         "author": "Nguyễn Thị Mai Phương",
         "initials": "MP",
-        "role": "Giám đốc, công ty phân phối nhỏ tại Quận Bình Thạnh"
+        "role": "Giám đốc, công ty phân phối nhỏ tại Bình Thạnh, Thành phố Hồ Chí Minh"
       },
       {
         "quote": "Vụ ly hôn của tôi có tranh chấp tài sản và quyền nuôi con phức tạp. Luật sư Hiển giải thích từng bước một cách bình tĩnh, đàm phán rất khéo và giúp gia đình tôi đi đến thỏa thuận mà không phải ra tòa.",
         "author": "Trần Văn Đạt",
         "initials": "TĐ",
-        "role": "Kỹ sư phần mềm, Quận 7"
+        "role": "Kỹ sư phần mềm, Thành phố Hồ Chí Minh"
       },
       {
         "quote": "Gia đình tôi đã tranh chấp ranh giới đất với hàng xóm nhiều năm không giải quyết được. Luật sư Hiển đã làm việc với Văn phòng Đăng ký đất đai, chuẩn bị hồ sơ chỉn chu và đại diện chúng tôi hòa giải thành công tại UBND xã.",
@@ -90,13 +90,13 @@
         "quote": "Một nhân viên cũ khởi kiện đòi bồi thường rất lớn, trong khi chúng tôi đã làm đúng quy định. Luật sư Hiển rà soát toàn bộ hồ sơ lao động, xây dựng lập luận chặt chẽ và bảo vệ thành công công ty tôi tại tòa án.",
         "author": "Phạm Quốc Bảo",
         "initials": "QB",
-        "role": "Chủ cửa hàng nội thất, Quận 1"
+        "role": "Chủ cửa hàng nội thất, Thành phố Hồ Chí Minh"
       },
       {
         "quote": "Tôi mua căn hộ chung cư đầu tiên và rất lo về thủ tục. Luật sư Hiển đã kiểm tra kỹ hợp đồng mua bán của chủ đầu tư, cảnh báo hai điều khoản rủi ro và đàm phán để chỉnh lại trước khi tôi ký. Tôi an tâm hẳn.",
         "author": "Vũ Thị Lan",
         "initials": "VL",
-        "role": "Người mua nhà lần đầu, Quận 2"
+        "role": "Người mua nhà lần đầu, Thành phố Hồ Chí Minh"
       }
     ]
   },
@@ -146,5 +146,11 @@
   "meta": {
     "defaultTitle": "Luật sư Võ Thiện Hiển - Luật sư Điều hành | Apolo Lawyers",
     "defaultDescription": "Luật sư Võ Thiện Hiển - Luật sư Điều hành tại Công ty Luật Apolo Lawyers. Chuyên tư vấn pháp luật dân sự, đất đai, doanh nghiệp và tranh tụng."
+  },
+  "notFound": {
+    "label": "404",
+    "title": "Không tìm thấy trang",
+    "description": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
+    "returnHome": "Về trang chủ"
   }
 }

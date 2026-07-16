@@ -52,18 +52,18 @@
     "viewAll": "View All Practice Areas"
   },
   "publications": {
-    "category1": "Corporate Law",
-    "title1": "Key Changes in Vietnam's Enterprise Law 2024",
-    "excerpt1": "Analysis of notable amendments in the revised Enterprise Law and their impact on business operations.",
-    "date1": "March 15, 2026",
-    "category2": "Land & Real Estate",
-    "title2": "Resolving Land Disputes: A Practical Guide",
-    "excerpt2": "A detailed guide on the land dispute resolution process from mediation to court litigation.",
-    "date2": "February 28, 2026",
-    "category3": "Foreign Investment",
-    "title3": "Guide to Investing in Vietnam for Foreign Investors",
-    "excerpt3": "An overview of the legal framework, investment incentives, and steps to establish a foreign-invested enterprise.",
-    "date3": "February 10, 2026",
+    "category1": "Analysis",
+    "title1": "Analysis of Key Changes in Vietnam Land Law 2024",
+    "excerpt1": "The 2024 Land Law introduces significant changes directly affecting land use rights of citizens and businesses. This article analyzes notable amendments and their practical impact.",
+    "date1": "March 15, 2024",
+    "category2": "Guide",
+    "title2": "Guide to Business Formation in Vietnam 2024",
+    "excerpt2": "Detailed guide on steps for business formation in Vietnam, including entity type selection, required documents, and important legal considerations.",
+    "date2": "February 28, 2024",
+    "category3": "Analysis",
+    "title3": "Employee Rights Upon Unlawful Contract Termination",
+    "excerpt3": "Analysis of employee entitlements when employers unlawfully unilaterally terminate employment contracts under Vietnamese labor law.",
+    "date3": "January 10, 2024",
     "viewAll": "View All Publications"
   },
   "testimonials": {
@@ -147,5 +147,11 @@
   "meta": {
     "defaultTitle": "Vo Thien Hien - Managing Partner | Apolo Lawyers",
     "defaultDescription": "Vo Thien Hien - Managing Partner at Apolo Lawyers LLC. Specializing in civil law, land & real estate, corporate advisory, and litigation in Vietnam."
+  },
+  "notFound": {
+    "label": "404",
+    "title": "Page Not Found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "returnHome": "Return Home"
   }
 }
