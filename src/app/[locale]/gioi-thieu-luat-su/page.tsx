@@ -91,7 +91,7 @@ export default async function LawyerProfilePage({ params }: Props) {
       name: 'Vo Thien Hien',
       // Canonical name only. Per owner decision (Option A, 2026-07-13) the
       // "Henry Vo" nickname is dropped ecosystem-wide — always "Vo Thien Hien".
-      alternateName: isVi ? 'Võ Thiện Hiển' : 'Vo Thien Hien',
+      alternateName: 'Võ Thiện Hiển',
       jobTitle: isVi ? 'Luật sư Điều hành' : 'Managing Partner',
       worksFor: {
         '@type': 'LegalService',
@@ -281,7 +281,7 @@ export default async function LawyerProfilePage({ params }: Props) {
       {/* ───────────────────────── Timeline ───────────────────────── */}
       <section className="bg-background py-20 md:py-28">
         <div className="mx-auto max-w-4xl px-6">
-          <SectionHeading subtitle={isVi ? 'Quá trình' : 'Milestones'} title={t('profile.timeline')} />
+          <SectionHeading subtitle={isVi ? 'Quá trình' : 'Experience'} title={t('profile.timeline')} />
           <div className="relative mt-16">
             {/* Vertical line */}
             <div className="absolute left-4 top-0 bottom-0 w-px bg-border-gold md:left-1/2 md:-translate-x-px" />

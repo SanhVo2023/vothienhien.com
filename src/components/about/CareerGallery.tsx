@@ -33,7 +33,11 @@ type Moment = {
 // size, well-spaced, clearly visible at a glance, no photos with other people).
 // Uniform grid — every tile the same size; no mosaic spans.
 const MOMENTS: Moment[] = [
-  { id: 1, image: '/images/legacy/hien-contract-review-2a1dde5a.webp', vi: 'Rà soát hợp đồng thương mại', en: 'Reviewing a Commercial Contract', pos: 'center 30%' },
+  // 23/12/2026: tile 1 was an AI image (hien-contract-review) with an "APOLO
+  // LAWYERS" wall sign and a generator watermark. Replaced by his real photo
+  // outside a courthouse (career/16). career/08 was tried first, but it is the
+  // same court session as tile 3 and sat beside it.
+  { id: 1, image: '/images/career/16.webp', vi: 'Trước trụ sở Tòa án', en: 'Outside the Courthouse', pos: 'center 62%' },
   { id: 2, image: '/images/career/07.webp', vi: 'Trung tâm Trọng tài Quốc tế Việt Nam (VIAC)', en: 'Vietnam International Arbitration Centre (VIAC)', pos: 'center 30%' },
   { id: 3, image: '/images/legacy/hien-court-luxury-c98ac5fd.webp', vi: 'Tại phiên tòa', en: 'At a Court Hearing', pos: 'center 32%' },
   { id: 4, image: '/images/career/12.webp', vi: 'Diễn đàn M&A Việt Nam', en: 'Vietnam M&A Forum', pos: 'center 26%' },

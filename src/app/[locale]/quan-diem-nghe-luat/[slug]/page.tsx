@@ -46,7 +46,7 @@ const perspectivesData: Record<string, { vi: PerspectiveData; en: PerspectiveDat
       title: 'Professional ethics - the foundation of legal practice',
       date: '02/20/2024',
       content: [
-        'In my 15+ year journey in legal practice, I\'ve witnessed many changes in the profession. But one thing remains constant: the value of professional ethics. This is the foundation that every lawyer must build and protect throughout their career.',
+        'In more than 20 years of legal practice, I\'ve witnessed many changes in the profession. But one thing remains constant: the value of professional ethics. This is the foundation that every lawyer must build and protect throughout their career.',
         'Professional ethics is not merely about complying with codes of conduct issued by the Bar Federation. It is also each lawyer\'s personal commitment to honesty, integrity, and fairness in every action.',
         'I believe a truly great lawyer is one who places clients\' legitimate interests first, but never violates the law or ethics to achieve objectives. This boundary is sometimes very thin, and only those with strong moral courage can navigate it.',
         'In many matters, I have declined to represent clients who wanted me to use improper methods. While this may have cost me some clients, it has helped me build lasting credibility and trust from the community and colleagues.',
@@ -360,8 +360,8 @@ export default async function PerspectiveDetailPage({ params }: Props) {
               </p>
               <p className="text-text-secondary text-sm mt-3 leading-relaxed">
                 {isVi
-                  ? 'Hơn 20 năm kinh nghiệm hành nghề luật sư. Chuyên tư vấn dân sự, đất đai, doanh nghiệp và tranh tụng tại các cấp tòa án. Luật sư Hiển đã xử lý thành công hàng trăm vụ việc trong nhiều lĩnh vực pháp lý khác nhau.'
-                  : 'Over 20 years of legal practice experience. Specializing in civil, land, corporate advisory, and litigation at all court levels. Attorney Vo Thien Hien has successfully handled hundreds of matters across diverse legal domains.'}
+                  ? 'Hơn 20 năm kinh nghiệm hành nghề luật sư. Chuyên tư vấn dân sự, đất đai, doanh nghiệp và tranh tụng tại các cấp tòa án. Luật sư Võ Thiện Hiển đã tham gia hơn 500 vụ việc tại Tòa án, hơn 100 vụ việc trọng tài và hơn 300 hồ sơ tư vấn, hỗ trợ giải quyết tranh chấp.'
+                  : 'Over 20 years of legal practice experience. Specializing in civil, land, corporate advisory, and litigation at all court levels. Attorney Vo Thien Hien has been involved in more than 500 court cases, more than 100 arbitration matters and more than 300 advisory and dispute resolution matters.'}
               </p>
             </div>
           </div>

@@ -207,7 +207,7 @@ const articlesData: Record<string, { vi: ArticleData; en: ArticleData }> = {
       content: [
         'Ly hôn thuận tình là trường hợp vợ chồng cùng đồng ý ly hôn và đã thỏa thuận được với nhau về phân chia tài sản, quyền nuôi con và các vấn đề liên quan. Đây là hình thức ly hôn đơn giản và nhanh chóng nhất.',
         'Hồ sơ ly hôn thuận tình bao gồm: Đơn yêu cầu công nhận thuận tình ly hôn, Giấy đăng ký kết hôn (bản chính), CMND/CCCD của cả hai bên, Sổ hộ khẩu, Giấy khai sinh của con (nếu có), Thỏa thuận phân chia tài sản và nuôi con.',
-        'Thủ tục: Nộp hồ sơ tại Tòa án nhân dân cấp huyện nơi vợ hoặc chồng cư trú. Trong thời hạn 15 ngày, Tòa án sẽ thụ lý vụ án. Sau đó, Tòa án sẽ tiến hành hòa giải. Nếu hòa giải không thành và hai bên vẫn đồng ý ly hôn, Tòa sẽ mở phiên họp công nhận thuận tình ly hôn.',
+        'Thủ tục: Nộp hồ sơ tại Tòa án nhân dân khu vực nơi vợ hoặc chồng cư trú. Trong thời hạn 15 ngày, Tòa án sẽ thụ lý vụ án. Sau đó, Tòa án sẽ tiến hành hòa giải. Nếu hòa giải không thành và hai bên vẫn đồng ý ly hôn, Tòa sẽ mở phiên họp công nhận thuận tình ly hôn.',
         'Thời gian giải quyết: Thông thường từ 1-3 tháng. Án phí ly hôn thuận tình là 300.000 đồng.',
         'Lưu ý: Mặc dù là ly hôn thuận tình, các bên nên cân nhắc kỹ các thỏa thuận về tài sản và quyền nuôi con để tránh tranh chấp sau này. Tư vấn với luật sư trước khi ký là điều nên làm.',
         'Trong trường hợp có con chung dưới 36 tháng tuổi, quyền nuôi con thường được giao cho mẹ trừ khi mẹ không đủ điều kiện chăm sóc. Quyền thăm nom của bên còn lại cần được quy định rõ ràng trong thỏa thuận.',
@@ -221,7 +221,7 @@ const articlesData: Record<string, { vi: ArticleData; en: ArticleData }> = {
       content: [
         'Consensual divorce is when both spouses agree to divorce and have reached agreements on asset division, child custody, and related matters. This is the simplest and fastest form of divorce.',
         'Consensual divorce documents include: Application for recognition of consensual divorce, Marriage Registration Certificate (original), ID cards of both parties, Household Registration Book, Children\'s birth certificates (if applicable), and Asset division and custody agreement.',
-        'Procedure: Submit documents at the District People\'s Court where either spouse resides. Within 15 days, the Court will accept the case. The Court then conducts mediation. If mediation fails and both parties still agree to divorce, the Court holds a session to recognize the consensual divorce.',
+        'Procedure: Submit documents at the Regional People\'s Court where either spouse resides. Within 15 days, the Court will accept the case. The Court then conducts mediation. If mediation fails and both parties still agree to divorce, the Court holds a session to recognize the consensual divorce.',
         'Processing time: Typically 1-3 months. The court fee for consensual divorce is VND 300,000.',
         'Note: Even in consensual divorce, parties should carefully consider asset and custody agreements to avoid future disputes. Consulting with an attorney before signing is advisable.',
         'In cases involving children under 36 months of age, custody is generally granted to the mother unless she is unable to provide adequate care. Visitation rights for the non-custodial parent should be clearly stipulated in the agreement.',
@@ -683,8 +683,8 @@ export default async function PublicationDetailPage({ params }: Props) {
               </p>
               <p className="text-text-secondary text-sm mt-3 leading-relaxed">
                 {isVi
-                  ? 'Bài viết được biên soạn bởi Ban biên tập Jurion & Partners — gồm các luật sư cộng sự và chuyên gia nội dung, được Luật sư Điều hành Võ Thiện Hiển thẩm định nội dung pháp lý trước khi xuất bản.'
-                  : 'Authored by the Jurion & Partners Editorial Team — senior associates and content specialists — with legal content reviewed by Managing Partner Vo Thien Hien before publication.'}
+                  ? 'Bài viết được biên soạn bởi Ban biên tập Jurion & Partners — gồm các luật sư cộng sự và chuyên gia nội dung, được Luật sư Điều hành Võ Thiện Hiển thẩm định nội dung pháp lý trước khi đăng tải.'
+                  : 'Authored by the Jurion & Partners Editorial Team — senior associates and content specialists — with legal content reviewed by Managing Partner Vo Thien Hien before it is posted.'}
               </p>
             </div>
           </div>

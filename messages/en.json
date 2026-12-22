@@ -21,7 +21,7 @@
     "casesHandled": "500",
     "casesHandledLabel": "Cases Handled",
     "jurisdictions": "3",
-    "jurisdictionsLabel": "Jurisdictions"
+    "jurisdictionsLabel": "Dispute Resolution Methods"
   },
   "sections": {
     "practiceAreas": "Practice Areas",
@@ -141,8 +141,8 @@
     "share": "Share"
   },
   "profile": {
-    "timeline": "Career Timeline",
-    "memberships": "Memberships"
+    "timeline": "Professional Milestones",
+    "memberships": "Organizational Memberships"
   },
   "meta": {
     "defaultTitle": "Vo Thien Hien - Managing Partner | Jurion & Partners",
