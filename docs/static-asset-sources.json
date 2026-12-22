@@ -1,0 +1,849 @@
+{
+  "domain": "vothienhien.com",
+  "recoveredAt": "2026-10-20T03:59:29.873Z",
+  "items": [
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/accent-gold-stroke-4de2a341.webp",
+      "path": "/images/legacy/accent-gold-stroke-4de2a341.webp",
+      "bytes": 23770,
+      "sha256": "3ae131c6575510c9d873275815ec8c4db8b2fd86f4cb2c3c7bde0878ef3bf9ea",
+      "decodedWidth": 800,
+      "decodedHeight": 447
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-banking-finance-regulations-vietnam-foreign-investors-10cf1a48.webp",
+      "path": "/images/legacy/article-banking-finance-regulations-vietnam-foreign-investors-10cf1a48.webp",
+      "bytes": 83360,
+      "sha256": "f554b3198c273ee1bfd61a401ba82b2448783b5a0d14c2898d9ef3a577dee5dd",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-bao-hiem-xa-hoi-mot-lan-dieu-kien-thu-tuc-6bc9dbce.webp",
+      "path": "/images/legacy/article-bao-hiem-xa-hoi-mot-lan-dieu-kien-thu-tuc-6bc9dbce.webp",
+      "bytes": 80904,
+      "sha256": "5af19497c776ea699f9c2e89577fe2ba08d475971d9fc0f19cb5cd32a021d7b0",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-bao-ho-nhan-hieu-tai-viet-nam-dang-ky-bao-ve-5a1e56c5.webp",
+      "path": "/images/legacy/article-bao-ho-nhan-hieu-tai-viet-nam-dang-ky-bao-ve-5a1e56c5.webp",
+      "bytes": 66110,
+      "sha256": "b13774bd06507b3964f154cea3ba7397ea79e0a6e82cba7a3b385fb6db0a6bb9",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-boi-thuong-tai-nan-giao-thong-quy-dinh-thuc-tien-1f1e7df9.webp",
+      "path": "/images/legacy/article-boi-thuong-tai-nan-giao-thong-quy-dinh-thuc-tien-1f1e7df9.webp",
+      "bytes": 77932,
+      "sha256": "f36a9f0028c736430f55bee00d47c036f3759d7b63b7dbdbb872d1d172b23245",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-boi-thuong-thiet-hai-ngoai-hop-dong-quyen-loi-va-cach-bao-ve-180f28e6.webp",
+      "path": "/images/legacy/article-boi-thuong-thiet-hai-ngoai-hop-dong-quyen-loi-va-cach-bao-ve-180f28e6.webp",
+      "bytes": 59784,
+      "sha256": "44d8830e31dae83a6e5d3c9fd24cdf4de661eadbbf56a80e569046f0dead961d",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-buying-property-vietnam-foreigner-legal-rights-restrictions-process-8ef0659c.webp",
+      "path": "/images/legacy/article-buying-property-vietnam-foreigner-legal-rights-restrictions-process-8ef0659c.webp",
+      "bytes": 60170,
+      "sha256": "26bc972aa64e9c2c630ba7797d2b7bc21f699fd238157cca1bb798dc1f78b811",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/article-commercial-arbitration-d880f072.webp",
+      "path": "/images/legacy/article-commercial-arbitration-d880f072.webp",
+      "bytes": 112220,
+      "sha256": "a17e339629809a25aa71b24fd0bc6152e44d7ef08cc906c33fcc260e09c43820",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/article-commercial-litigation-5b2e9165.webp",
+      "path": "/images/legacy/article-commercial-litigation-5b2e9165.webp",
+      "bytes": 61264,
+      "sha256": "685b15c8e26d19f721f46d0d4f41e80d2a27e869f093065a7a5cbf0aabde37b6",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/article-corporate-law-cd404779.webp",
+      "path": "/images/legacy/article-corporate-law-cd404779.webp",
+      "bytes": 163446,
+      "sha256": "bf0f601ad3ca190a6425b8070077f6914407082d19e04151f5c7b9af13d521dd",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/article-criminal-defense-3fb4bf85.webp",
+      "path": "/images/legacy/article-criminal-defense-3fb4bf85.webp",
+      "bytes": 31782,
+      "sha256": "fb5bedc125b3b0a93f61d37d64181e92350a2bdb9bc047d00446809ab34549f0",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-criminal-law-vietnam-what-foreign-nationals-need-to-know-5df0a411.webp",
+      "path": "/images/legacy/article-criminal-law-vietnam-what-foreign-nationals-need-to-know-5df0a411.webp",
+      "bytes": 49490,
+      "sha256": "1df62f0648341af190b64506dbd9bdd59bc4be1f8e8aa6920fce6907b86521ce",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-data-privacy-law-vietnam-pdpd-compliance-guide-76a24d43.webp",
+      "path": "/images/legacy/article-data-privacy-law-vietnam-pdpd-compliance-guide-76a24d43.webp",
+      "bytes": 63288,
+      "sha256": "999a9757cdaab2aca3aadbc605c561df137090b433ff859c1ee0fc9bc4bd6346",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-dispute-resolution-vietnam-litigation-arbitration-mediation-2f0daad2.webp",
+      "path": "/images/legacy/article-dispute-resolution-vietnam-litigation-arbitration-mediation-2f0daad2.webp",
+      "bytes": 55068,
+      "sha256": "29b575a07cc6144c72947a057e0f3d49f6e83be00824fdfe9d845abedb9a19ad",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/article-divorce-international-66f796f8.webp",
+      "path": "/images/legacy/article-divorce-international-66f796f8.webp",
+      "bytes": 33600,
+      "sha256": "94d74ec9b545f9bf5a4fcc0f36a1fe1d772ed1af4db87d02e08552d1163fc132",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-employment-law-vietnam-guide-foreign-employers-employees-b3b01a7a.webp",
+      "path": "/images/legacy/article-employment-law-vietnam-guide-foreign-employers-employees-b3b01a7a.webp",
+      "bytes": 60086,
+      "sha256": "dba3c9a3b1514f2f26a9d2be7752baab3d86631e719dea97ded47d0a58a524b9",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-environmental-law-compliance-vietnam-industrial-projects-2ec5e72c.webp",
+      "path": "/images/legacy/article-environmental-law-compliance-vietnam-industrial-projects-2ec5e72c.webp",
+      "bytes": 59090,
+      "sha256": "985611c32337daaea6faed2650bdb69203478fe2c5f334955ab8004ecfdb6636",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/article-foreign-investment-087a2566.webp",
+      "path": "/images/legacy/article-foreign-investment-087a2566.webp",
+      "bytes": 66682,
+      "sha256": "508237a341070b3ff3e7506e2b8e592e7239eaea9782cc24db492bf3b34cb570",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-getting-divorced-vietnam-foreigner-guide-65233ddf.webp",
+      "path": "/images/legacy/article-getting-divorced-vietnam-foreigner-guide-65233ddf.webp",
+      "bytes": 77646,
+      "sha256": "c9b6fa7c08c18099888fddc0b0c33b21b5520959df1a0976810ba4c96db46c92",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-giai-quyet-tranh-chap-bang-hoa-giai-8cf842a3.webp",
+      "path": "/images/legacy/article-giai-quyet-tranh-chap-bang-hoa-giai-8cf842a3.webp",
+      "bytes": 70572,
+      "sha256": "7c669eb068558122ecbf1b5e0f358bfb5f4530eb91106074ae2df159c2268ccf",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-giai-quyet-tranh-chap-giua-thanh-vien-cong-ty-tnhh-5f1577a5.webp",
+      "path": "/images/legacy/article-giai-quyet-tranh-chap-giua-thanh-vien-cong-ty-tnhh-5f1577a5.webp",
+      "bytes": 68486,
+      "sha256": "44f21375d66333056430f4c75ccb266a6d4b8b0155d2d451339e9075385d6abf",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-giai-quyet-tranh-chap-thua-ke-tai-san-35989cea.webp",
+      "path": "/images/legacy/article-giai-quyet-tranh-chap-thua-ke-tai-san-35989cea.webp",
+      "bytes": 78286,
+      "sha256": "4c04ee2b81bbdffa9d02fefce7eb21e8c0bf7b22170099e20903e52883e4ea25",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-hop-dong-dat-coc-mua-bat-dong-san-rui-ro-09ac0993.webp",
+      "path": "/images/legacy/article-hop-dong-dat-coc-mua-bat-dong-san-rui-ro-09ac0993.webp",
+      "bytes": 61858,
+      "sha256": "e477a1a785ef8ebc69962393707ff6755215097ece276fbbd93a43664169c2f7",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-hop-dong-mua-ban-nha-dat-dieu-khoan-quan-trong-f0371fe6.webp",
+      "path": "/images/legacy/article-hop-dong-mua-ban-nha-dat-dieu-khoan-quan-trong-f0371fe6.webp",
+      "bytes": 95474,
+      "sha256": "47bbf9acecec0c75854486fcb35f6b1fdcb008e62330ffe2daf11ea79f6fa94c",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-how-to-choose-lawyer-vietnam-guide-international-clients-bc257a9c.webp",
+      "path": "/images/legacy/article-how-to-choose-lawyer-vietnam-guide-international-clients-bc257a9c.webp",
+      "bytes": 80800,
+      "sha256": "34b832579a1f2e7b67d9d905bea159ad6b7381905e9622f0d140d8f163cb4f8c",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-how-to-enforce-foreign-court-judgment-in-vietnam-04561ca5.webp",
+      "path": "/images/legacy/article-how-to-enforce-foreign-court-judgment-in-vietnam-04561ca5.webp",
+      "bytes": 49696,
+      "sha256": "77908794b42362ce21b6ed03899b42a70d3fd31d71deee6929e339370fc16fe4",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-huong-dan-khieu-nai-quyet-dinh-hanh-chinh-dat-dai-1d464cc9.webp",
+      "path": "/images/legacy/article-huong-dan-khieu-nai-quyet-dinh-hanh-chinh-dat-dai-1d464cc9.webp",
+      "bytes": 83574,
+      "sha256": "4ce9ecebb5c1c16accb8266dc0287bccd8f0993de40b6a639c2f86717a1d0e18",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-inheritance-law-vietnam-rights-foreign-heirs-944624cf.webp",
+      "path": "/images/legacy/article-inheritance-law-vietnam-rights-foreign-heirs-944624cf.webp",
+      "bytes": 84958,
+      "sha256": "1fdb62bcb59773b602d478ead281e4b500491162d06682bcc1ad6dd4cdc48be7",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-joint-ventures-vietnam-legal-structure-governance-exit-cb3cec44.webp",
+      "path": "/images/legacy/article-joint-ventures-vietnam-legal-structure-governance-exit-cb3cec44.webp",
+      "bytes": 82136,
+      "sha256": "64a88be2bbefa7e1e3d1a8bde970a30824e3cf74d77918c7dd9662c8449f1cc5",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-khi-nao-ban-can-thue-luat-su-10-tinh-huong-pho-bien-nhat-0720f199.webp",
+      "path": "/images/legacy/article-khi-nao-ban-can-thue-luat-su-10-tinh-huong-pho-bien-nhat-0720f199.webp",
+      "bytes": 54030,
+      "sha256": "856d7113ef5d9a60618e5880b50e9aa54688bccedadd71677e13d247b8dddc2c",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/article-labor-rights-f201efee.webp",
+      "path": "/images/legacy/article-labor-rights-f201efee.webp",
+      "bytes": 60020,
+      "sha256": "150deb69b0b7dff6cbd4dc4de775623f2269d87dfbbf378e6f409e16a0d0f163",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/article-land-dispute-28b8d87f.webp",
+      "path": "/images/legacy/article-land-dispute-28b8d87f.webp",
+      "bytes": 228670,
+      "sha256": "afc81dca15885113b37c9e094378e316fcbdd43093e069b2ae5f2488d17bce20",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-luat-dat-dai-2024-nhung-thay-doi-quan-trong-nhat-a0a34423.webp",
+      "path": "/images/legacy/article-luat-dat-dai-2024-nhung-thay-doi-quan-trong-nhat-a0a34423.webp",
+      "bytes": 78928,
+      "sha256": "fa5999ba73e4a0a6a112e8abe2f921f799b460751970c2d584410c227c11d6a4",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-luat-lao-dong-2019-quyen-loi-moi-nguoi-lao-dong-47fa4cbe.webp",
+      "path": "/images/legacy/article-luat-lao-dong-2019-quyen-loi-moi-nguoi-lao-dong-47fa4cbe.webp",
+      "bytes": 58204,
+      "sha256": "ad3af539264f58427b72072b6866adbcc4783aa97c156504fb4f411ad7e93ee4",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-luat-nha-o-2023-thay-doi-anh-huong-nguoi-mua-nha-d96519b6.webp",
+      "path": "/images/legacy/article-luat-nha-o-2023-thay-doi-anh-huong-nguoi-mua-nha-d96519b6.webp",
+      "bytes": 74232,
+      "sha256": "6fed4c401d85a1fada14bc9c0f5b1e9f4a65450b8b95dd4767413fcae10f362c",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-ly-hon-co-yeu-to-nuoc-ngoai-tai-viet-nam-huong-dan-toan-dien-3fc2df20.webp",
+      "path": "/images/legacy/article-ly-hon-co-yeu-to-nuoc-ngoai-tai-viet-nam-huong-dan-toan-dien-3fc2df20.webp",
+      "bytes": 85196,
+      "sha256": "350d34427e18568d48f04ac392014e32dddd5965f348ec48b4cb240eb3fc4ba9",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-mua-ban-sap-nhap-doanh-nghiep-ma-tai-viet-nam-quy-trinh-phap-ly-9ec42304.webp",
+      "path": "/images/legacy/article-mua-ban-sap-nhap-doanh-nghiep-ma-tai-viet-nam-quy-trinh-phap-ly-9ec42304.webp",
+      "bytes": 32888,
+      "sha256": "c8e84deaa6f1a0ea60dcd5bf39bb8c9f2eb4d21e3376eee6da2cbfed2273fea2",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-pha-san-doanh-nghiep-quy-trinh-phap-ly-he-qua-d4893d82.webp",
+      "path": "/images/legacy/article-pha-san-doanh-nghiep-quy-trinh-phap-ly-he-qua-d4893d82.webp",
+      "bytes": 46888,
+      "sha256": "84d42546360e2c35b9047a8668b72860ad4c35dde2fcb2ebf5dabecd80cdf054",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-phap-luat-cho-vay-ngang-hang-p2p-lending-viet-nam-75cc144d.webp",
+      "path": "/images/legacy/article-phap-luat-cho-vay-ngang-hang-p2p-lending-viet-nam-75cc144d.webp",
+      "bytes": 82850,
+      "sha256": "ad8c60bf36bf861d499c352ee4aabc6ba2d3a5c986f89f7e3d136fba2e44d79e",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-phap-luat-hop-dong-dien-tu-tai-viet-nam-4e0b1fc1.webp",
+      "path": "/images/legacy/article-phap-luat-hop-dong-dien-tu-tai-viet-nam-4e0b1fc1.webp",
+      "bytes": 85464,
+      "sha256": "67c5eef8d09ddba3ad305dee3f5278af74dbac6c143f2c54bf315b2e2034dd24",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-protecting-intellectual-property-vietnam-practical-legal-guide-65631216.webp",
+      "path": "/images/legacy/article-protecting-intellectual-property-vietnam-practical-legal-guide-65631216.webp",
+      "bytes": 48540,
+      "sha256": "bd4b9cab30b731524e7fbedf6a165dc871cd90daf9a3b700a4c051a0ecf72912",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-protecting-trade-secrets-vietnam-legal-framework-7150cf43.webp",
+      "path": "/images/legacy/article-protecting-trade-secrets-vietnam-legal-framework-7150cf43.webp",
+      "bytes": 78098,
+      "sha256": "c95d4902050b822ce95daed4e60f018d616029847f72392d7eeb5f97178ee73d",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-quy-trinh-giai-quyet-tranh-chap-hop-dong-tai-toa-an-viet-nam-25113ccc.webp",
+      "path": "/images/legacy/article-quy-trinh-giai-quyet-tranh-chap-hop-dong-tai-toa-an-viet-nam-25113ccc.webp",
+      "bytes": 51286,
+      "sha256": "fc842acd4d3a9a1d8644d5bade1c7592cb3cb7f7a171fe5728a2a8a7d5ec061e",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-quy-trinh-giam-doc-tham-tai-tham-to-tung-dan-su-7e0e20d0.webp",
+      "path": "/images/legacy/article-quy-trinh-giam-doc-tham-tai-tham-to-tung-dan-su-7e0e20d0.webp",
+      "bytes": 87552,
+      "sha256": "528ac2ea9e7a9df4727a10fdc8f1fb0541bcf40bf2c8ad2ac14e90822a86f70f",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-quy-trinh-thi-hanh-an-dan-su-tu-ban-an-den-thuc-thi-48afd2d7.webp",
+      "path": "/images/legacy/article-quy-trinh-thi-hanh-an-dan-su-tu-ban-an-den-thuc-thi-48afd2d7.webp",
+      "bytes": 71326,
+      "sha256": "69cf0cd4afb0c4708c9da13d5e08d952e188df08bdad35aaf80f6a0b7a15da1f",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-quyen-cua-bi-can-bi-cao-trong-to-tung-hinh-su-viet-nam-ca002c3e.webp",
+      "path": "/images/legacy/article-quyen-cua-bi-can-bi-cao-trong-to-tung-hinh-su-viet-nam-ca002c3e.webp",
+      "bytes": 55732,
+      "sha256": "e325b265d9b84e067f2769535d1b3b8f037e1f28d11d82d00589a411b32eb69e",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-quyen-nguoi-tieu-dung-phap-luat-viet-nam-f99381c5.webp",
+      "path": "/images/legacy/article-quyen-nguoi-tieu-dung-phap-luat-viet-nam-f99381c5.webp",
+      "bytes": 84202,
+      "sha256": "527e778aca540297c92d618ab45df70de870cb1ac85b43c467551d4301d19afb",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-quyen-nuoi-con-sau-ly-hon-phap-luat-va-thuc-tien-xet-xu-7ac08b6e.webp",
+      "path": "/images/legacy/article-quyen-nuoi-con-sau-ly-hon-phap-luat-va-thuc-tien-xet-xu-7ac08b6e.webp",
+      "bytes": 74142,
+      "sha256": "6410d47215bcba9c1af6b9c0274fade34db77b25e9be1f0ce2cbc2bea5e3fb38",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-quyen-so-huu-tri-tue-thoi-dai-so-bao-ve-tac-pham-eb51a939.webp",
+      "path": "/images/legacy/article-quyen-so-huu-tri-tue-thoi-dai-so-bao-ve-tac-pham-eb51a939.webp",
+      "bytes": 44764,
+      "sha256": "165878fc6775113178eaab603c3b1ce6089230b1295ef51c08f744c35e09529a",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-resolving-commercial-disputes-vietnam-litigation-vs-arbitration-5844c682.webp",
+      "path": "/images/legacy/article-resolving-commercial-disputes-vietnam-litigation-vs-arbitration-5844c682.webp",
+      "bytes": 45722,
+      "sha256": "01be1e9b6be473722c1f3b1a139442a3f2f4c85f221feac2bcbd105b6aaedb46",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-sa-thai-trai-phap-luat-quyen-nguoi-lao-dong-va-cach-khieu-nai-8317837f.webp",
+      "path": "/images/legacy/article-sa-thai-trai-phap-luat-quyen-nguoi-lao-dong-va-cach-khieu-nai-8317837f.webp",
+      "bytes": 56234,
+      "sha256": "d53cd2c93e0fce423f409f182ca28a7a108c899b40622d5512ab00080568ae7c",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-setting-up-business-vietnam-foreign-investors-guide-2026-d1bf84f8.webp",
+      "path": "/images/legacy/article-setting-up-business-vietnam-foreign-investors-guide-2026-d1bf84f8.webp",
+      "bytes": 68906,
+      "sha256": "912a4b493199544a5d1246dfe6679675675e598289c2cfa1882d5b7336f72f3b",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-tax-obligations-foreign-companies-operating-vietnam-79c9e645.webp",
+      "path": "/images/legacy/article-tax-obligations-foreign-companies-operating-vietnam-79c9e645.webp",
+      "bytes": 68384,
+      "sha256": "0fd618f6195a3e73c9cd679b9177c43eecce0e4feb62dcbaaedd0b5fbfdccb48",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-thanh-lap-cong-ty-von-dau-tu-nuoc-ngoai-viet-nam-2ae4c69c.webp",
+      "path": "/images/legacy/article-thanh-lap-cong-ty-von-dau-tu-nuoc-ngoai-viet-nam-2ae4c69c.webp",
+      "bytes": 66504,
+      "sha256": "f52956908633d60401a4fe442cf69ea85f3eab54201b5fc011426a0623fd794b",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-thu-tuc-dang-ky-ket-hon-voi-nguoi-nuoc-ngoai-069b8f21.webp",
+      "path": "/images/legacy/article-thu-tuc-dang-ky-ket-hon-voi-nguoi-nuoc-ngoai-069b8f21.webp",
+      "bytes": 65606,
+      "sha256": "f5a4292864ff08eb2daa3c003de7fb42b75e6ebf4b105d71164d34aa8fd51f82",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-thu-tuc-xin-cap-phep-xay-dung-huong-dan-4c2c170a.webp",
+      "path": "/images/legacy/article-thu-tuc-xin-cap-phep-xay-dung-huong-dan-4c2c170a.webp",
+      "bytes": 76602,
+      "sha256": "3a4ee1cce80155aac9341162472085756620c1fd04bcec5e64c1061c9b8cfe13",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-toi-pham-cong-nghe-cao-thuc-trang-phong-chong-f73da41e.webp",
+      "path": "/images/legacy/article-toi-pham-cong-nghe-cao-thuc-trang-phong-chong-f73da41e.webp",
+      "bytes": 75312,
+      "sha256": "47bb8c93c715f9f2db48c0f0d1da21ae2bbeaab72ddce0b697823d242472cbb3",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-tranh-chap-dat-dai-tai-tphcm-nguyen-nhan-giai-phap-kinh-nghiem-040ee398.webp",
+      "path": "/images/legacy/article-tranh-chap-dat-dai-tai-tphcm-nguyen-nhan-giai-phap-kinh-nghiem-040ee398.webp",
+      "bytes": 80286,
+      "sha256": "5ae22ece6aaa0f9de4575cb542ce3f5909b2dd4c67e3306e50d6566ee4d1facc",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-tranh-chap-hop-dong-thue-nha-quyen-nghia-vu-f15a7ec2.webp",
+      "path": "/images/legacy/article-tranh-chap-hop-dong-thue-nha-quyen-nghia-vu-f15a7ec2.webp",
+      "bytes": 82540,
+      "sha256": "a638fb01899d55dab3d066bdf7e09314374bfb4a7232f4583c54f697e52532bd",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-trong-tai-thuong-mai-viet-nam-uu-diem-quy-trinh-d14840b2.webp",
+      "path": "/images/legacy/article-trong-tai-thuong-mai-viet-nam-uu-diem-quy-trinh-d14840b2.webp",
+      "bytes": 46074,
+      "sha256": "2e9a79ead1def752275e55478d2953f8a5a21fe3a7282f3cd12737df95640469",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-understanding-vietnam-labor-law-guide-foreign-employers-88406995.webp",
+      "path": "/images/legacy/article-understanding-vietnam-labor-law-guide-foreign-employers-88406995.webp",
+      "bytes": 56314,
+      "sha256": "f13ab13302a92414491bded79ac2ff8edca5e90f57cf54fd146bc1c65497ea20",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-vietnam-construction-law-permits-contracts-disputes-fef094d4.webp",
+      "path": "/images/legacy/article-vietnam-construction-law-permits-contracts-disputes-fef094d4.webp",
+      "bytes": 77150,
+      "sha256": "2f494ae2de23173562fa9a790b883f365bf02cb76168735c5b65317dea1e2e6f",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-vietnam-e-commerce-regulations-legal-compliance-b520df6a.webp",
+      "path": "/images/legacy/article-vietnam-e-commerce-regulations-legal-compliance-b520df6a.webp",
+      "bytes": 71620,
+      "sha256": "c99c3f54d598d483895e98067e83b3a2ffc30bc768565974f0e6798811a94f62",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-vietnam-franchise-law-foreign-franchisors-24b542fd.webp",
+      "path": "/images/legacy/article-vietnam-franchise-law-foreign-franchisors-24b542fd.webp",
+      "bytes": 84308,
+      "sha256": "f72107408cbb5c8d44d465b584ffccd28c2e3e7fef406173b8b6c8392cfb886f",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-vietnam-ma-guide-legal-framework-due-diligence-deal-structures-860570be.webp",
+      "path": "/images/legacy/article-vietnam-ma-guide-legal-framework-due-diligence-deal-structures-860570be.webp",
+      "bytes": 59920,
+      "sha256": "dfaef443f77bf8964c7b9d8f313db150a83f7e03518234a6b58cd57724868a9d",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-vietnam-real-estate-purchase-agreement-foreign-buyers-b768f167.webp",
+      "path": "/images/legacy/article-vietnam-real-estate-purchase-agreement-foreign-buyers-b768f167.webp",
+      "bytes": 62386,
+      "sha256": "bde4c42e8883a72197bb3e3e1b71d9e04596bcd74e99d0324a562314cc554298",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/blog/article-work-permit-requirements-vietnam-complete-guide-9d5cb244.webp",
+      "path": "/images/legacy/article-work-permit-requirements-vietnam-complete-guide-9d5cb244.webp",
+      "bytes": 51448,
+      "sha256": "3ba8a8754c5090b5b7c4e3eb1b1c77abe38eec06b1e565e632b082ff3b8ce1ec",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/background/bg-commercial-skyline-b4d48c2b.webp",
+      "path": "/images/legacy/bg-commercial-skyline-b4d48c2b.webp",
+      "bytes": 206018,
+      "sha256": "3e30f9bca1bf4ac4c108c6ffee4b67f100217bb1f75f2e3dc43c09952b08a815",
+      "decodedWidth": 1376,
+      "decodedHeight": 768
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/background/bg-district1-83512275.webp",
+      "path": "/images/legacy/bg-district1-83512275.webp",
+      "bytes": 265842,
+      "sha256": "4b7309d38c1a026a7162f88cb093d077ea58daaf049078cd83b63514d9f13f36",
+      "decodedWidth": 1376,
+      "decodedHeight": 768
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/background/bg-legal-books-abdaa863.webp",
+      "path": "/images/legacy/bg-legal-books-abdaa863.webp",
+      "bytes": 128530,
+      "sha256": "bff19250670c1a517242aae25a2e5672eccc02f744d7342e4e1bacb535b1f820",
+      "decodedWidth": 1376,
+      "decodedHeight": 768
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/background/bg-library-f8675605.webp",
+      "path": "/images/legacy/bg-library-f8675605.webp",
+      "bytes": 221500,
+      "sha256": "3c0818762bf0673b01a4eb7a70ef7b3294887cac7168f682ac4386f93b364794",
+      "decodedWidth": 1376,
+      "decodedHeight": 768
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/background/bg-marble-5a92903f.webp",
+      "path": "/images/legacy/bg-marble-5a92903f.webp",
+      "bytes": 66520,
+      "sha256": "d5b2136f01ecf856133877eb4ff7cfe954a596120c5519dce82d20891db99f44",
+      "decodedWidth": 1376,
+      "decodedHeight": 768
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/background/bg-office-hallway-e2bffaa5.webp",
+      "path": "/images/legacy/bg-office-hallway-e2bffaa5.webp",
+      "bytes": 91696,
+      "sha256": "323ffd8015af62a4862970ab42a4d99dd16f85f90bb59d68690066cf4ad8c33b",
+      "decodedWidth": 1584,
+      "decodedHeight": 672
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/background/bg-skyline-4d8d3819.webp",
+      "path": "/images/legacy/bg-skyline-4d8d3819.webp",
+      "bytes": 175076,
+      "sha256": "27f020951dff2c974ccbc087a52213322c0f3b3248121feecc13b92cb857b46d",
+      "decodedWidth": 1584,
+      "decodedHeight": 672
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/bg-speaking-d2c1c550.webp",
+      "path": "/images/legacy/bg-speaking-d2c1c550.webp",
+      "bytes": 43056,
+      "sha256": "6d3e2d304234bf1d07a0f44f2fe4cfde9a7e71b5e7c16b33b2cca77c5fd1d8cb",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/detail-hands-34b089bb.webp",
+      "path": "/images/legacy/detail-hands-34b089bb.webp",
+      "bytes": 69008,
+      "sha256": "590ec3f67abb9785b274ca93f12848e29f1c40605b160097045badf3d9ece7f7",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/icon/favicon-vh-8cdbcafc.webp",
+      "path": "/images/legacy/favicon-vh-8cdbcafc.webp",
+      "bytes": 5878,
+      "sha256": "684724dbed621105c8f906485a98f7040119de103e53552b8bd538bac4e2219b",
+      "decodedWidth": 512,
+      "decodedHeight": 512
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/hero/hero-portrait-09586447.webp",
+      "path": "/images/legacy/hero-portrait-09586447.webp",
+      "bytes": 59758,
+      "sha256": "f0deb0ff1d2e6e4539634abab010b27f1faf4557f0a368c0af4df8dcd4be39d3",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/career/hien-about-indoor-371d154d.webp",
+      "path": "/images/legacy/hien-about-indoor-371d154d.webp",
+      "bytes": 80504,
+      "sha256": "716a09b5595dfeb6477ce4f2ffe4fc6d147af18a76b7424b38430ec5c721afb2",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/career/hien-contract-review-2a1dde5a.webp",
+      "path": "/images/legacy/hien-contract-review-2a1dde5a.webp",
+      "bytes": 100058,
+      "sha256": "488d114f20db5bb4132070553767e7186a048ffc062c32479420f0641be6edb7",
+      "decodedWidth": 1100,
+      "decodedHeight": 1652
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/career/hien-court-luxury-c98ac5fd.webp",
+      "path": "/images/legacy/hien-court-luxury-c98ac5fd.webp",
+      "bytes": 95058,
+      "sha256": "464a5db2fd7b5664515479c94e53a05cd81e070d3853945648a4b79424265bca",
+      "decodedWidth": 896,
+      "decodedHeight": 1195
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/icon/icon-scales-gold-b8487acf.webp",
+      "path": "/images/legacy/icon-scales-gold-b8487acf.webp",
+      "bytes": 10918,
+      "sha256": "6d9fae87a9a0f264f7f2d7287301930533f90037a5e560b1786b542988df7927",
+      "decodedWidth": 512,
+      "decodedHeight": 512
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/icon/logo-symbolic-1-scales-e3a0ad3c.webp",
+      "path": "/images/legacy/logo-symbolic-1-scales-e3a0ad3c.webp",
+      "bytes": 67954,
+      "sha256": "2ff0510497abd3fc0a5d191a4d490bd00e79c7585612d864a29888b3d3ee7d03",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/icon/logo-symbolic-2-pillar-591535f2.webp",
+      "path": "/images/legacy/logo-symbolic-2-pillar-591535f2.webp",
+      "bytes": 49210,
+      "sha256": "3af02b6cd040b787f5f02d7774981c56abce0fd57077436a4650e9c641c243b8",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/icon/logo-symbolic-3-gavel-book-dd31767a.webp",
+      "path": "/images/legacy/logo-symbolic-3-gavel-book-dd31767a.webp",
+      "bytes": 55624,
+      "sha256": "4462d71eae9438a40e2aa0a4413042a44fd61f3164c1ee2fe0a55f0d13dcc9f6",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/icon/logo-symbolic-4-laurel-scales-9484800b.webp",
+      "path": "/images/legacy/logo-symbolic-4-laurel-scales-9484800b.webp",
+      "bytes": 69876,
+      "sha256": "8b5be847399acd7eaf8da38ac792d9f775b307a321965a67a95518c2b1e063ef",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/map-hcmc-office-58683e9b.webp",
+      "path": "/images/legacy/map-hcmc-office-58683e9b.webp",
+      "bytes": 126960,
+      "sha256": "51ed2e4b8a89f8075eaac89ce79278887afc92e6a66aaed21f8459ce14f8f3c2",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/og/og-commercial-2c393856.webp",
+      "path": "/images/legacy/og-commercial-2c393856.webp",
+      "bytes": 16646,
+      "sha256": "21bbb2334d8e0b8341963d1f184acfd512fbd79ece003d48611f5a0e4b9db367",
+      "decodedWidth": 1200,
+      "decodedHeight": 634
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/og/og-default-a229973b.webp",
+      "path": "/images/legacy/og-default-a229973b.webp",
+      "bytes": 31096,
+      "sha256": "3bae4e9b40d2f9f2b37149ca77e03f77c138754349d334541a7e3835e0f64e30",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/og/og-practice-f106e559.webp",
+      "path": "/images/legacy/og-practice-f106e559.webp",
+      "bytes": 12748,
+      "sha256": "fcbbf4ecc97f191ca79eb2130c0c14376edfa56214c74021c83fe8f1f8d5cdd3",
+      "decodedWidth": 1200,
+      "decodedHeight": 634
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/perspective-thought-740b9752.webp",
+      "path": "/images/legacy/perspective-thought-740b9752.webp",
+      "bytes": 80350,
+      "sha256": "7da14edc7d67efc7c0c3ae2b093b170321050651976e19d6b969bbb1572ed985",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/practice-civil-9e32fb02.webp",
+      "path": "/images/legacy/practice-civil-9e32fb02.webp",
+      "bytes": 27070,
+      "sha256": "ec67373769c2f7b60efe877e9d9d841b513ef12917bb6c5b07f687798ce986c2",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/practice-commercial-b5a1a6d9.webp",
+      "path": "/images/legacy/practice-commercial-b5a1a6d9.webp",
+      "bytes": 68336,
+      "sha256": "633899f2f08ce0005a2c1db30bfb2002f5df0aa3c95d041d9f959f5d8ffe61e7",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/practice-corporate-5f2c5501.webp",
+      "path": "/images/legacy/practice-corporate-5f2c5501.webp",
+      "bytes": 127070,
+      "sha256": "b5886e24aab69455479f3fc4467ae3e18d494acdcf395970b62766e19d285957",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/practice-criminal-59f8f545.webp",
+      "path": "/images/legacy/practice-criminal-59f8f545.webp",
+      "bytes": 157726,
+      "sha256": "27c9725e99e669f5c0e187e00e048ae003628bc0c7d631d8bc4353adf23d6645",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/practice-family-c50dd275.webp",
+      "path": "/images/legacy/practice-family-c50dd275.webp",
+      "bytes": 45464,
+      "sha256": "bf3742edba77c7bc46bb2b21a6dc882dc1070bf86e6f706308b009cd9d2afae7",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/practice-labor-aec105be.webp",
+      "path": "/images/legacy/practice-labor-aec105be.webp",
+      "bytes": 46064,
+      "sha256": "c30a5fec6551eeb364600bb50f002855e42e29025ad8cad2de487a27fcc1cc4c",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/practice-land-bbc1cc7f.webp",
+      "path": "/images/legacy/practice-land-bbc1cc7f.webp",
+      "bytes": 231754,
+      "sha256": "6c3dc0f4102d1652fdde48b91ddbb4e38745d61bca876e8cd292041a3524e44f",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/hero/profile-hero-6c5a93e0.webp",
+      "path": "/images/legacy/profile-hero-6c5a93e0.webp",
+      "bytes": 82674,
+      "sha256": "ca75135bad8a7f66c2c6f95fcf53f7e5847d78ca113f06095e4843cf046160c5",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/section-arbitration-hearing-16452da6.webp",
+      "path": "/images/legacy/section-arbitration-hearing-16452da6.webp",
+      "bytes": 64682,
+      "sha256": "b36425041df28388c4da90c9b0ff1a7a11a61f373bac37890827d78290b600f4",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/section-client-meeting-e1f7235e.webp",
+      "path": "/images/legacy/section-client-meeting-e1f7235e.webp",
+      "bytes": 56214,
+      "sha256": "f81217c506fdf86b816c3afe4e18dc38d9fd09a0c26465ce39938ada51f4996c",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/section-consultation-09ce3923.webp",
+      "path": "/images/legacy/section-consultation-09ce3923.webp",
+      "bytes": 86550,
+      "sha256": "b729f5fa0fffc6ce2cd30dab685af3a07ebe1653c02226c3a6fae5e04c8f299e",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/section-courtroom-e20bbb8d.webp",
+      "path": "/images/legacy/section-courtroom-e20bbb8d.webp",
+      "bytes": 105310,
+      "sha256": "94b407e3811fcb1a6e1e4ae16465e50e084b7d972a79b1b531b8038da4186c7b",
+      "decodedWidth": 1200,
+      "decodedHeight": 670
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/section-document-signing-63dc5758.webp",
+      "path": "/images/legacy/section-document-signing-63dc5758.webp",
+      "bytes": 146598,
+      "sha256": "0cf29991c0db44d23b8897b9fe5ec0353b5474939d43ecadc4c7af73c60b29a8",
+      "decodedWidth": 1200,
+      "decodedHeight": 805
+    },
+    {
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/content/section-team-discussion-8b1a2a78.webp",
+      "path": "/images/legacy/section-team-discussion-8b1a2a78.webp",
+      "bytes": 77578,
+      "sha256": "9e96e4b8361508ba7e1f5d9e0ef0412b43be8b13124abeb771052f095471a73c",
+      "decodedWidth": 1024,
+      "decodedHeight": 1024
+    }
+  ],
+  "limits": [
+    "Retained original artwork; this is not a new image-rights or likeness approval."
+  ]
+}

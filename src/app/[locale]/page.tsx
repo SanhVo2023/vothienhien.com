@@ -8,6 +8,8 @@ import TestimonialSection from '@/components/home/TestimonialSection';
 import CTASection from '@/components/home/CTASection';
 import JsonLd from '@/components/JsonLd';
 import { SHORT_NAME_VN, SHORT_NAME_EN, parentBrandUrl } from '@/lib/address';
+import { fetchPublishedCards, type PublicationCard } from '@/lib/publication-cards';
+import { canonicalPublicationSlug } from '@/lib/publication-slugs';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -41,10 +43,10 @@ export async function generateMetadata({ params }: Props) {
       type: 'website',
       images: [
         {
-          url: 'https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/og/og-default-a229973b.webp',
+          url: '/images/legacy/og-default-a229973b.webp',
           width: 1200,
           height: 630,
-          alt: 'Võ Thiện Hiển — Apolo Lawyers',
+          alt: 'Võ Thiện Hiển — Jurion & Partners',
         },
       ],
     },
@@ -55,6 +57,15 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const isVi = locale === 'vi';
+
+  // Published articles decide which teaser cards may show (drafts must never
+  // be linked). If the CMS cannot be read, the teaser section is left out.
+  let published: PublicationCard[] = [];
+  try {
+    published = await fetchPublishedCards(isVi ? 'vi' : 'en');
+  } catch (error) {
+    console.error('[home] publications teaser unavailable:', error);
+  }
 
   const jsonLd = [
     {
@@ -96,7 +107,10 @@ export default async function HomePage({ params }: Props) {
       <HeroSection />
       <StatsSection />
       <PracticeAreasPreview />
-      <PublicationsPreview />
+      <PublicationsPreview
+        publishedDates={Object.fromEntries(published.map((a) => [canonicalPublicationSlug(a.slug), a.date]))}
+        latest={published.slice(0, 6)}
+      />
       <TestimonialSection />
       <CTASection />
     </>

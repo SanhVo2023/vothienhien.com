@@ -15,17 +15,23 @@
 
 const CMS_URL = process.env.CMS_URL || "http://localhost:3000";
 const CMS_EMAIL = process.env.CMS_EMAIL || "admin@apololaw.vn";
-const CMS_PASSWORD = process.env.CMS_PASSWORD || "admin123";
-const CONTENT_DIR = process.env.CONTENT_DIR || "../../tools/seo-content-writer/output/vothienhien.com";
+const CMS_PASSWORD = process.env.CMS_PASSWORD;
+const CONTENT_DIR = process.env.CONTENT_DIR;
 const COLLECTION = process.env.COLLECTION || "publications";
 
-const fs = require("fs");
-const path = require("path");
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 
 async function main() {
+  if (!CMS_PASSWORD || !CONTENT_DIR) {
+    throw new Error("Set CMS_PASSWORD and CONTENT_DIR explicitly before running this historical importer.");
+  }
   console.log(`\n=== PayloadCMS Content Importer ===`);
   console.log(`CMS: ${CMS_URL}`);
   console.log(`Collection: ${COLLECTION}`);

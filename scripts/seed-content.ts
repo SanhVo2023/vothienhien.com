@@ -13,6 +13,10 @@ interface SeedData {
   locale?: string;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 async function login(email: string, password: string): Promise<string> {
   const res = await fetch(`${CMS_URL}/api/users/login`, {
     method: 'POST',
@@ -20,7 +24,9 @@ async function login(email: string, password: string): Promise<string> {
     body: JSON.stringify({ email, password }),
   });
   const json = await res.json();
-  if (!json.token) throw new Error('Login failed: ' + JSON.stringify(json));
+  if (!res.ok || !isRecord(json) || typeof json.token !== 'string' || !json.token) {
+    throw new Error('Login failed (HTTP ' + res.status + ')');
+  }
   return json.token;
 }
 
@@ -39,10 +45,10 @@ async function create(token: string, collection: string, data: Record<string, un
   });
 
   const json = await res.json();
-  if (json.errors) {
-    console.error(`  ERROR creating ${collection}:`, json.errors);
+  if (!res.ok || !isRecord(json) || json.errors || !isRecord(json.doc)) {
+    console.error(`  ERROR creating ${collection} (HTTP ${res.status})`);
   } else {
-    console.log(`  Created ${collection}: ${json.doc?.title || json.doc?.name || json.doc?.id}`);
+    console.log(`  Created ${collection}: ${json.doc.title || json.doc.name || json.doc.id}`);
   }
 }
 

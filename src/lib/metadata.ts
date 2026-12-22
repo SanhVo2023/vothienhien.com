@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import {
   CALL_CENTER_E164,
-  EMAIL,
   POSTAL_ADDRESS,
-  SHORT_NAME_EN,
-  SHORT_NAME_VN,
+  firmEmail,
+  firmJsonLd,
   parentBrandUrl,
 } from '@/lib/address';
 
@@ -79,7 +78,6 @@ export function generateBreadcrumbJsonLd(
 export function generatePersonJsonLd(locale: string) {
   const isVi = locale === 'vi';
   const postal = isVi ? POSTAL_ADDRESS.vi : POSTAL_ADDRESS.en;
-  const firmName = isVi ? SHORT_NAME_VN : SHORT_NAME_EN;
   const brandUrl = parentBrandUrl(locale);
 
   return {
@@ -87,11 +85,7 @@ export function generatePersonJsonLd(locale: string) {
     '@type': ['Person', 'Attorney'],
     name: isVi ? 'Võ Thiện Hiển' : 'Vo Thien Hien',
     jobTitle: isVi ? 'Luật sư Điều hành' : 'Managing Partner',
-    worksFor: {
-      '@type': 'LegalService',
-      name: firmName,
-      url: brandUrl,
-    },
+    worksFor: firmJsonLd(locale),
     address: {
       '@type': 'PostalAddress',
       streetAddress: postal.streetAddress,
@@ -99,7 +93,7 @@ export function generatePersonJsonLd(locale: string) {
       addressCountry: postal.addressCountry,
     },
     telephone: CALL_CENTER_E164,
-    email: EMAIL,
+    email: firmEmail(locale),
     url: siteUrl,
     sameAs: [brandUrl],
   };

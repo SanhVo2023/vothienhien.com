@@ -1,17 +1,24 @@
 import type { CollectionConfig } from 'payload'
+import { publicationStaff, publishedOrStaff } from '@/lib/publication-access'
+import { canonicalPublicationSlug } from '@/lib/publication-slugs'
 
 export const Publications: CollectionConfig = {
   slug: 'publications',
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'publishedDate', 'category'],
+    defaultColumns: ['title', '_status', 'publishedDate', 'category'],
+    description: 'Save Draft keeps unfinished changes private. Publish makes the current content public in both available languages. Unpublish withdraws it.',
   },
-  // Articles are public content rendered on the site; read access is open so
-  // the sitemap and any downstream tooling can enumerate slugs without auth.
-  // Write access stays admin-only (Payload default).
   access: {
-    read: () => true,
+    read: publishedOrStaff,
+    create: publicationStaff,
+    update: publicationStaff,
+    delete: publicationStaff,
+    readVersions: publicationStaff,
   },
+  // A draft still needs its title and URL. Keep the existing D1 NOT NULL
+  // constraints while allowing unfinished body content in private revisions.
+  versions: { drafts: { validate: true }, maxPerDoc: 50 },
   fields: [
     {
       name: 'title',
@@ -24,6 +31,12 @@ export const Publications: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      validate: (value: string | null | undefined) => {
+        if (value && canonicalPublicationSlug(value) !== value) {
+          return `This is a legacy English URL alias. Use the canonical slug: ${canonicalPublicationSlug(value)}`
+        }
+        return true
+      },
       admin: {
         position: 'sidebar',
       },
@@ -73,7 +86,7 @@ export const Publications: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description:
-          'Byline. Default to "Apolo Editorial Team" — only set Vo Thien Hien for articles he personally authored.',
+          'Byline. Default to "Jurion & Partners Editorial Team" — only set Vo Thien Hien for articles he personally authored.',
       },
     },
     {

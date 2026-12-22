@@ -34,7 +34,7 @@ yarn-error.log*
 .env*
 
 # PayloadCMS
-/src/payload-types.ts
+# Commit generated Payload types alongside reviewed schema changes.
 /media
 
 # Image generation source files (served from R2 CDN)
@@ -51,3 +51,10 @@ next-env.d.ts
 # Local AI-image pilots (not for commit)
 .pilot/
 .profile-urls.json
+
+# Cloudflare local output
+/.open-next/
+/.wrangler/
+.dev.vars*
+/cloudflare-env.d.ts
+/.migration-private/

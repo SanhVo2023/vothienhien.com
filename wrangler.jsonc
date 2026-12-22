@@ -1,0 +1,213 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "apolo-vothienhien-com-preview",
+  "account_id": "4f9f010fd4ecf37b38be152f41794b46",
+  "main": "custom-worker.ts",
+  "compatibility_date": "2026-10-12",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "images": {
+    "binding": "IMAGES"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "apolo-vothienhien-com-preview"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "apolo-vothienhien-com-media-preview"
+    },
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "apolo-vothienhien-com-cache-preview"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "D1",
+      "database_name": "apolo-vothienhien-com-preview",
+      "database_id": "18c6c64e-0c50-4591-8d73-39c915a3b6aa"
+    },
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "apolo-vothienhien-com-cache-preview",
+      "database_id": "819d7b98-5f72-4f29-80cf-c59c5794e9e9"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_CACHE_DO_QUEUE",
+        "class_name": "DOQueueHandler"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "DOQueueHandler"
+      ]
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://apolo-vothienhien-com-preview.apololawyers.workers.dev",
+    "APOLO_ENVIRONMENT": "preview",
+    "TURNSTILE_ACTION": "contact",
+    "EMAIL_FROM": ""
+  },
+  "env": {
+    "production": {
+      "name": "apolo-vothienhien-com",
+      "images": {
+        "binding": "IMAGES"
+      },
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "apolo-vothienhien-com"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "R2",
+          "bucket_name": "apolo-vothienhien-com-media"
+        },
+        {
+          "binding": "NEXT_INC_CACHE_R2_BUCKET",
+          "bucket_name": "apolo-vothienhien-com-cache"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "D1",
+          "database_name": "apolo-vothienhien-com",
+          "database_id": "2eef2fb4-d286-4e0d-833e-4ade52dc2a53"
+        },
+        {
+          "binding": "NEXT_TAG_CACHE_D1",
+          "database_name": "apolo-vothienhien-com-cache",
+          "database_id": "7e01ff27-2bc9-403a-9e38-1dec16860b4f"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "NEXT_CACHE_DO_QUEUE",
+            "class_name": "DOQueueHandler"
+          }
+        ]
+      },
+      "vars": {
+        "NEXT_PUBLIC_SITE_URL": "https://vothienhien.com",
+        "APOLO_ENVIRONMENT": "production",
+        "TURNSTILE_ACTION": "contact",
+        "EMAIL_FROM": ""
+      },
+      "send_email": [
+        {
+          "name": "EMAIL",
+          "remote": false
+        }
+      ],
+      "triggers": {
+        "crons": [
+          "* * * * *"
+        ]
+      },
+      "queues": {
+        "producers": [
+          {
+            "binding": "CONTACT_NOTIFICATIONS",
+            "queue": "apolo-vothienhien-com-contacts"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "apolo-vothienhien-com-contacts",
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "max_batch_size": 5,
+            "dead_letter_queue": "apolo-vothienhien-com-contacts-dlq"
+          }
+        ]
+      },
+      "ratelimits": [
+        {
+          "namespace_id": "2026102006",
+          "simple": {
+            "limit": 120,
+            "period": 60
+          },
+          "name": "INTAKE_INGRESS"
+        },
+        {
+          "namespace_id": "2026102008",
+          "simple": {
+            "limit": 5,
+            "period": 60
+          },
+          "name": "INTAKE_CONTACT"
+        }
+      ]
+    }
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": false
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "CONTACT_NOTIFICATIONS",
+        "queue": "apolo-vothienhien-com-contacts-preview"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "apolo-vothienhien-com-contacts-preview",
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "max_batch_size": 5,
+        "dead_letter_queue": "apolo-vothienhien-com-contacts-preview-dlq"
+      }
+    ]
+  },
+  "ratelimits": [
+    {
+      "namespace_id": "2026102005",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      },
+      "name": "INTAKE_INGRESS"
+    },
+    {
+      "namespace_id": "2026102007",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      },
+      "name": "INTAKE_CONTACT"
+    }
+  ]
+}

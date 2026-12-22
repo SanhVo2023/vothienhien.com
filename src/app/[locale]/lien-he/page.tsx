@@ -5,10 +5,12 @@ import JsonLd from '@/components/JsonLd';
 import SectionHeading from '@/components/ui/SectionHeading';
 import GoldDivider from '@/components/ui/GoldDivider';
 import ContactForm from '@/components/contact/ContactForm';
+import { publicContactSettings } from '@/lib/contact-settings';
 import { IMAGES } from '@/lib/images';
 import {
-  EAST_SAIGON_BRANCH,
-  EMAIL,
+  BRANCH_OFFICE,
+  contactLabels,
+  firmEmail,
   HEAD_OFFICE,
   PERSONAL_CONTACT,
   POSTAL_ADDRESS,
@@ -50,7 +52,10 @@ export default async function ContactPage({ params }: Props) {
   const t = await getTranslations();
   const isVi = locale === 'vi';
   const headOffice = isVi ? HEAD_OFFICE.vi : HEAD_OFFICE.en;
-  const branch = isVi ? EAST_SAIGON_BRANCH.vi : EAST_SAIGON_BRANCH.en;
+  const branch = isVi ? BRANCH_OFFICE.vi : BRANCH_OFFICE.en;
+  const labels = contactLabels(locale);
+  const intake = await publicContactSettings();
+  const email = firmEmail(locale);
   const postal = isVi ? POSTAL_ADDRESS.vi : POSTAL_ADDRESS.en;
   const personalPhone = isVi ? PERSONAL_CONTACT.phone.vi : PERSONAL_CONTACT.phone.en;
   const firmName = isVi ? SHORT_NAME_VN : SHORT_NAME_EN;
@@ -132,7 +137,7 @@ export default async function ContactPage({ params }: Props) {
                   ? 'Vui lòng điền các thông tin cần thiết bên dưới để luật sư có thể xem xét và phản hồi phù hợp.'
                   : 'Please complete the required information below so that the attorney can review your matter and respond appropriately.'}
               </p>
-              <ContactForm />
+              <ContactForm intake={intake} />
             </div>
 
             {/* Right: Contact Information */}
@@ -149,7 +154,7 @@ export default async function ContactPage({ params }: Props) {
                       {isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}
                     </h3>
                     <p className="text-text-secondary text-sm">
-                      {isVi ? 'Luật sư Điều hành, Apolo Lawyers' : 'Managing Partner, Apolo Lawyers'}
+                      {isVi ? 'Luật sư Điều hành, Jurion & Partners' : 'Managing Partner, Jurion & Partners'}
                     </p>
                   </div>
 
@@ -259,40 +264,58 @@ export default async function ContactPage({ params }: Props) {
             title={isVi ? 'Địa chỉ văn phòng' : 'Office Location'}
           />
           {/* Head Office + Branch, both locales (17/05/2026 client review).
-              Format per R17: company short name, address, single-line phones,
-              email. No business hours, no hotline labels. */}
+              Contact facts per the 24/11/2026 standard: each location's Tel
+              and its own Hotline on separate lines, firm email per language. */}
           <div className="mt-12 grid md:grid-cols-2 gap-8">
             <div className="bg-background border border-border-gold/20 p-8">
               <p className="text-[11px] uppercase tracking-[0.25em] text-accent font-medium mb-2">
-                {headOffice.name}
+                {headOffice.label}
               </p>
               <h3 className="font-heading font-semibold text-primary text-lg mb-3">
-                {firmName}
+                {headOffice.name}
               </h3>
               <p className="text-text-secondary [text-wrap:pretty]">{protectAddress(headOffice.address)}</p>
               <p className="mt-3 text-text-secondary text-sm">
-                {headOffice.phones.join(' · ')}
+                {labels.tel}:{' '}
+                {headOffice.tel.map((t, i) => (
+                  <span key={t.display}>{i > 0 && ' | '}<span className="whitespace-nowrap">{t.display}</span></span>
+                ))}
               </p>
               <p className="mt-1 text-text-secondary text-sm">
-                <a href={`mailto:${EMAIL}`} className="hover:text-accent transition-colors">
-                  {EMAIL}
+                {labels.hotline}:{' '}
+                <a href={`tel:${headOffice.hotline.e164}`} className="hover:text-accent transition-colors">
+                  {headOffice.hotline.display}
+                </a>
+              </p>
+              <p className="mt-1 text-text-secondary text-sm">
+                <a href={`mailto:${email}`} className="hover:text-accent transition-colors">
+                  {email}
                 </a>
               </p>
             </div>
             <div className="bg-background border border-border-gold/20 p-8">
               <p className="text-[11px] uppercase tracking-[0.25em] text-accent font-medium mb-2">
-                {isVi ? 'Chi nhánh' : 'Branch'}
+                {branch.label}
               </p>
               <h3 className="font-heading font-semibold text-primary text-lg mb-3">
                 {branch.name}
               </h3>
               <p className="text-text-secondary [text-wrap:pretty]">{protectAddress(branch.address)}</p>
               <p className="mt-3 text-text-secondary text-sm">
-                {branch.phones.join(' · ')}
+                {labels.tel}:{' '}
+                {branch.tel.map((t, i) => (
+                  <span key={t.display}>{i > 0 && ' | '}<span className="whitespace-nowrap">{t.display}</span></span>
+                ))}
               </p>
               <p className="mt-1 text-text-secondary text-sm">
-                <a href={`mailto:${EMAIL}`} className="hover:text-accent transition-colors">
-                  {EMAIL}
+                {labels.hotline}:{' '}
+                <a href={`tel:${branch.hotline.e164}`} className="hover:text-accent transition-colors">
+                  {branch.hotline.display}
+                </a>
+              </p>
+              <p className="mt-1 text-text-secondary text-sm">
+                <a href={`mailto:${email}`} className="hover:text-accent transition-colors">
+                  {email}
                 </a>
               </p>
             </div>

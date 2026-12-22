@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // No brand suffix — the locale layout's title template appends it.
     title: isVi ? 'Giới Thiệu Luật Sư' : 'Attorney Profile',
     description: isVi
-      ? 'Tìm hiểu về Luật sư Võ Thiện Hiển - Luật sư Điều hành tại Công ty Luật Apolo Lawyers. Hơn 20 năm kinh nghiệm trong tố tụng, trọng tài, giải quyết tranh chấp và tư vấn pháp lý tại Việt Nam.'
-      : 'Learn about Attorney Vo Thien Hien — Managing Partner at Apolo Lawyers. More than 20 years of legal practice in litigation, arbitration, dispute resolution and legal advisory in Vietnam.',
+      ? 'Tìm hiểu về Luật sư Võ Thiện Hiển - Luật sư Điều hành Công ty Luật Jurion & Partners. Hơn 20 năm kinh nghiệm trong tố tụng, trọng tài, giải quyết tranh chấp và tư vấn pháp lý tại Việt Nam.'
+      : 'Learn about Attorney Vo Thien Hien — Managing Partner at Jurion & Partners. More than 20 years of legal practice in litigation, arbitration, dispute resolution and legal advisory in Vietnam.',
     alternates: {
       canonical: isVi ? '/vi/gioi-thieu-luat-su' : '/en/lawyer-profile',
       languages: {
@@ -42,17 +42,17 @@ const timelineData = {
     { year: '2005', title: 'Bắt đầu hoạt động trong lĩnh vực pháp luật', description: 'Bắt đầu công tác trong lĩnh vực pháp luật, xây dựng nền tảng thực tiễn trong tư vấn pháp lý, xử lý tranh chấp và hỗ trợ tố tụng tại Việt Nam.' },
     { year: '2010', title: 'Tranh chấp dân sự và thương mại giá trị lớn', description: 'Tham gia các vụ việc dân sự, thương mại và doanh nghiệp có giá trị lên đến khoảng 200 tỷ đồng, đòi hỏi phân tích chứng cứ, nghĩa vụ hợp đồng và chiến lược tố tụng phù hợp.' },
     { year: '2015', title: 'Vụ án phức tạp về hình sự, dân sự và thương mại', description: 'Tham gia các vụ án hình sự nghiêm trọng, tranh chấp dân sự trên 100 tỷ đồng, hồ sơ hôn nhân và tài sản khoảng 16.500 tỷ đồng, cùng tranh chấp thương mại từ 5 triệu USD đến 8 triệu USD.' },
-    { year: '2018', title: 'Luật sư Điều hành tại Apolo Lawyers', description: 'Giữ vai trò Luật sư Điều hành tại Apolo Lawyers, phụ trách định hướng chuyên môn, chiến lược xử lý hồ sơ và trực tiếp tham gia các vụ việc trọng yếu trong nước và quốc tế.' },
+    { year: '2018', title: 'Luật sư Điều hành tại Jurion & Partners', description: 'Giữ vai trò Luật sư Điều hành tại Công ty Luật Jurion & Partners, phụ trách định hướng chuyên môn, chiến lược xử lý hồ sơ và trực tiếp tham gia các vụ việc trọng yếu trong nước và quốc tế.' },
     { year: '2020', title: 'Đầu tư, M&A và vụ việc có yếu tố quốc tế', description: 'Hỗ trợ khách hàng nước ngoài trong các hồ sơ tranh chấp, đầu tư, FDI, M&A, trọng tài và lao động; bao gồm dự án 5-20 triệu USD, giao dịch M&A 10-50 triệu USD và một phần thủ tục rút vốn của nhà đầu tư Pháp có quy mô đầu tư khoảng 1 tỷ USD tại Việt Nam.' },
-    { year: '2025', title: 'Định vị Apolo Lawyers trong tố tụng và trọng tài', description: 'Tập trung định vị Apolo Lawyers trong tố tụng, trọng tài và tranh chấp phức tạp, trên nền tảng kinh nghiệm hơn 500 vụ việc tại Tòa án, hơn 100 vụ việc trọng tài, hơn 300 hồ sơ tư vấn, giải quyết tranh chấp và đội ngũ nhân sự giỏi chuyên môn.' },
+    { year: '2025', title: 'Định vị Jurion & Partners trong tố tụng và trọng tài', description: 'Tập trung định vị Jurion & Partners trong tố tụng, trọng tài và tranh chấp phức tạp, trên nền tảng kinh nghiệm hơn 500 vụ việc tại Tòa án, hơn 100 vụ việc trọng tài, hơn 300 hồ sơ tư vấn, giải quyết tranh chấp và đội ngũ nhân sự giỏi chuyên môn.' },
   ],
   en: [
     { year: '2005', title: 'Entry into Legal Practice', description: 'Began working in the legal field, building practical foundations in legal advisory work, dispute handling and litigation support in Vietnam.' },
     { year: '2010', title: 'High Value Civil and Commercial Disputes', description: 'Participated in civil, commercial and corporate matters with values of up to approximately VND 200 billion, requiring evidence analysis, contractual assessment and appropriate litigation strategy.' },
     { year: '2015', title: 'Complex Criminal, Civil and Commercial Matters', description: 'Participated in serious criminal cases, civil disputes exceeding VND 100 billion, family and asset matters valued at approximately VND 16.5 trillion, and commercial disputes ranging from USD 5 million to USD 8 million.' },
-    { year: '2018', title: 'Managing Partner at Apolo Lawyers', description: 'Served as Managing Partner of Apolo Lawyers, overseeing professional direction, case strategy and direct involvement in significant domestic and international matters.' },
+    { year: '2018', title: 'Managing Partner at Jurion & Partners', description: 'Served as Managing Partner of Jurion & Partners, overseeing professional direction, case strategy and direct involvement in significant domestic and international matters.' },
     { year: '2020', title: 'Investment, M&A and International Matters', description: 'Supported foreign clients in disputes, investment, FDI, M&A, arbitration and labour matters, including projects valued at USD 5-20 million, M&A transactions valued at USD 10-50 million, and part of the legal procedures for the withdrawal of capital by a French investor with an investment scale of approximately USD 1 billion in Vietnam.' },
-    { year: '2025', title: 'Positioning Apolo Lawyers in Litigation and Arbitration', description: 'Focused on positioning Apolo Lawyers in litigation, arbitration and complex disputes, built on experience in more than 500 court cases, more than 100 arbitration matters, more than 300 advisory and dispute resolution matters, and a team of strong legal professionals.' },
+    { year: '2025', title: 'Positioning Jurion & Partners in Litigation and Arbitration', description: 'Focused on positioning Jurion & Partners in litigation, arbitration and complex disputes, built on experience in more than 500 court cases, more than 100 arbitration matters, more than 300 advisory and dispute resolution matters, and a team of strong legal professionals.' },
   ],
 };
 
@@ -134,7 +134,7 @@ export default async function LawyerProfilePage({ params }: Props) {
               {isVi ? 'Võ Thiện Hiển' : 'Vo Thien Hien'}
             </h1>
             <p className="mt-4 text-xl font-light text-white/75">
-              {isVi ? 'Luật sư Điều hành · Apolo Lawyers' : 'Managing Partner · Apolo Lawyers'}
+              {isVi ? 'Luật sư Điều hành · Jurion & Partners' : 'Managing Partner · Jurion & Partners'}
             </p>
             <GoldDivider width="w-24" className="mt-6" />
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
@@ -160,7 +160,7 @@ export default async function LawyerProfilePage({ params }: Props) {
             <div className="absolute -bottom-4 -right-4 h-24 w-24 border-b-2 border-r-2 border-accent" aria-hidden="true" />
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
-                src="https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/career/hien-about-indoor-371d154d.webp"
+                src="/images/legacy/hien-about-indoor-371d154d.webp"
                 alt={isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}
                 fill
                 priority
@@ -218,7 +218,7 @@ export default async function LawyerProfilePage({ params }: Props) {
                 {isVi ? (
                   <>
                     <p>
-                      Luật sư Võ Thiện Hiển là luật sư Việt Nam có hơn 20 năm kinh nghiệm hành nghề trong lĩnh vực tố tụng, trọng tài, giải quyết tranh chấp và tư vấn pháp lý tại Việt Nam. Từ năm 2018, ông giữ vai trò Luật sư Điều hành tại Apolo Lawyers, phụ trách định hướng chuyên môn và trực tiếp tham gia xử lý các vụ việc có yếu tố trong nước và nước ngoài.
+                      Luật sư Võ Thiện Hiển là luật sư Việt Nam có hơn 20 năm kinh nghiệm hành nghề trong lĩnh vực tố tụng, trọng tài, giải quyết tranh chấp và tư vấn pháp lý tại Việt Nam. Từ năm 2018, ông giữ vai trò Luật sư Điều hành Công ty Luật Jurion & Partners, trước đây là Apolo Lawyers; ông phụ trách định hướng chuyên môn và trực tiếp tham gia xử lý các vụ việc có yếu tố trong nước và nước ngoài.
                     </p>
                     <p>
                       Trong quá trình hành nghề, Luật sư Võ Thiện Hiển đã tham gia hơn 500 vụ việc tại Tòa án, hơn 100 vụ việc trọng tài và hơn 300 hồ sơ tư vấn, hỗ trợ giải quyết tranh chấp. Kinh nghiệm thực tiễn này giúp ông tiếp cận vụ việc từ nhiều góc độ, bao gồm pháp lý, chứng cứ, thủ tục, đàm phán và khả năng thi hành kết quả giải quyết tranh chấp.
@@ -236,7 +236,7 @@ export default async function LawyerProfilePage({ params }: Props) {
                 ) : (
                   <>
                     <p>
-                      Attorney Vo Thien Hien is a Vietnamese attorney with more than 20 years of legal practice experience in litigation, arbitration, dispute resolution and legal advisory work in Vietnam. Since 2018, he has served as the Managing Partner of Apolo Lawyers, overseeing professional direction and directly handling matters involving both domestic and foreign elements.
+                      Attorney Vo Thien Hien is a Vietnamese attorney with more than 20 years of legal practice experience in litigation, arbitration, dispute resolution and legal advisory work in Vietnam. Since 2018, he has served as the Managing Partner of Jurion & Partners, formerly known as Apolo Lawyers, where he oversees professional direction and directly handles matters involving both domestic and foreign elements.
                     </p>
                     <p>
                       Throughout his legal career, Attorney Vo Thien Hien has been involved in more than 500 court cases, more than 100 arbitration matters and more than 300 advisory and dispute resolution matters. This practical experience allows him to approach each matter from multiple perspectives, including legal analysis, evidence, procedure, negotiation and the enforceability of dispute resolution outcomes.

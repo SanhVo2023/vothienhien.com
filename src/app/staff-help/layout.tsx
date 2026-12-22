@@ -10,7 +10,7 @@ import { beVietnamPro, playfairDisplay } from '@/lib/fonts';
 // Georgia headings lacked Vietnamese glyphs and broke mid-word.
 export const metadata: Metadata = {
   title: 'Hướng dẫn sử dụng CMS — Nội bộ',
-  description: 'Hướng dẫn đăng bài viết cho nhân sự nội bộ Apolo Lawyers.',
+  description: 'Hướng dẫn đăng bài viết cho nhân sự nội bộ Jurion & Partners.',
   robots: { index: false, follow: false, nocache: true },
 };
 

@@ -6,39 +6,40 @@ import type { Metadata, Viewport } from 'next';
 // it is localhost (fine for dev).
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://vothienhien.com';
 const OG_IMAGE =
-  'https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/vothienhien.com/og/og-default-a229973b.webp';
+  '/images/legacy/og-default-a229973b.webp';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Luật sư Võ Thiện Hiển | Vo Thien Hien — Managing Partner, Apolo Lawyers',
-    template: '%s | Võ Thiện Hiển — Apolo Lawyers',
+    default: 'Luật sư Võ Thiện Hiển | Vo Thien Hien — Managing Partner, Jurion & Partners',
+    template: '%s | Võ Thiện Hiển — Jurion & Partners',
   },
   description:
-    'Luật sư Võ Thiện Hiển (Vo Thien Hien) - Managing Partner tại Apolo Lawyers. Chuyên gia tranh tụng, tư vấn pháp lý doanh nghiệp và giải quyết tranh chấp tại Thành phố Hồ Chí Minh.',
-  applicationName: 'Võ Thiện Hiển — Apolo Lawyers',
+    'Luật sư Võ Thiện Hiển (Vo Thien Hien), Luật sư Điều hành Công ty Luật Jurion & Partners, hành nghề tranh tụng, tư vấn pháp lý doanh nghiệp và giải quyết tranh chấp tại Thành phố Hồ Chí Minh.',
+  applicationName: 'Võ Thiện Hiển — Jurion & Partners',
   authors: [{ name: 'Vo Thien Hien' }],
-  creator: 'Apolo Lawyers',
-  publisher: 'Apolo Lawyers',
+  creator: 'Jurion & Partners',
+  publisher: 'Jurion & Partners',
   keywords: [
-    'Võ Thiện Hiển', 'Vo Thien Hien', 'luật sư Apolo Lawyers',
+    'Võ Thiện Hiển', 'Vo Thien Hien', 'luật sư Jurion & Partners',
     'luật sư tranh tụng', 'trọng tài thương mại', 'giải quyết tranh chấp',
-    'attorney Vietnam', 'litigation lawyer Vietnam', 'arbitration', 'Apolo Lawyers',
+    'attorney Vietnam', 'litigation lawyer Vietnam', 'arbitration', 'Jurion & Partners',
   ],
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
   manifest: '/site.webmanifest',
   robots: {
-    index: true,
-    follow: true,
+    index: process.env.APOLO_ENVIRONMENT === 'production',
+    follow: process.env.APOLO_ENVIRONMENT === 'production',
     googleBot: {
-      index: true,
-      follow: true,
+      index: process.env.APOLO_ENVIRONMENT === 'production',
+      follow: process.env.APOLO_ENVIRONMENT === 'production',
       'max-image-preview': 'large',
       'max-snippet': -1,
       'max-video-preview': -1,
@@ -46,18 +47,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'Võ Thiện Hiển — Apolo Lawyers',
+    siteName: 'Võ Thiện Hiển — Jurion & Partners',
     locale: 'vi_VN',
     alternateLocale: ['en_US'],
     url: '/',
-    title: 'Luật sư Võ Thiện Hiển | Vo Thien Hien — Managing Partner, Apolo Lawyers',
+    title: 'Luật sư Võ Thiện Hiển | Vo Thien Hien — Managing Partner, Jurion & Partners',
     description:
       'Hơn 20 năm kinh nghiệm trong tố tụng, trọng tài và giải quyết tranh chấp tại Việt Nam.',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Võ Thiện Hiển — Apolo Lawyers' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Võ Thiện Hiển — Jurion & Partners' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Luật sư Võ Thiện Hiển — Managing Partner, Apolo Lawyers',
+    title: 'Luật sư Võ Thiện Hiển — Managing Partner, Jurion & Partners',
     description:
       'Hơn 20 năm kinh nghiệm trong tố tụng, trọng tài và giải quyết tranh chấp tại Việt Nam.',
     images: [OG_IMAGE],

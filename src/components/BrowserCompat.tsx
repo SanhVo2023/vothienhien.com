@@ -47,7 +47,8 @@ export default function BrowserCompat({ locale }: Props) {
       body: ${JSON.stringify(copy.body)},
       update: ${JSON.stringify(copy.update)},
       dismiss: ${JSON.stringify(copy.dismiss)},
-      contact: ${JSON.stringify(copy.contact)}
+      contact: ${JSON.stringify(copy.contact)},
+      email: ${JSON.stringify(isVi ? 'contact@jurion.com.vn' : 'contact@jurionpartners.com')}
     };
     var overlay = document.createElement('div');
     overlay.id = 'vth-browser-compat';
@@ -62,7 +63,7 @@ export default function BrowserCompat({ locale }: Props) {
         '<p style="font-size:15px;line-height:1.65;color:rgba(255,255,255,0.78);margin:0 0 24px;">' + copy.body + '</p>' +
         '<div style="display:flex;flex-direction:column;gap:10px;align-items:stretch;">' +
           '<a href="https://support.apple.com/en-us/108382" target="_blank" rel="noopener" style="display:inline-block;padding:12px 24px;background:#C5A55A;color:#0A0A0A;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">' + copy.update + '</a>' +
-          '<a href="mailto:contact@apolo.com.vn" style="display:inline-block;padding:12px 24px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.25);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.08em;">' + copy.contact + ': contact@apolo.com.vn</a>' +
+          '<a href="mailto:' + copy.email + '" style="display:inline-block;padding:12px 24px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.25);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.08em;">' + copy.contact + ': ' + copy.email + '</a>' +
           '<button type="button" id="vth-bc-dismiss" style="margin-top:8px;padding:10px;background:none;border:0;color:rgba(255,255,255,0.45);font-size:12px;cursor:pointer;letter-spacing:0.06em;text-decoration:underline;">' + copy.dismiss + '</button>' +
         '</div>' +
       '</div>';

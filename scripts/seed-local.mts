@@ -24,9 +24,19 @@ if (fs.existsSync(envPath)) {
 
 import { getPayload } from 'payload';
 import config from '../src/payload.config';
+import type { Credential, Publication, TimelineEvent } from '../src/payload-types';
 
 import viArticles from './seo-articles-vi.json' with { type: 'json' };
 import enArticles from './seo-articles-en.json' with { type: 'json' };
+
+function publicationCategory(value: string): NonNullable<Publication['category']> {
+  if (value === 'analysis' || value === 'guide' || value === 'commentary' || value === 'case-study') return value;
+  throw new Error('Unsupported publication category');
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message.substring(0, 60) : 'Unknown error';
+}
 
 async function seed() {
   console.log('\n=== Seeding PayloadCMS via Local API ===\n');
@@ -49,8 +59,8 @@ async function seed() {
     try {
       await payload.create({ collection: 'practice-areas', data: pa });
       console.log(`  Created: ${pa.title}`);
-    } catch (e: any) {
-      console.log(`  Skip (exists?): ${pa.title} - ${e.message?.substring(0, 60)}`);
+    } catch (e) {
+      console.log(`  Skip (exists?): ${pa.title} - ${errorMessage(e)}`);
     }
   }
 
@@ -64,14 +74,14 @@ async function seed() {
         data: {
           title: article.title,
           slug: article.slug,
-          category: article.category,
+          category: publicationCategory(article.category),
           excerpt: article.excerpt,
           publishedDate: article.publishedDate,
         },
       });
       console.log(`  Created: ${article.slug}`);
-    } catch (e: any) {
-      console.log(`  Skip: ${article.slug} - ${e.message?.substring(0, 60)}`);
+    } catch (e) {
+      console.log(`  Skip: ${article.slug} - ${errorMessage(e)}`);
     }
   }
 
@@ -85,20 +95,20 @@ async function seed() {
         data: {
           title: article.title,
           slug: article.slug,
-          category: article.category,
+          category: publicationCategory(article.category),
           excerpt: article.excerpt,
           publishedDate: article.publishedDate,
         },
       });
       console.log(`  Created: ${article.slug}`);
-    } catch (e: any) {
-      console.log(`  Skip: ${article.slug} - ${e.message?.substring(0, 60)}`);
+    } catch (e) {
+      console.log(`  Skip: ${article.slug} - ${errorMessage(e)}`);
     }
   }
 
   // Seed Credentials
   console.log('\n--- Credentials ---');
-  const credentials = [
+  const credentials: Pick<Credential, 'type' | 'title' | 'institution' | 'year' | 'order'>[] = [
     { type: 'education', title: 'Cử nhân Luật', institution: 'Đại học Luật TP. Hồ Chí Minh', year: 2005, order: 1 },
     { type: 'education', title: 'Thạc sĩ Luật Kinh tế', institution: 'Đại học Luật TP. Hồ Chí Minh', year: 2010, order: 2 },
     { type: 'certification', title: 'Chứng chỉ Hành nghề Luật sư', institution: 'Bộ Tư pháp Việt Nam', year: 2006, order: 3 },
@@ -108,14 +118,14 @@ async function seed() {
     try {
       await payload.create({ collection: 'credentials', data: c });
       console.log(`  Created: ${c.title}`);
-    } catch (e: any) {
+    } catch {
       console.log(`  Skip: ${c.title}`);
     }
   }
 
   // Seed Timeline Events
   console.log('\n--- Timeline Events ---');
-  const events = [
+  const events: Pick<TimelineEvent, 'year' | 'title' | 'type' | 'order'>[] = [
     { year: 2005, title: 'Tốt nghiệp Cử nhân Luật', type: 'career', order: 1 },
     { year: 2006, title: 'Bắt đầu hành nghề Luật sư', type: 'career', order: 2 },
     { year: 2010, title: 'Hoàn thành Thạc sĩ Luật Kinh tế', type: 'achievement', order: 3 },
@@ -127,7 +137,7 @@ async function seed() {
     try {
       await payload.create({ collection: 'timeline-events', data: e });
       console.log(`  Created: ${e.title}`);
-    } catch (err: any) {
+    } catch {
       console.log(`  Skip: ${e.title}`);
     }
   }
@@ -144,7 +154,7 @@ async function seed() {
     try {
       await payload.create({ collection: 'perspectives', data: p });
       console.log(`  Created: ${p.slug}`);
-    } catch (e: any) {
+    } catch {
       console.log(`  Skip: ${p.slug}`);
     }
   }

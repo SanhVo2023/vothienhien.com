@@ -46,5 +46,9 @@ export const routing = defineRouting({
       vi: '/lien-he',
       en: '/contact',
     },
+    '/chinh-sach-bao-mat': {
+      vi: '/chinh-sach-bao-mat',
+      en: '/privacy-policy',
+    },
   },
 });

@@ -2,10 +2,18 @@ import { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import JsonLd from '@/components/JsonLd';
+import SiteImage from '@/components/SiteImage';
 import SectionHeading from '@/components/ui/SectionHeading';
 import GoldDivider from '@/components/ui/GoldDivider';
 import { Link } from '@/i18n/navigation';
 import { IMAGES } from '@/lib/images';
+import { fetchPublishedCards, type PublicationCard } from '@/lib/publication-cards';
+import { articleThumbForSlug } from '@/lib/article-thumbs';
+import { canonicalPublicationSlug } from '@/lib/publication-slugs';
+
+// Reads the CMS on every request (Cloudflare D1), so a publish or unpublish in
+// /admin shows at once and drafts never reach visitors.
+export const dynamic = 'force-dynamic';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -46,31 +54,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Fallback rotation used only when a slug-specific image isn't found in IMAGES.
-// All six entries are DISTINCT so no two cards inside one visible grid row of
-// six share a thumbnail (QA-VTH-059/066: land-dispute appeared twice per grid).
-const articleThumbnails = [
-  { src: IMAGES.articleLandDispute.cdn, alt: IMAGES.articleLandDispute.alt },
-  { src: IMAGES.articleCorporateLaw.cdn, alt: IMAGES.articleCorporateLaw.alt },
-  { src: IMAGES.articleLaborRights.cdn, alt: IMAGES.articleLaborRights.alt },
-  { src: IMAGES.articleForeignInvestment.cdn, alt: IMAGES.articleForeignInvestment.alt },
-  { src: IMAGES.articleDivorceInternational.cdn, alt: IMAGES.articleDivorceInternational.alt },
-  { src: IMAGES.articleCriminalDefense.cdn, alt: IMAGES.articleCriminalDefense.alt },
-];
-
-// Per-slug image lookup — `IMAGES['article' + PascalCase(slug)]`, populated by
-// tools/image-generator-ui /batch for the 58 SEO articles. Falls back to the
-// index-cycling thumbnails for older sample articles whose images live under
-// shorter keys (articleCorporateLaw, articleLandDispute, …).
-function articleThumbForSlug(slug: string, index: number) {
-  const key = ('article-' + slug)
-    .split('-')
-    .map((p, i) => (i === 0 ? p : p.charAt(0).toUpperCase() + p.slice(1)))
-    .join('') as keyof typeof IMAGES;
-  const direct = IMAGES[key];
-  if (direct) return { src: direct.cdn, alt: direct.alt };
-  return articleThumbnails[index % articleThumbnails.length];
-}
 
 
 const publications = {
@@ -176,33 +159,7 @@ const publications = {
   ],
 };
 
-// Map Payload `category` enum to the display label for each locale.
-const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
-  analysis: { vi: 'Phân tích', en: 'Analysis' },
-  guide: { vi: 'Hướng dẫn', en: 'Guide' },
-  commentary: { vi: 'Bình luận', en: 'Commentary' },
-  'case-study': { vi: 'Nghiên cứu vụ việc', en: 'Case Study' },
-};
-
-type ListArticle = {
-  slug: string;
-  title: string;
-  category: string;
-  date: string;
-  excerpt: string;
-  readTime: string;
-  /** CMS featuredImage URL, when set — takes precedence over the images.ts map. */
-  image?: string;
-};
-
-function formatDate(iso: string | undefined, locale: 'vi' | 'en'): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  return locale === 'vi'
-    ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`
-    : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-}
+type ListArticle = PublicationCard & { readTime: string };
 
 function estimateReadTime(excerpt: string | undefined, locale: 'vi' | 'en'): string {
   // Lightweight estimate from excerpt length — actual word count would need
@@ -213,43 +170,9 @@ function estimateReadTime(excerpt: string | undefined, locale: 'vi' | 'en'): str
 }
 
 async function fetchCmsPublications(locale: 'vi' | 'en'): Promise<ListArticle[]> {
-  // Source of truth for the 58 imported SEO articles. Hardcoded `publications`
-  // above holds the 6 hand-tuned sample articles whose full body lives inline
-  // in [slug]/page.tsx — they're kept and merged ahead of CMS results.
-  //
-  // EN requests disable Payload's locale fallback so Vietnamese-only articles
-  // are EXCLUDED from the English listing instead of appearing untranslated
-  // under English chrome (QA-VTH-016/030/038).
-  const candidates = [process.env.NEXT_PUBLIC_SITE_URL, 'http://localhost:3000', 'http://localhost:3001'].filter(Boolean) as string[];
-  const fallbackParam = locale === 'en' ? '&fallback-locale=none' : '';
-  for (const base of candidates) {
-    try {
-      // depth=1 so the related `featuredImage` upload is populated (with its url).
-      const res = await fetch(
-        `${base}/api/publications?limit=100&depth=1&locale=${locale}${fallbackParam}&sort=-publishedDate`,
-        { next: { revalidate: 3600 }, signal: AbortSignal.timeout(6000) },
-      );
-      if (!res.ok) continue;
-      const data = await res.json();
-      return (data?.docs ?? [])
-        .filter((d: { title?: string }) => Boolean(d.title?.trim()))
-        .map((d: { slug: string; title: string; excerpt?: string; category?: string; publishedDate?: string; featuredImage?: { url?: string } }) => ({
-          slug: d.slug,
-          title: d.title.trim(),
-          category: CATEGORY_LABELS[d.category ?? 'analysis']?.[locale] ?? d.category ?? '',
-          date: formatDate(d.publishedDate, locale),
-          excerpt: (d.excerpt ?? '').trim(),
-          readTime: estimateReadTime(d.excerpt, locale),
-          image: d.featuredImage?.url,
-        }));
-    } catch {
-      // try next base URL
-    }
-  }
-  // Every base failed (typically pooler exhaustion, QA-VTH-003/004): fail the
-  // request with a 500 instead of silently rendering an article-less listing —
-  // a 500 is never indexed, a wrongly-empty page can be.
-  throw new Error('publications listing: CMS unreachable on all base URLs');
+  // Published articles only (see fetchPublishedCards); drafts stay hidden.
+  const cards = await fetchPublishedCards(locale);
+  return cards.map((card) => ({ ...card, readTime: estimateReadTime(card.excerpt, locale) }));
 }
 
 export default async function PublicationsPage({ params, searchParams }: Props) {
@@ -261,12 +184,16 @@ export default async function PublicationsPage({ params, searchParams }: Props) 
   const t = await getTranslations();
   const isVi = locale === 'vi';
   const localeKey: 'vi' | 'en' = isVi ? 'vi' : 'en';
-  const featured = publications[localeKey];
   const cmsArticles = await fetchCmsPublications(localeKey);
-  const seen = new Set(featured.map((a) => a.slug));
+  // The six hand-tuned sample articles keep their July place at the top, but
+  // only while the CMS has them published (unpublishing one in /admin hides it).
+  // Their English URLs are aliases of the CMS slug, hence the canonical match.
+  const published = new Set(cmsArticles.map((a) => canonicalPublicationSlug(a.slug)));
+  const featured = publications[localeKey].filter((a) => published.has(canonicalPublicationSlug(a.slug)));
+  const seen = new Set(featured.map((a) => canonicalPublicationSlug(a.slug)));
   const allArticles: ListArticle[] = [
     ...featured,
-    ...cmsArticles.filter((a) => !seen.has(a.slug)),
+    ...cmsArticles.filter((a) => !seen.has(canonicalPublicationSlug(a.slug))),
   ];
 
   // Server-side category filter via ?cat=<slug>. Active filter compares the
@@ -384,9 +311,10 @@ export default async function PublicationsPage({ params, searchParams }: Props) 
             {pageArticles.map((article, index) => {
               // Prefer the CMS featuredImage (editor-managed); fall back to the
               // per-slug images.ts map for the hand-tuned sample articles.
+              const fallbackThumb = articleThumbForSlug(article.slug, (safePage - 1) * PAGE_SIZE + index);
               const thumb = article.image
                 ? { src: article.image, alt: article.title }
-                : articleThumbForSlug(article.slug, (safePage - 1) * PAGE_SIZE + index);
+                : fallbackThumb;
               return (
                 <Link
                   key={article.slug}
@@ -396,9 +324,11 @@ export default async function PublicationsPage({ params, searchParams }: Props) 
                   <article className="bg-surface border border-border-gold/20 hover:border-accent/50 transition-all duration-500 overflow-hidden h-full">
                     {/* Thumbnail Image */}
                     <div className="relative w-full h-52 overflow-hidden">
-                      <Image
+                      <SiteImage
                         src={thumb.src}
                         alt={thumb.alt}
+                        fallbackSrc={fallbackThumb.src}
+                        fallbackAlt={fallbackThumb.alt}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
                         sizes="(max-width: 768px) 100vw, 50vw"

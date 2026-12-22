@@ -9,7 +9,7 @@
     "contact": "Liên hệ"
   },
   "hero": {
-    "subtitle": "LUẬT SƯ ĐIỀU HÀNH · APOLO LAWYERS",
+    "subtitle": "LUẬT SƯ ĐIỀU HÀNH\u00a0· JURION\u00a0&\u00a0PARTNERS",
     "name": "Võ Thiện Hiển",
     "tagline": "Đồng hành pháp lý đáng tin cậy cho doanh nghiệp và cá nhân",
     "cta": "Đặt Lịch Tư Vấn"
@@ -130,7 +130,7 @@
     "copyright": "Bản quyền",
     "allRightsReserved": "Tất cả quyền được bảo lưu",
     "managingPartner": "Luật sư Điều hành",
-    "firmName": "Công ty Luật Apolo Lawyers"
+    "firmName": "Công ty Luật Jurion & Partners"
   },
   "common": {
     "readMore": "Đọc thêm",
@@ -144,8 +144,8 @@
     "memberships": "Thành viên tổ chức"
   },
   "meta": {
-    "defaultTitle": "Luật sư Võ Thiện Hiển - Luật sư Điều hành | Apolo Lawyers",
-    "defaultDescription": "Luật sư Võ Thiện Hiển - Luật sư Điều hành tại Công ty Luật Apolo Lawyers. Chuyên tư vấn pháp luật dân sự, đất đai, doanh nghiệp và tranh tụng."
+    "defaultTitle": "Luật sư Võ Thiện Hiển - Luật sư Điều hành | Jurion & Partners",
+    "defaultDescription": "Luật sư Võ Thiện Hiển - Luật sư Điều hành tại Công ty Luật Jurion & Partners. Chuyên tư vấn pháp luật dân sự, đất đai, doanh nghiệp và tranh tụng."
   },
   "notFound": {
     "label": "404",

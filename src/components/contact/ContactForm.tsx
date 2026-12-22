@@ -3,8 +3,11 @@
 import { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import Button from '@/components/ui/Button';
+import { ContactVerification } from '@/components/ContactVerification';
 
-export default function ContactForm() {
+// Enquiries are checked with Cloudflare Turnstile, saved in the CMS and sent to
+// the firm's mailbox by /api/contact (settings: Contact Settings in /admin).
+export default function ContactForm({ intake }: { intake?: { enabled?: boolean; turnstileSiteKey?: string | null } }) {
   const t = useTranslations('contact');
   const locale = useLocale();
   const isVi = locale === 'vi';
@@ -19,6 +22,8 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [verified, setVerified] = useState(false);
+  const [verificationAttempt, setVerificationAttempt] = useState(0);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -28,8 +33,10 @@ export default function ContactForm() {
     if (error) setError('');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!verified || isSubmitting) return;
+    const verification = new FormData(e.currentTarget);
     setError('');
 
     // Client-side validation
@@ -62,13 +69,14 @@ export default function ContactForm() {
           matterType: formData.matterType,
           message: formData.message.trim(),
           language: formData.languagePreference,
+          requestId: verification.get('requestId'),
+          token: verification.get('token'),
         }),
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to submit');
+      const data: unknown = await response.json().catch(() => null);
+      if (!response.ok || !data || typeof data !== 'object' || !('success' in data) || data.success !== true) {
+        throw new Error(response.status === 429 ? 'rate_limited' : response.status === 409 ? 'request_conflict' : 'unconfirmed');
       }
 
       setSubmitted(true);
@@ -80,8 +88,14 @@ export default function ContactForm() {
         message: '',
         languagePreference: locale,
       });
-    } catch {
-      setError(isVi ? 'Đã có lỗi xảy ra. Vui lòng thử lại.' : 'Something went wrong. Please try again.');
+    } catch (reason) {
+      // Each attempt needs a fresh verification; the typed details are kept.
+      setVerified(false);
+      setVerificationAttempt((value) => value + 1);
+      const code = reason instanceof Error ? reason.message : '';
+      if (code === 'rate_limited') setError(isVi ? 'Vui lòng chờ một phút rồi xác minh và gửi lại.' : 'Please wait one minute, complete verification and try again.');
+      else if (code === 'request_conflict') setError(isVi ? 'Yêu cầu trước đã được lưu với nội dung khác. Vui lòng liên hệ trực tiếp để cập nhật.' : 'Your earlier enquiry was saved with different details. Contact us directly to update it.');
+      else setError(isVi ? 'Chưa gửi được yêu cầu. Nội dung của bạn vẫn được giữ lại; vui lòng thử lại hoặc liên hệ qua email.' : 'Your request could not be sent. Your details are still here; try again or contact us by email.');
     } finally {
       setIsSubmitting(false);
     }
@@ -257,8 +271,19 @@ export default function ContactForm() {
         </div>
       </div>
 
+      {/* Verification (Cloudflare Turnstile) */}
+      <div className="text-text-secondary">
+        <ContactVerification
+          enabled={intake?.enabled}
+          siteKey={intake?.turnstileSiteKey}
+          locale={isVi ? 'vi' : 'en'}
+          resetKey={verificationAttempt}
+          onVerified={setVerified}
+        />
+      </div>
+
       {/* Submit */}
-      <Button type="submit" variant="primary" size="lg" className="w-full" disabled={isSubmitting}>
+      <Button type="submit" variant="primary" size="lg" className="w-full" disabled={isSubmitting || !verified}>
         {isSubmitting ? (
           <span className="flex items-center justify-center gap-2">
             <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">

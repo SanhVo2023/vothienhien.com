@@ -298,7 +298,7 @@ export default async function PerspectiveDetailPage({ params }: Props) {
                 {isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}
               </p>
               <p className="text-text-secondary text-sm mt-1">
-                {isVi ? 'Luật sư Điều hành - Apolo Lawyers' : 'Managing Partner - Apolo Lawyers'}
+                {isVi ? 'Luật sư Điều hành - Jurion & Partners' : 'Managing Partner - Jurion & Partners'}
               </p>
               <p className="text-text-secondary text-sm mt-2 leading-relaxed">
                 {isVi
@@ -356,7 +356,7 @@ export default async function PerspectiveDetailPage({ params }: Props) {
                 {isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}
               </p>
               <p className="text-accent text-sm font-medium mt-1">
-                {isVi ? 'Luật sư Điều hành - Apolo Lawyers' : 'Managing Partner - Apolo Lawyers'}
+                {isVi ? 'Luật sư Điều hành - Jurion & Partners' : 'Managing Partner - Jurion & Partners'}
               </p>
               <p className="text-text-secondary text-sm mt-3 leading-relaxed">
                 {isVi

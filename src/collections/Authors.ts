@@ -5,7 +5,7 @@ import type { CollectionConfig } from 'payload'
  * login accounts). Reuses the editorial-team pattern from law.pro.vn.
  *
  * Two canonical slugs in the ecosystem:
- *   - `editorial-team`   → Apolo Editorial Team (default for non-Hien posts)
+ *   - `editorial-team`   → Jurion & Partners Editorial Team (default for non-Hien posts)
  *   - `vo-thien-hien`    → Mr Hien himself, only on articles he personally authored
  */
 export const Authors: CollectionConfig = {
@@ -39,7 +39,7 @@ export const Authors: CollectionConfig = {
       type: 'text',
       localized: true,
       admin: {
-        description: 'e.g. "Managing Partner", "Apolo Editorial Team", "Senior Associate".',
+        description: 'e.g. "Managing Partner", "Jurion & Partners Editorial Team", "Senior Associate".',
       },
     },
     {

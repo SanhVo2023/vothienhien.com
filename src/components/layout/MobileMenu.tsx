@@ -1,9 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect } from 'react';
+import { useSwitchLocale } from '@/lib/use-switch-locale';
 
 type NavItem = {
   readonly key: string;
@@ -20,7 +21,6 @@ type Props = {
 export default function MobileMenu({ isOpen, onClose, locale, navItems }: Props) {
   const t = useTranslations('nav');
   const pathname = usePathname();
-  const router = useRouter();
 
   // Lock body scroll when open
   useEffect(() => {
@@ -34,8 +34,9 @@ export default function MobileMenu({ isOpen, onClose, locale, navItems }: Props)
     };
   }, [isOpen]);
 
+  const followAlternate = useSwitchLocale();
   const switchLocale = (newLocale: 'vi' | 'en') => {
-    router.replace(pathname as '/', { locale: newLocale });
+    followAlternate(newLocale);
     onClose();
   };
 

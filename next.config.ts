@@ -1,10 +1,10 @@
-import dns from 'node:dns';
 import type { NextConfig } from 'next';
 import { withPayload } from '@payloadcms/next/withPayload';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 
-// Force IPv4 first — fixes Supabase IPv6-only DNS resolution on some networks
-dns.setDefaultResultOrder('ipv4first');
+initOpenNextCloudflareForDev({ remoteBindings: false });
+const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000');
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -22,9 +22,22 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ['jose'],
+  experimental: {
+    cpus: 1,
+    staticGenerationMinPagesPerWorker: 1000,
+    staticGenerationMaxConcurrency: 1,
+    staticGenerationRetryCount: 3,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
+      {
+        protocol: siteOrigin.protocol === 'http:' ? 'http' : 'https',
+        hostname: siteOrigin.hostname,
+        port: siteOrigin.port,
+        pathname: '/api/media/file/**',
+      },
       {
         protocol: 'https',
         hostname: 'pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev',
@@ -45,7 +58,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Serve the internal staff guide at /admin/help while the actual page lives
-    // OUTSIDE the Payload route group (so it never depends on Payload init / DB).
+    // OUTSIDE the Payload route group, authenticating the existing CMS session.
     // beforeFiles runs before filesystem routes, so this wins over Payload's
     // /admin/[[...segments]] catch-all.
     return {
@@ -72,4 +85,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(withNextIntl(nextConfig));
+export default withNextIntl(withPayload(nextConfig, { devBundleServerPackages: false }));

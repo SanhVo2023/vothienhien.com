@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import Image from 'next/image';
+import { useSwitchLocale } from '@/lib/use-switch-locale';
 import MobileMenu from './MobileMenu';
-import { IMAGES } from '@/lib/images';
 
 const navItems = [
   { key: 'home' as const, href: '/' as const },
@@ -18,7 +18,6 @@ const navItems = [
 export default function Header({ locale }: { locale: string }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
-  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -31,9 +30,7 @@ export default function Header({ locale }: { locale: string }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const switchLocale = (newLocale: 'vi' | 'en') => {
-    router.replace(pathname as '/', { locale: newLocale });
-  };
+  const switchLocale = useSwitchLocale();
 
   return (
     <>
@@ -49,13 +46,19 @@ export default function Header({ locale }: { locale: string }) {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex items-center justify-between py-5">
             {/* Logo */}
-            <Link href="/" className="group flex items-center gap-3">
+            {/* Below sm the logo sits above the name: beside it, the name broke
+                into three lines on 360-390px phones. */}
+            <Link href="/" className="group flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+              {/* Official Jurion & Partners logo in place of the old laurel mark:
+                  file 06 (transparent; crop and scale only), the header logo for
+                  all sites under the 24/11/2026 brand standard. */}
               <Image
-                src={IMAGES.logoSymbolic4LaurelScales.local}
-                alt="Vo Thien Hien — Managing Partner mark"
-                width={40}
-                height={40}
-                className="rounded-full ring-1 ring-accent/20"
+                src="/asset/jurion/jurion-logo-transparent.webp"
+                alt="Jurion & Partners"
+                width={110}
+                height={28}
+                priority
+                className="h-6 w-auto shrink-0 sm:h-7"
               />
               <div className="flex flex-col">
                 <span
@@ -74,14 +77,18 @@ export default function Header({ locale }: { locale: string }) {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden items-center gap-10 lg:flex">
+            {/* gap-8 (July: gap-10) makes room for the wider official logo.
+                From xl (1280px) up only: with the official logo the Vietnamese
+                labels wrapped onto two lines between 1024 and 1255px, so those
+                widths use the menu button instead. Between 1280 and 1359px the gaps\n                and letter-spacing are a little tighter: with a 17px scrollbar the\n                Vietnamese menu otherwise came within 5px of the name (23/12/2026). */}
+            <nav className="hidden items-center gap-6 xl:flex min-[1360px]:gap-8">
               {navItems.map((item) => {
                 const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
                 return (
                   <Link
                     key={item.key}
                     href={item.href}
-                    className={`relative font-[family-name:var(--font-inter)] text-xs font-medium uppercase tracking-[0.2em] transition-colors duration-300 ${
+                    className={`relative whitespace-nowrap font-[family-name:var(--font-inter)] text-xs font-medium uppercase tracking-[0.16em] min-[1360px]:tracking-[0.2em] transition-colors duration-300 ${
                       isActive
                         ? 'text-accent'
                         : scrolled
@@ -138,7 +145,7 @@ export default function Header({ locale }: { locale: string }) {
               {/* Mobile Hamburger */}
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="relative flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+                className="relative flex h-10 w-10 flex-col items-center justify-center gap-1.5 xl:hidden"
                 aria-label="Open menu"
               >
                 <span

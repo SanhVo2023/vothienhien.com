@@ -3,14 +3,15 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
-import { IMAGES } from '@/lib/images';
 import {
+  BRANCH_OFFICE,
   CALL_CENTER,
   CALL_CENTER_WA,
   CALL_CENTER_E164,
-  EMAIL,
   HEAD_OFFICE,
   PERSONAL_CONTACT,
+  contactLabels,
+  firmEmail,
   protectAddress,
 } from '@/lib/address';
 
@@ -26,7 +27,7 @@ const navItems = [
 // are live — tapping in mobile was landing on error pages and Mr Hien's
 // tester flagged it. When a property goes live, promote its entry back
 // to a link by adding an `href` and switching the JSX below.
-const ECOSYSTEM_BRANDS = ['Apolo Lawyers', 'Lawyers in Vietnam', 'Apolo Legal'] as const;
+const ECOSYSTEM_BRANDS = ['Jurion & Partners', 'Lawyers in Vietnam', 'Jurion Legal'] as const;
 
 // Editable footer content from the CMS `footer` global (Globals → Footer).
 // Every field is optional — when blank the footer falls back to the current
@@ -44,13 +45,16 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
   const tFooter = useTranslations('footer');
   const isVi = locale === 'vi';
   const office = isVi ? HEAD_OFFICE.vi : HEAD_OFFICE.en;
+  const branch = isVi ? BRANCH_OFFICE.vi : BRANCH_OFFICE.en;
+  const labels = contactLabels(locale);
+  const email = firmEmail(locale);
   const callCenter = isVi ? CALL_CENTER.vi : CALL_CENTER.en;
   const personalPhone = isVi ? PERSONAL_CONTACT.phone.vi : PERSONAL_CONTACT.phone.en;
 
   // CMS overrides (trimmed) with fallbacks to the existing content.
   const cmsDescription = data?.description?.trim() || tFooter('managingPartner');
   const cmsAddress = protectAddress(data?.address1?.trim() || office.address);
-  const cmsAddress2 = data?.address2?.trim() || '';
+  const cmsAddress2 = protectAddress(data?.address2?.trim() || branch.address);
   const ecosystem =
     data?.ecosystemLinks && data.ecosystemLinks.length > 0
       ? data.ecosystemLinks
@@ -65,13 +69,19 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
           {/* Column 1: Logo & Description */}
           <div className="lg:pr-8">
-            <div className="flex items-center gap-3">
+            {/* flex-wrap: on narrow columns the name moves under the logo
+                instead of breaking across lines. */}
+            <div className="flex flex-wrap items-center gap-3">
+              {/* Official Jurion & Partners logo, file 06 (transparent; crop and
+                  scale only), as in the header. File 04 carries its own pure-black
+                  ground, which showed as a box on this #0a0a0a footer (23/12/2026;
+                  same change as lawyer.id.vn and law.org.vn). */}
               <Image
-                src={IMAGES.logoSymbolic4LaurelScales.local}
-                alt="Vo Thien Hien — Managing Partner mark"
-                width={44}
-                height={44}
-                className="rounded-full gold-glow ring-1 ring-accent/25"
+                src="/asset/jurion/jurion-logo-transparent.webp"
+                alt="Jurion & Partners"
+                width={125}
+                height={32}
+                className="h-8 w-auto"
               />
               <span className="font-[family-name:var(--font-heading)] text-xl font-semibold tracking-[0.15em] text-accent">
                 {isVi ? 'VÕ THIỆN HIỂN' : 'VO THIEN HIEN'}
@@ -86,23 +96,25 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
             </p>
 
             {/* "A member of" — three equal-size logos in a single row, no
-                captions. Per 17/05/2026 client review (R12): Apolo Lawyers,
-                Liên đoàn Luật sư Việt Nam, Association of European Attorneys. */}
+                captions. Per 17/05/2026 client review (R12): the firm (now
+                Jurion & Partners, official file 03, the only version carrying
+                "Solicitors & Litigators"), Liên đoàn Luật sư Việt Nam,
+                Association of European Attorneys. */}
             <div className="mt-6 pt-5 border-t border-white/10">
               <p className="text-[10px] uppercase tracking-[0.2em] text-white/30 mb-4">
                 {locale === 'vi' ? 'Thành viên của' : 'A member of'}
               </p>
               {/* Each logo sits in a shared 64px-tall box, vertically centered,
                   so the three align on one axis despite different aspect ratios.
-                  Apolo is kept the largest (~+20%) per client review. */}
+                  The firm is kept the largest (~+20%) per client review. */}
               <div className="flex items-center gap-7">
                 <div className="flex h-16 items-center">
                   <Image
-                    src="/asset/logo-transparent.png"
-                    alt="Apolo Lawyers - Solicitors & Litigators"
-                    width={72}
-                    height={72}
-                    className="max-h-16 w-auto opacity-70 hover:opacity-100 transition-opacity duration-300 object-contain"
+                    src="/asset/jurion/jurion-logo-full-slogan.webp"
+                    alt="Jurion & Partners – Solicitors & Litigators"
+                    width={64}
+                    height={64}
+                    className="h-16 w-16 object-contain"
                   />
                 </div>
                 <div className="flex h-16 items-center">
@@ -190,9 +202,27 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
                     d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
                   />
                 </svg>
-                <span className="leading-relaxed break-words [text-wrap:pretty]">
-                  {cmsAddress}
-                  {cmsAddress2 && <><br />{protectAddress(cmsAddress2)}</>}
+                <span className="flex flex-col gap-3 leading-relaxed break-words [text-wrap:pretty]">
+                  <span>
+                    <span className="block text-white/80">{office.label}</span>
+                    {cmsAddress}
+                    <span className="block text-white/55">
+                      {labels.tel}:{' '}
+                      {office.tel.map((t, i) => (
+                        <span key={t.display}>{i > 0 && ' | '}<span className="whitespace-nowrap">{t.display}</span></span>
+                      ))}
+                    </span>
+                  </span>
+                  <span>
+                    <span className="block text-white/80">{branch.label}</span>
+                    {cmsAddress2}
+                    <span className="block text-white/55">
+                      {labels.tel}:{' '}
+                      {branch.tel.map((t, i) => (
+                        <span key={t.display}>{i > 0 && ' | '}<span className="whitespace-nowrap">{t.display}</span></span>
+                      ))}
+                    </span>
+                  </span>
                 </span>
               </div>
 
@@ -211,10 +241,13 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
                     d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"
                   />
                 </svg>
-                <a
-                  href={`tel:${CALL_CENTER_E164}`}
-                  className="transition-colors hover:text-accent"
-                >{callCenter}</a>
+                <span>
+                  <span className="block text-white/80">{labels.callCenter}</span>
+                  <a
+                    href={`tel:${CALL_CENTER_E164}`}
+                    className="transition-colors hover:text-accent"
+                  >{callCenter}</a>
+                </span>
               </div>
 
               {/* Email */}
@@ -233,9 +266,9 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
                   />
                 </svg>
                 <a
-                  href={`mailto:${EMAIL}`}
+                  href={`mailto:${email}`}
                   className="break-words transition-colors hover:text-accent"
-                >{EMAIL}</a>
+                >{email}</a>
               </div>
 
               {/* WhatsApp */}
@@ -318,6 +351,11 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
               {tFooter('allRightsReserved')}.
             </>
           )}
+        </p>
+        <p className="mt-2 text-center font-[family-name:var(--font-inter)] text-xs tracking-wider">
+          <Link href="/chinh-sach-bao-mat" className="text-white/40 transition-colors hover:text-accent">
+            {isVi ? 'Chính sách bảo mật' : 'Privacy Policy'}
+          </Link>
         </p>
       </div>
     </footer>

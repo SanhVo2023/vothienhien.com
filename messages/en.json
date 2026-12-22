@@ -9,9 +9,9 @@
     "contact": "Contact"
   },
   "hero": {
-    "subtitle": "MANAGING PARTNER · APOLO LAWYERS",
+    "subtitle": "MANAGING PARTNER\u00a0· JURION\u00a0&\u00a0PARTNERS",
     "name": "Vo Thien Hien",
-    "title": "Managing Partner · Apolo Lawyers",
+    "title": "Managing Partner · Jurion & Partners",
     "tagline": "Trusted legal counsel for businesses and individuals",
     "cta": "Schedule a Consultation"
   },
@@ -73,7 +73,7 @@
         "quote": "When a supplier breached our distribution agreement, Attorney Vo Thien Hien guided us through arbitration with clarity and calm. He recovered nearly the full contract value in under eight months.",
         "author": "Raj Patel",
         "initials": "RP",
-        "role": "Founder, Patel & Co Trading (HCMC SME)"
+        "role": "Founder, Patel & Co Trading (Ho Chi Minh City SME)"
       },
       {
         "quote": "My divorce involved property in two countries and a shared business. Vo Thien Hien's team explained each step in English, worked closely with my foreign counsel, and protected my interests throughout.",
@@ -131,7 +131,7 @@
     "copyright": "Copyright",
     "allRightsReserved": "All Rights Reserved",
     "managingPartner": "Managing Partner",
-    "firmName": "Apolo Lawyers - Solicitors & Litigators"
+    "firmName": "Jurion & Partners"
   },
   "common": {
     "readMore": "Read More",
@@ -145,8 +145,8 @@
     "memberships": "Memberships"
   },
   "meta": {
-    "defaultTitle": "Vo Thien Hien - Managing Partner | Apolo Lawyers",
-    "defaultDescription": "Vo Thien Hien - Managing Partner at Apolo Lawyers LLC. Specializing in civil law, land & real estate, corporate advisory, and litigation in Vietnam."
+    "defaultTitle": "Vo Thien Hien - Managing Partner | Jurion & Partners",
+    "defaultDescription": "Vo Thien Hien - Managing Partner at Jurion & Partners. Specializing in civil law, land & real estate, corporate advisory, and litigation in Vietnam."
   },
   "notFound": {
     "label": "404",

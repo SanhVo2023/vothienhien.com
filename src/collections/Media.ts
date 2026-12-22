@@ -6,6 +6,8 @@ export const Media: CollectionConfig = {
     read: () => true,
   },
   upload: {
+    crop: false,
+    focalPoint: false,
     imageSizes: [
       {
         name: 'thumbnail',
@@ -32,7 +34,6 @@ export const Media: CollectionConfig = {
         position: 'centre',
       },
     ],
-    adminThumbnail: 'thumbnail',
     mimeTypes: ['image/*'],
   },
   fields: [

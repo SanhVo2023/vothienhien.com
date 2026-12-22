@@ -89,7 +89,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
         { value: '50 tỷ+', label: 'Giá trị tranh chấp lớn nhất' },
       ],
       whyChoose: [
-        { title: 'Kinh nghiệm thực chiến phong phú', description: 'Hơn 200 vụ tranh chấp dân sự đã được giải quyết thành công tại mọi cấp tòa án, từ sơ thẩm đến giám đốc thẩm.' },
+        { title: 'Kinh nghiệm thực chiến phong phú', description: 'Trực tiếp tham gia giải quyết tranh chấp dân sự ở các giai đoạn tố tụng, từ sơ thẩm, phúc thẩm đến giám đốc thẩm.' },
         { title: 'Am hiểu sâu hệ thống pháp luật', description: 'Luôn cập nhật các văn bản pháp luật mới nhất, nghị quyết hướng dẫn và án lệ để áp dụng chính xác cho từng vụ việc.' },
         { title: 'Chiến lược linh hoạt và hiệu quả', description: 'Kết hợp nhuần nhuyễn giữa thương lượng, hòa giải và tranh tụng để đạt kết quả tối ưu với chi phí hợp lý nhất.' },
         { title: 'Cam kết minh bạch và tận tâm', description: 'Thông báo tiến độ thường xuyên, giải thích rõ ràng mọi phương án và rủi ro, luôn đặt quyền lợi khách hàng lên hàng đầu.' },
@@ -125,7 +125,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
         { value: 'VND 50B+', label: 'Largest Dispute Value' },
       ],
       whyChoose: [
-        { title: 'Extensive Practical Experience', description: 'Over 200 civil disputes successfully resolved across all court levels, from first instance to cassation review.' },
+        { title: 'Extensive Practical Experience', description: 'Hands-on work on civil disputes at every procedural stage, from first instance and appeal to cassation review.' },
         { title: 'Deep Legal System Knowledge', description: 'Continuously updated on the latest legislation, guiding resolutions, and case precedents for precise application to each case.' },
         { title: 'Flexible and Effective Strategy', description: 'Seamlessly combining negotiation, mediation, and litigation to achieve optimal results at the most reasonable cost.' },
         { title: 'Transparent and Dedicated Commitment', description: 'Regular progress updates, clear explanation of all options and risks, always placing client interests first.' },
@@ -200,7 +200,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       ],
       whyChoose: [
         { title: 'Deep Land Law Expertise', description: 'Mastery of the entire land law system through all periods, from pre-1975 to the latest 2024 Land Law.' },
-        { title: 'Local Practical Knowledge', description: 'Deep understanding of land management practices in HCMC and southeastern provinces, with professional relationships across relevant authorities.' },
+        { title: 'Local Practical Knowledge', description: 'Deep understanding of land management practices in Ho Chi Minh City and southeastern provinces, with professional relationships across relevant authorities.' },
         { title: 'Thorough Field Surveys', description: 'Always conducts on-site surveys, cross-references original cadastral records and historical maps to build rock-solid evidence.' },
         { title: 'Persistent Pursuit to Completion', description: 'Committed to accompanying clients through every litigation stage, from commune mediation to cassation review at the Supreme Court.' },
       ],
@@ -285,7 +285,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       title: 'Luật Doanh Nghiệp',
       subtitle: 'Đồng hành pháp lý cho doanh nghiệp',
       description: [
-        'Luật sư Võ Thiện Hiển cung cấp dịch vụ tư vấn pháp lý toàn diện cho doanh nghiệp, từ giai đoạn thành lập đến vận hành và phát triển. Với vị trí Luật sư Điều hành tại Apolo Lawyers, ông là đối tác pháp lý đáng tin cậy cho nhiều doanh nghiệp trong và ngoài nước, từ các startup công nghệ đến các tập đoàn đa quốc gia hoạt động tại Việt Nam.',
+        'Luật sư Võ Thiện Hiển cung cấp dịch vụ tư vấn pháp lý toàn diện cho doanh nghiệp, từ giai đoạn thành lập đến vận hành và phát triển. Với vị trí Luật sư Điều hành tại Jurion & Partners, ông là đối tác pháp lý đáng tin cậy cho nhiều doanh nghiệp trong và ngoài nước, từ các startup công nghệ đến các tập đoàn đa quốc gia hoạt động tại Việt Nam.',
         'Phạm vi dịch vụ pháp lý doanh nghiệp bao gồm: thành lập công ty và lựa chọn loại hình doanh nghiệp phù hợp; tái cơ cấu doanh nghiệp và chuyển đổi loại hình; soạn thảo, rà soát và đàm phán hợp đồng thương mại; mua bán và sáp nhập doanh nghiệp (M&A); quản trị công ty và điều lệ; giải quyết tranh chấp thương mại; tuân thủ pháp luật đầu tư và doanh nghiệp; và tư vấn pháp lý thường xuyên.',
         'Các quy định pháp luật chính trong lĩnh vực này bao gồm Luật Doanh nghiệp 2020 (Luật số 59/2020/QH14), Luật Đầu tư 2020 (Luật số 61/2020/QH14), Luật Thương mại 2005, Luật Cạnh tranh 2018, Luật Phá sản 2014, cùng hàng trăm nghị định và thông tư hướng dẫn. Đối với doanh nghiệp có vốn đầu tư nước ngoài (FDI), còn phải tuân thủ thêm các quy định về đầu tư nước ngoài và cam kết WTO của Việt Nam.',
         'Trong thực tiễn, Luật sư Hiển xử lý nhiều tình huống đa dạng như: tư vấn cho nhà đầu tư nước ngoài thành lập công ty tại Việt Nam với tỷ lệ sở hữu phù hợp; rà soát pháp lý (due diligence) cho các giao dịch M&A; soạn thảo hợp đồng liên doanh và thỏa thuận cổ đông; tư vấn tuân thủ thuế và kế toán; giải quyết tranh chấp giữa các cổ đông/thành viên; và hỗ trợ doanh nghiệp trong các cuộc thanh tra, kiểm tra của cơ quan nhà nước.',
@@ -321,7 +321,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       title: 'Corporate Law',
       subtitle: 'Legal partnership for businesses',
       description: [
-        'Attorney Vo Thien Hien provides comprehensive legal advisory services for businesses, from formation through operation and growth. As Managing Partner at Apolo Lawyers, he is a trusted legal partner for numerous domestic and international enterprises, from tech startups to multinational corporations operating in Vietnam.',
+        'Attorney Vo Thien Hien provides comprehensive legal advisory services for businesses, from formation through operation and growth. As Managing Partner at Jurion & Partners, he is a trusted legal partner for numerous domestic and international enterprises, from tech startups to multinational corporations operating in Vietnam.',
         'Corporate legal services include: company formation and selection of appropriate business entity types; business restructuring and conversion; drafting, reviewing, and negotiating commercial contracts; mergers and acquisitions (M&A); corporate governance and charter documents; commercial dispute resolution; investment and enterprise law compliance; and ongoing legal advisory.',
         'Key legislation in this area includes the 2020 Enterprise Law (Law No. 59/2020/QH14), the 2020 Investment Law (Law No. 61/2020/QH14), the 2005 Commercial Law, the 2018 Competition Law, the 2014 Bankruptcy Law, along with hundreds of implementing decrees and circulars. For foreign-invested enterprises (FDI), additional regulations on foreign investment and Vietnam\'s WTO commitments must be observed.',
         'In practice, Attorney Vo Thien Hien handles diverse situations such as: advising foreign investors on company formation in Vietnam with appropriate ownership ratios; legal due diligence for M&A transactions; drafting joint venture agreements and shareholder agreements; tax and accounting compliance advisory; resolving shareholder/member disputes; and supporting businesses during government inspections and audits.',
@@ -500,7 +500,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       ],
       matters: [
         { title: 'Equipment supply contract dispute valued at VND 200 billion', year: '2024', excerpt: 'Represented the buyer in an industrial equipment supply contract dispute, winning at VIAC.' },
-        { title: 'International commercial litigation at HCMC Court', year: '2023', excerpt: 'Represented an FDI enterprise in a distribution contract dispute with a Vietnamese partner.' },
+        { title: 'International commercial litigation at Ho Chi Minh City Court', year: '2023', excerpt: 'Represented an FDI enterprise in a distribution contract dispute with a Vietnamese partner.' },
       ],
     },
   },
@@ -536,7 +536,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       ],
       whyChoose: [
         { title: 'Bản lĩnh và kiên quyết', description: 'Không ngại đối đầu với cơ quan công tố, kiên quyết bảo vệ mọi quyền tố tụng hợp pháp của thân chủ tại mọi giai đoạn.' },
-        { title: 'Có mặt kịp thời', description: 'Luôn sẵn sàng 24/7, có mặt ngay tại cơ quan điều tra khi thân chủ bị tạm giữ hoặc khởi tố để bảo vệ quyền bào chữa.' },
+        { title: 'Có mặt kịp thời', description: 'Có mặt sớm tại cơ quan điều tra khi thân chủ bị tạm giữ hoặc khởi tố để bảo vệ quyền bào chữa.' },
         { title: 'Phân tích chứng cứ sắc bén', description: 'Đánh giá độc lập và kỹ lưỡng mọi chứng cứ buộc tội, tìm ra những điểm yếu trong cáo trạng để xây dựng lập luận bào chữa.' },
         { title: 'Kinh nghiệm đa dạng vụ án', description: 'Tham gia bào chữa nhiều loại vụ án từ kinh tế, tham nhũng đến hình sự thông thường, giúp xử lý linh hoạt mọi tình huống.' },
       ],
@@ -572,7 +572,7 @@ const practiceAreaData: Record<string, { vi: PracticeAreaData; en: PracticeAreaD
       ],
       whyChoose: [
         { title: 'Courageous and Resolute', description: 'Unafraid to confront the prosecution, resolutely protecting every legitimate procedural right of clients at every stage.' },
-        { title: 'Prompt Availability', description: 'Always ready 24/7, present immediately at investigation agencies when clients are detained or prosecuted to protect defense rights.' },
+        { title: 'Prompt Availability', description: 'Present early at investigation agencies when clients are detained or prosecuted, to protect defense rights.' },
         { title: 'Sharp Evidence Analysis', description: 'Independent and thorough evaluation of all incriminating evidence, identifying prosecution weaknesses to build defense arguments.' },
         { title: 'Diverse Case Experience', description: 'Defense participation across case types from economic and corruption to common criminal matters, enabling flexible handling of any situation.' },
       ],
@@ -930,7 +930,7 @@ export default async function PracticeAreaDetailPage({ params }: Props) {
               alt=""
               width={120}
               height={20}
-              className="mx-auto mb-6 opacity-80"
+              className="mx-auto mb-6 opacity-80 mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_72%)]"
               aria-hidden="true"
             />
             <p className="text-white/90 text-xl md:text-2xl font-heading font-light italic max-w-3xl">
@@ -945,23 +945,9 @@ export default async function PracticeAreaDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Key Statistics */}
-      <section className="py-16 md:py-20 bg-primary text-white">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {content.stats.map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-accent mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-white/70 text-sm md:text-base">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Key Statistics band removed 23/12/2026: its success rates and counts
+          were invented (owner's no-fabricated-trust-signals rule). The
+          `stats` data stays above, unrendered, so the July copy is kept. */}
 
       {/* Approach - with marble background */}
       <section className="relative py-20 md:py-28 overflow-hidden">
@@ -1092,7 +1078,7 @@ export default async function PracticeAreaDetailPage({ params }: Props) {
             alt=""
             width={100}
             height={16}
-            className="mx-auto mb-8 opacity-70"
+            className="mx-auto mb-8 opacity-70 mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_72%)]"
             aria-hidden="true"
           />
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-semibold text-white mb-4">

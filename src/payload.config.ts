@@ -1,11 +1,9 @@
-import dns from 'dns'
-import path from 'path'
-import { fileURLToPath } from 'url'
-
-// Force Node.js to prefer IPv4 — fixes Supabase IPv6-only DNS on some networks
-dns.setDefaultResultOrder('ipv4first')
+import { cloudflareCMSEmail } from './lib/cms-email'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { buildConfig } from 'payload'
-import { postgresAdapter } from '@payloadcms/db-postgres'
+import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite'
+import { text } from 'drizzle-orm/sqlite-core'
 import {
   lexicalEditor,
   HeadingFeature,
@@ -23,8 +21,9 @@ import {
   FixedToolbarFeature,
 } from '@payloadcms/richtext-lexical'
 import { seoPlugin } from '@payloadcms/plugin-seo'
-import { s3Storage } from '@payloadcms/storage-s3'
-import sharp from 'sharp'
+import { r2Storage } from '@payloadcms/storage-r2'
+import { getBindings } from './lib/cloudflare'
+import { withCollectionRevalidation, withGlobalRevalidation } from './lib/revalidate-hook'
 
 // Collections
 import { Media } from './collections/Media'
@@ -41,26 +40,37 @@ import { ContactSubmissions } from './collections/ContactSubmissions'
 
 // Globals
 import { SiteSettings } from './globals/SiteSettings'
+import { ContactSettings } from './globals/ContactSettings'
 import { Profile } from './globals/Profile'
 import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+if (!process.env.PAYLOAD_SECRET || process.env.PAYLOAD_SECRET === 'default-secret-change-me') {
+  throw new Error('PAYLOAD_SECRET must be configured before starting the CMS')
+}
+const bindings = await getBindings()
 
 // Origins the admin may send authenticated (cookie) requests from. Payload only
 // auto-trusts `serverURL` for CSRF, so the custom domain MUST be listed here or
 // every admin mutation (save/update) 403s when accessed via that domain.
+// The Worker addresses are listed too: until the domain moves to Cloudflare the
+// owner signs in at the workers.dev address, and without it every save
+// returned 403 (owner report, 10/12/2026).
 const ADMIN_ORIGINS = [
   'https://vothienhien.com',
   'https://www.vothienhien.com',
+  'https://apolo-vothienhien-com.apololawyers.workers.dev',
+  'https://apolo-vothienhien-com-preview.apololawyers.workers.dev',
   process.env.NEXT_PUBLIC_SITE_URL,
   'http://localhost:3000',
 ].filter(Boolean) as string[]
 
 export default buildConfig({
+  email: cloudflareCMSEmail({ binding: bindings.EMAIL, from: bindings.EMAIL_FROM, name: 'Vo Thien Hien' }),
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-  secret: process.env.PAYLOAD_SECRET || 'default-secret-change-me',
+  secret: process.env.PAYLOAD_SECRET,
   cors: ADMIN_ORIGINS,
   csrf: ADMIN_ORIGINS,
 
@@ -72,25 +82,19 @@ export default buildConfig({
   },
 
   collections: [
-    Media,
     Users,
-    Authors,
-    Pages,
-    PracticeAreas,
-    RepresentativeMatters,
-    Publications,
-    Perspectives,
-    Credentials,
-    TimelineEvents,
     ContactSubmissions,
+    ...[Media, Authors, Pages, PracticeAreas, RepresentativeMatters, Publications,
+      Perspectives, Credentials, TimelineEvents].map(withCollectionRevalidation),
   ],
 
   globals: [
+    ContactSettings,
     SiteSettings,
     Profile,
     Header,
     Footer,
-  ],
+  ].map(withGlobalRevalidation),
 
   localization: {
     locales: [
@@ -125,25 +129,19 @@ export default buildConfig({
     ],
   }),
 
-  db: postgresAdapter({
-    // `push: true` made Payload run a Drizzle schema introspection ("Pulling
-    // schema from database…") on first init, which hangs indefinitely against
-    // the pooled Supabase connection — the admin panel never loads. The schema
-    // is already in place and the project rule is "no DDL outside payload
-    // migrate", so auto-push is disabled. Run `npx payload migrate` for changes.
+  db: sqliteD1Adapter({
+    binding: bindings.D1,
+    afterSchemaInit: [({ schema, extendTable }) => {
+      // Draft validation keeps these required. Preserve the deployed schema
+      // instead of rebuilding parent tables and risking cascading data loss.
+      extendTable({ table: schema.tables.publications, columns: { slug: text('slug').notNull() } })
+      extendTable({ table: schema.tables.publications_locales, columns: { title: text('title').notNull() } })
+      return schema
+    }],
+    // Schema changes must use reviewed migrations.
     push: false,
-    pool: {
-      connectionString: process.env.DATABASE_URI || '',
-      // Small per-instance pool: on Vercel every serverless instance opens its
-      // own pool against the SHARED Supabase Authority session pooler, and the
-      // default (10) saturated it under trivial crawler load — public pages
-      // soft-404'd and /admin 500'd (QA-VTH-003/004/052). Fail fast instead of
-      // queueing forever when the pooler is briefly exhausted.
-      max: 2,
-      connectionTimeoutMillis: 10_000,
-      idleTimeoutMillis: 30_000,
-    },
   }),
+  logger: { options: { enabled: true }, destination: { write: (message: string) => console.log(message.trimEnd()) } },
 
   plugins: [
     seoPlugin({
@@ -161,27 +159,10 @@ export default buildConfig({
         typeof doc?.excerpt === 'string' ? doc.excerpt : '',
     }),
 
-    // Store Media uploads in Cloudflare R2 (S3-compatible) instead of the local
-    // filesystem — REQUIRED on Vercel, whose serverless FS is read-only (this is
-    // why uploads/saving articles-with-images failed). No `prefix` is set, so no
-    // new DB column is added (avoids a migration); files land at the bucket root
-    // and are served directly from the public R2 URL.
-    s3Storage({
-      collections: {
-        media: {
-          disablePayloadAccessControl: true,
-          generateFileURL: ({ filename }) => `${process.env.R2_PUBLIC_URL}/${filename}`,
-        },
-      },
-      bucket: process.env.R2_BUCKET_NAME || 'apolowebsite',
-      config: {
-        region: 'auto',
-        endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-        credentials: {
-          accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
-          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',
-        },
-      },
+    // Preserve root-level object keys; serve media through the native binding.
+    r2Storage({
+      bucket: bindings.R2,
+      collections: { media: true },
     }),
   ],
 
@@ -189,5 +170,4 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
 
-  sharp,
 })

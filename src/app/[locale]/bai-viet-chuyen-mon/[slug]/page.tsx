@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import JsonLd from '@/components/JsonLd';
+import SiteImage from '@/components/SiteImage';
 import RichTextBody, {
   type LexicalContent,
   lexicalFirstParagraph,
@@ -13,7 +14,10 @@ import GoldDivider from '@/components/ui/GoldDivider';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { Link } from '@/i18n/navigation';
 import { IMAGES } from '@/lib/images';
-import { SHORT_NAME_VN, SHORT_NAME_EN, parentBrandUrl } from '@/lib/address';
+import { practiceFallbackForSlug } from '@/lib/article-thumbs';
+import { siteImageSource } from '@/lib/cms-image';
+import { getPayload } from '@/lib/payload';
+import { SHORT_NAME_VN, SHORT_NAME_EN, parentBrandUrl, EDITORIAL_TEAM } from '@/lib/address';
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -22,7 +26,9 @@ type Props = {
 // ISR: render once per hour instead of per-request, so article pages don't
 // open a DB round-trip on every hit (shared pooler saturates — QA-VTH-003/004)
 // and a transient fetch failure serves the last good page instead of a 404.
-export const revalidate = 3600;
+// Reads the CMS on every request (Cloudflare D1): a publish or unpublish in
+// /admin shows at once, and drafts are a 404 for visitors.
+export const dynamic = 'force-dynamic';
 
 interface ArticleData {
   title: string;
@@ -47,25 +53,9 @@ function getArticleImage(slug: string): { src: string; alt: string } {
   const key = articleKey(slug) as keyof typeof IMAGES;
   const direct = IMAGES[key];
   if (direct) return { src: direct.cdn, alt: direct.alt };
-  if (slug.includes('doanh-nghiep') || slug.includes('corporate')) {
-    return { src: IMAGES.articleCorporateLaw.cdn, alt: IMAGES.articleCorporateLaw.alt };
-  }
-  if (slug.includes('dat-dai') || slug.includes('dat') || slug.includes('land')) {
-    return { src: IMAGES.articleLandDispute.cdn, alt: IMAGES.articleLandDispute.alt };
-  }
-  if (slug.includes('dau-tu') || slug.includes('invest')) {
-    return { src: IMAGES.articleForeignInvestment.cdn, alt: IMAGES.articleForeignInvestment.alt };
-  }
-  if (slug.includes('ly-hon') || slug.includes('divorce')) {
-    return { src: IMAGES.articleDivorceInternational.cdn, alt: IMAGES.articleDivorceInternational.alt };
-  }
-  if (slug.includes('lao-dong') || slug.includes('labor') || slug.includes('employee')) {
-    return { src: IMAGES.articleLaborRights.cdn, alt: IMAGES.articleLaborRights.alt };
-  }
-  if (slug.includes('hinh-su') || slug.includes('criminal')) {
-    return { src: IMAGES.articleCriminalDefense.cdn, alt: IMAGES.articleCriminalDefense.alt };
-  }
-  return { src: IMAGES.detailHands.cdn, alt: IMAGES.detailHands.alt };
+  // Same practice-area matcher as the list and home cards (23/12/2026), so a
+  // card and its article hero never disagree.
+  return practiceFallbackForSlug(slug) ?? { src: IMAGES.detailHands.cdn, alt: IMAGES.detailHands.alt };
 }
 
 const slugImageMap: Record<string, { src: string; alt: string }> = {
@@ -283,13 +273,6 @@ const enToVi: Record<string, string> = Object.fromEntries(
   Object.entries(viToEn).map(([v, e]) => [e, v])
 );
 
-export function generateStaticParams() {
-  return [
-    ...Object.keys(viToEn).map((slug) => ({ locale: 'vi', slug })),
-    ...Object.values(viToEn).map((slug) => ({ locale: 'en', slug })),
-  ];
-}
-
 function getCanonicalSlug(slug: string): string {
   if (articlesData[slug]) return slug;
   return enToVi[slug] || slug;
@@ -307,14 +290,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let description: string;
   let cmsImage: string | undefined;
   let enAvailable = true;
+  // The CMS decides whether an article is live: a draft (including one of the
+  // six hand-tuned samples) is a 404 for visitors.
+  const doc = await fetchCmsDoc(canonical);
+  const cms = doc && docToArticle(doc, localeKey);
+  if (!cms) notFound();
   if (hardcoded) {
     const c = isVi ? hardcoded.vi : hardcoded.en;
     title = c.title;
     description = truncateDescription(c.content[0] ?? '');
   } else {
-    const doc = await fetchCmsDoc(slug); // throws on CMS outage → 500, not 404
-    const cms = doc && docToArticle(doc, localeKey);
-    if (!cms) notFound();
     title = cms.title;
     description = cms.description;
     cmsImage = cms.image;
@@ -322,8 +307,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   // Prefer the CMS featuredImage for the OG image; fall back to the images.ts map.
-  const heroImage = cmsImage
-    ? { src: cmsImage, alt: title }
+  const cmsSource = siteImageSource(cmsImage);
+  const heroImage = cmsSource
+    ? { src: cmsSource.absoluteSrc, alt: title }
     : slugImageMap[canonical] || getArticleImage(slug);
 
   return {
@@ -388,26 +374,20 @@ function formatArticleDate(isoDate: string | undefined, locale: 'vi' | 'en'): st
     : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
-// Returns the raw doc, null when the slug genuinely has no published document,
-// and THROWS when the CMS could not be reached at all — a transient pooler
-// failure must surface as a 500 (never indexed), not a soft-404 for a live
-// article (QA-VTH-003).
+// Returns the published document, or null when the slug has none (no such
+// article, or only a draft). overrideAccess:false applies the collection's read
+// rule, so visitors never receive drafts. A database failure throws → 500.
 async function fetchCmsDoc(slug: string): Promise<CmsDoc | null> {
-  const candidates = [process.env.NEXT_PUBLIC_SITE_URL, 'http://localhost:3000', 'http://localhost:3001'].filter(Boolean) as string[];
-  for (const base of candidates) {
-    try {
-      const res = await fetch(
-        `${base}/api/publications?where[slug][equals]=${encodeURIComponent(slug)}&limit=1&depth=1&locale=all`,
-        { next: { revalidate: 3600 }, signal: AbortSignal.timeout(6000) },
-      );
-      if (!res.ok) continue;
-      const data = await res.json();
-      return (data?.docs?.[0] as CmsDoc | undefined) ?? null;
-    } catch {
-      // try next base URL
-    }
-  }
-  throw new Error(`publication "${slug}": CMS unreachable on all base URLs`);
+  const payload = await getPayload();
+  const result = await payload.find({
+    collection: 'publications',
+    where: { slug: { equals: slug } },
+    locale: 'all',
+    depth: 1,
+    limit: 1,
+    overrideAccess: false,
+  });
+  return (result.docs[0] as unknown as CmsDoc | undefined) ?? null;
 }
 
 type CmsArticle = {
@@ -479,13 +459,31 @@ export default async function PublicationDetailPage({ params }: Props) {
 
   let content: PageArticle;
   let bodyFallbackLocale: 'vi' | 'en' | null = null;
+  // The CMS decides whether an article is live (drafts are a 404).
+  const doc = await fetchCmsDoc(canonical);
+  const cms = doc && docToArticle(doc, localeKey);
+  if (!cms) notFound();
   if (hardcoded) {
     const c = isVi ? hardcoded.vi : hardcoded.en;
-    content = { title: c.title, category: c.category, date: c.date, paragraphs: c.content, relatedSlugs: c.relatedSlugs };
+    // Related links only to samples that are still published.
+    const relatedDocs = c.relatedSlugs.length
+      ? await (await getPayload()).find({
+          collection: 'publications',
+          where: { slug: { in: c.relatedSlugs.map(getCanonicalSlug) } },
+          depth: 0,
+          limit: c.relatedSlugs.length,
+          overrideAccess: false,
+        })
+      : { docs: [] };
+    const live = new Set(relatedDocs.docs.map((d) => d.slug));
+    content = {
+      title: c.title,
+      category: c.category,
+      date: c.date,
+      paragraphs: c.content,
+      relatedSlugs: c.relatedSlugs.filter((rs) => live.has(getCanonicalSlug(rs))),
+    };
   } else {
-    const doc = await fetchCmsDoc(slug); // throws on CMS outage → 500, not 404
-    const cms = doc && docToArticle(doc, localeKey);
-    if (!cms) notFound();
     // Vietnamese-only articles must not be served under the English locale
     // with lang="en" (QA-VTH-016/030/038): 301 them to the VI URL instead.
     if (!isVi && cms.untranslated) {
@@ -503,9 +501,10 @@ export default async function PublicationDetailPage({ params }: Props) {
   }
 
   // Prefer the editor-managed CMS featuredImage; fall back to the images.ts map.
-  const heroImage = content.image
-    ? { src: content.image, alt: content.title }
-    : slugImageMap[canonical] || getArticleImage(slug);
+  const fallbackHero = slugImageMap[canonical] || getArticleImage(slug);
+  const cmsHero = siteImageSource(content.image);
+  const heroImage = cmsHero ? { src: cmsHero.src, alt: content.title } : fallbackHero;
+  const heroImageAbsolute = cmsHero ? cmsHero.absoluteSrc : heroImage.src;
 
   const relatedArticles = content.relatedSlugs
     .map((rs) => {
@@ -523,13 +522,13 @@ export default async function PublicationDetailPage({ params }: Props) {
       '@type': 'Article',
       headline: content.title,
       datePublished: content.date,
-      image: heroImage.src,
-      // F-012: default byline = Apolo Editorial Team. Articles personally
+      image: heroImageAbsolute,
+      // F-012: default byline = the firm's editorial team (Jurion & Partners). Articles personally
       // authored by Mr Hien (per Thach/Hien allowlist) would override this;
       // current allowlist is empty (no slug on this page is Hien-authored).
       author: {
         '@type': 'Organization',
-        name: 'Apolo Editorial Team',
+        name: isVi ? EDITORIAL_TEAM.vi : EDITORIAL_TEAM.en,
         url: parentBrandUrl(locale),
       },
       publisher: {
@@ -555,9 +554,11 @@ export default async function PublicationDetailPage({ params }: Props) {
 
       {/* Hero with Article Image */}
       <section className="relative bg-primary text-white py-28 md:py-36 overflow-hidden">
-        <Image
+        <SiteImage
           src={heroImage.src}
           alt={heroImage.alt}
+          fallbackSrc={fallbackHero.src}
+          fallbackAlt={fallbackHero.alt}
           fill
           className="object-cover"
           priority
@@ -588,7 +589,7 @@ export default async function PublicationDetailPage({ params }: Props) {
           <div className="flex items-center justify-center gap-4 mt-6 text-white/60 text-sm">
             <span>{content.date}</span>
             <span className="w-1 h-1 bg-accent rounded-full" />
-            <span>Apolo Editorial Team</span>
+            <span>{isVi ? EDITORIAL_TEAM.vi : EDITORIAL_TEAM.en}</span>
           </div>
 
           <div className="flex justify-center mt-6">
@@ -603,17 +604,17 @@ export default async function PublicationDetailPage({ params }: Props) {
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-full overflow-hidden shrink-0 border-2 border-accent/30 bg-primary flex items-center justify-center">
               <Image
-                src={IMAGES.logoSymbolic4LaurelScales.local}
-                alt="Apolo Editorial Team"
+                src="/asset/jurion/icon-192.png"
+                alt={isVi ? EDITORIAL_TEAM.vi : EDITORIAL_TEAM.en}
                 width={48}
                 height={48}
                 className="object-contain"
               />
             </div>
             <div>
-              <p className="font-heading font-semibold text-primary">Apolo Editorial Team</p>
+              <p className="font-heading font-semibold text-primary">{isVi ? EDITORIAL_TEAM.vi : EDITORIAL_TEAM.en}</p>
               <p className="text-text-secondary text-sm">
-                {isVi ? 'Đội ngũ biên tập Apolo Lawyers' : 'Apolo Lawyers Editorial Desk'}
+                {isVi ? 'Công ty Luật Jurion & Partners' : 'Jurion & Partners'}
               </p>
             </div>
           </div>
@@ -666,8 +667,8 @@ export default async function PublicationDetailPage({ params }: Props) {
           <div className="flex flex-col sm:flex-row items-start gap-6 p-8 bg-background border border-border-gold/20">
             <div className="w-20 h-20 rounded-full overflow-hidden shrink-0 border-2 border-accent/30 bg-primary flex items-center justify-center">
               <Image
-                src={IMAGES.logoSymbolic4LaurelScales.local}
-                alt="Apolo Editorial Team"
+                src="/asset/jurion/icon-192.png"
+                alt={isVi ? EDITORIAL_TEAM.vi : EDITORIAL_TEAM.en}
                 width={64}
                 height={64}
                 className="object-contain"
@@ -675,15 +676,15 @@ export default async function PublicationDetailPage({ params }: Props) {
             </div>
             <div>
               <p className="font-heading font-semibold text-primary text-lg">
-                Apolo Editorial Team
+                {isVi ? EDITORIAL_TEAM.vi : EDITORIAL_TEAM.en}
               </p>
               <p className="text-accent text-sm font-medium mt-1">
-                {isVi ? 'Đội ngũ biên tập Apolo Lawyers' : 'Apolo Lawyers Editorial Desk'}
+                {isVi ? 'Công ty Luật Jurion & Partners' : 'Jurion & Partners'}
               </p>
               <p className="text-text-secondary text-sm mt-3 leading-relaxed">
                 {isVi
-                  ? 'Bài viết được biên soạn bởi đội ngũ biên tập của Apolo Lawyers — gồm các luật sư cộng sự và chuyên gia nội dung, được Luật sư Điều hành Võ Thiện Hiển thẩm định nội dung pháp lý trước khi xuất bản.'
-                  : 'Authored by the Apolo Lawyers editorial team — senior associates and content specialists — with legal content reviewed by Managing Partner Vo Thien Hien before publication.'}
+                  ? 'Bài viết được biên soạn bởi Ban biên tập Jurion & Partners — gồm các luật sư cộng sự và chuyên gia nội dung, được Luật sư Điều hành Võ Thiện Hiển thẩm định nội dung pháp lý trước khi xuất bản.'
+                  : 'Authored by the Jurion & Partners Editorial Team — senior associates and content specialists — with legal content reviewed by Managing Partner Vo Thien Hien before publication.'}
               </p>
             </div>
           </div>

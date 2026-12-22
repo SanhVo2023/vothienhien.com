@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next';
+import { getPayload } from '@/lib/payload';
+import { localizedPublicationSlug } from '@/lib/publication-slugs';
 
-// Regenerate at runtime (ISR). At build time no server is listening on
-// NEXT_PUBLIC_SITE_URL, so the publication fetch returns nothing and the
-// sitemap ships with only the static routes; the first request after deploy
-// (live server reachable) rebuilds it with the article URLs included.
-export const revalidate = 3600;
+// Built per request from the CMS (Cloudflare D1), so it always lists exactly
+// the published articles.
+export const dynamic = 'force-dynamic';
 
 // Paired VN ↔ EN slugs for practice areas. Order matters — pairing is by
 // index. When a new practice area is added it must be appended to BOTH
@@ -31,39 +31,29 @@ const STATIC_ROUTES = [
   { vi: '/vi/bai-viet-chuyen-mon', en: '/en/legal-insights', priority: 0.7 },
   { vi: '/vi/quan-diem-nghe-luat', en: '/en/professional-perspective', priority: 0.6 },
   { vi: '/vi/lien-he', en: '/en/contact', priority: 0.8 },
+  { vi: '/vi/chinh-sach-bao-mat', en: '/en/privacy-policy', priority: 0.3 },
 ] as const;
 
-async function fetchPublicationSlugs(siteUrl: string): Promise<{ slug: string; hasEn: boolean }[]> {
-  // REST fetch against the embedded Payload — works in build, dev and prod
-  // without the local-API schema-pull race that hits getPayload() in dev.
-  // Try the configured site URL first; in local dev fall back to localhost.
-  // Each attempt is hard-capped by a timeout — at build time the target port
-  // has no listener, and without this the request can stall the export past
-  // Next's 60s page-build limit instead of failing fast.
-  //
-  // locale=all so we can tell which articles actually have an EN translation:
-  // Vietnamese-only articles are no longer served under /en (they 301 to the
-  // VI URL), so their /en/legal-insights URLs must stay out of the sitemap.
-  const candidates = [siteUrl, 'http://localhost:3000', 'http://localhost:3001'];
-  for (const base of candidates) {
-    try {
-      const res = await fetch(`${base}/api/publications?limit=500&depth=0&locale=all`, {
-        next: { revalidate: 3600 },
-        signal: AbortSignal.timeout(6000),
-      });
-      if (!res.ok) continue;
-      const data = await res.json();
-      const docs = (data?.docs ?? []) as { slug?: string; title?: { en?: string } }[];
-      const slugs = docs
-        .filter((d) => Boolean(d.slug))
-        .map((d) => ({ slug: d.slug as string, hasEn: Boolean(d.title?.en?.trim()) }));
-      if (slugs.length > 0) return slugs;
-    } catch {
-      // try next candidate
-    }
-  }
-  console.warn('[sitemap] no publication slugs resolved — sitemap will omit article pages');
-  return [];
+async function fetchPublicationSlugs(): Promise<{ slug: string; hasEn: boolean }[]> {
+  // Published articles only (overrideAccess:false applies the read rule, which
+  // hides drafts). locale=all tells which articles have an English translation:
+  // Vietnamese-only articles are not served under /en (they 301 to the VI URL),
+  // so their /en/legal-insights URLs stay out of the sitemap.
+  const payload = await getPayload();
+  const result = await payload.find({
+    collection: 'publications',
+    locale: 'all',
+    depth: 0,
+    pagination: false,
+    overrideAccess: false,
+    select: { slug: true, title: true },
+  });
+  return result.docs
+    .filter((d) => Boolean(d.slug))
+    .map((d) => {
+      const title = d.title as unknown as { en?: string } | undefined;
+      return { slug: d.slug, hasEn: Boolean(title?.en?.trim()) };
+    });
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -98,17 +88,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Publication articles — single slug shared between VN/EN routes. The EN URL
   // is only emitted when the article actually has an English translation.
-  const pubSlugs = await fetchPublicationSlugs(siteUrl);
+  const pubSlugs = await fetchPublicationSlugs();
   for (const { slug, hasEn } of pubSlugs) {
+    // The six sample articles have older English URLs; use the one the page
+    // itself declares as canonical.
+    const enSlug = localizedPublicationSlug(slug, 'en');
     const alternates = {
       languages: {
         vi: `${siteUrl}/vi/bai-viet-chuyen-mon/${slug}`,
-        ...(hasEn ? { en: `${siteUrl}/en/legal-insights/${slug}` } : {}),
+        ...(hasEn ? { en: `${siteUrl}/en/legal-insights/${enSlug}` } : {}),
       },
     };
     entries.push({ url: `${siteUrl}/vi/bai-viet-chuyen-mon/${slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.6, alternates });
     if (hasEn) {
-      entries.push({ url: `${siteUrl}/en/legal-insights/${slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.6, alternates });
+      entries.push({ url: `${siteUrl}/en/legal-insights/${enSlug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.6, alternates });
     }
   }
 

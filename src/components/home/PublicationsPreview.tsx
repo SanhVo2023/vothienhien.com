@@ -3,9 +3,12 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
-import Image from 'next/image';
 import { IMAGES } from '@/lib/images';
+import SiteImage from '@/components/SiteImage';
 import SectionHeading from '@/components/ui/SectionHeading';
+import { canonicalPublicationSlug } from '@/lib/publication-slugs';
+import type { PublicationCard } from '@/lib/publication-cards';
+import { articleThumbForSlug } from '@/lib/article-thumbs';
 
 const cardVariants = {
   // Reduced travel + stagger so the entrance reads as a smooth fade rather
@@ -38,17 +41,52 @@ const TEASER_SLUGS = [
   { vi: 'quyen-loi-nguoi-lao-dong-nghi-viec', en: 'employee-rights-termination' },
 ] as const;
 
-export default function PublicationsPreview() {
+type TeaserCard = {
+  category: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  slug: string;
+  /** CMS featuredImage URL; the July picture below is used when it is missing. */
+  image?: string;
+  fallback: { src: string; alt: string };
+};
+
+export default function PublicationsPreview({
+  publishedDates,
+  latest,
+}: {
+  /** Display date of every article the CMS has published in this locale, by canonical slug. */
+  publishedDates: Record<string, string>;
+  /** Newest published articles, used to fill slots left by unpublished samples. */
+  latest: PublicationCard[];
+}) {
   const t = useTranslations('publications');
   const ts = useTranslations('sections');
   const tc = useTranslations('common');
   const locale = useLocale() === 'en' ? 'en' : 'vi';
 
-  const articles = [
-    { category: t('category1'), title: t('title1'), excerpt: t('excerpt1'), date: t('date1'), slug: TEASER_SLUGS[0][locale] },
-    { category: t('category2'), title: t('title2'), excerpt: t('excerpt2'), date: t('date2'), slug: TEASER_SLUGS[1][locale] },
-    { category: t('category3'), title: t('title3'), excerpt: t('excerpt3'), date: t('date3'), slug: TEASER_SLUGS[2][locale] },
+  const samples: TeaserCard[] = [
+    { category: t('category1'), title: t('title1'), excerpt: t('excerpt1'), date: t('date1'), slug: TEASER_SLUGS[0][locale], fallback: { src: articleImages[0].cdn, alt: articleImages[0].alt } },
+    { category: t('category2'), title: t('title2'), excerpt: t('excerpt2'), date: t('date2'), slug: TEASER_SLUGS[1][locale], fallback: { src: articleImages[1].cdn, alt: articleImages[1].alt } },
+    { category: t('category3'), title: t('title3'), excerpt: t('excerpt3'), date: t('date3'), slug: TEASER_SLUGS[2][locale], fallback: { src: articleImages[2].cdn, alt: articleImages[2].alt } },
   ];
+  // The July sample cards stay while the CMS has them published; an
+  // unpublished one gives its slot to the newest published article, so the
+  // home page never links to a draft (drafts answer 404).
+  // Sample cards take their date from the CMS record, so all cards share one format.
+  const articles = samples
+    .filter((a) => canonicalPublicationSlug(a.slug) in publishedDates)
+    .map((a) => ({ ...a, date: publishedDates[canonicalPublicationSlug(a.slug)] || a.date }));
+  const seen = new Set(articles.map((a) => canonicalPublicationSlug(a.slug)));
+  for (const card of latest) {
+    if (articles.length >= 3) break;
+    if (seen.has(canonicalPublicationSlug(card.slug))) continue;
+    seen.add(canonicalPublicationSlug(card.slug));
+    // Same per-article picture the listing page uses when the CMS has none.
+    articles.push({ ...card, fallback: articleThumbForSlug(card.slug, articles.length) });
+  }
+  if (articles.length === 0) return null;
 
   return (
     <section className="bg-surface py-20 md:py-28">
@@ -75,9 +113,11 @@ export default function PublicationsPreview() {
             >
               {/* Article image */}
               <div className="relative aspect-[16/10] lg:aspect-auto overflow-hidden img-zoom">
-                <Image
-                  src={articleImages[0].cdn}
-                  alt={articleImages[0].alt}
+                <SiteImage
+                  src={articles[0].image}
+                  alt={articles[0].image ? articles[0].title : articles[0].fallback.alt}
+                  fallbackSrc={articles[0].fallback.src}
+                  fallbackAlt={articles[0].fallback.alt}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(min-width: 1024px) 50vw, 100vw"
@@ -114,7 +154,7 @@ export default function PublicationsPreview() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {articles.slice(1).map((article, index) => (
               <Link
-                key={index + 1}
+                key={article.slug}
                 href={{ pathname: '/bai-viet-chuyen-mon/[slug]', params: { slug: article.slug } }}
                 className="group block"
               >
@@ -128,9 +168,11 @@ export default function PublicationsPreview() {
                 >
                   {/* Article image */}
                   <div className="relative aspect-[16/10] overflow-hidden img-zoom">
-                    <Image
-                      src={articleImages[index + 1].cdn}
-                      alt={articleImages[index + 1].alt}
+                    <SiteImage
+                      src={article.image}
+                      alt={article.image ? article.title : article.fallback.alt}
+                      fallbackSrc={article.fallback.src}
+                      fallbackAlt={article.fallback.alt}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(min-width: 768px) 50vw, 100vw"

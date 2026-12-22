@@ -1,74 +1,34 @@
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
+import Link from 'next/link';
+import { getPayload } from '@/lib/payload';
 
-// ── Password gate (internal staff only) ─────────────────────────────────────
-// Lightweight shared-password gate via an httpOnly cookie. Not full auth — it
-// keeps the operator guide off public eyes. Set HELP_PASSWORD in the env
-// (Vercel) to override the default below.
-const COOKIE = 'vth_help_auth';
-const PASSWORD = process.env.HELP_PASSWORD || 'ApoloVTH@2026';
-
-async function login(formData: FormData) {
-  'use server';
-  const pw = String(formData.get('password') || '').trim();
-  if (pw && pw === PASSWORD) {
-    const jar = await cookies();
-    jar.set(COOKIE, '1', {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-      path: '/',
-      maxAge: 60 * 60 * 8, // 8 hours
-    });
-    redirect('/admin/help');
-  }
-  redirect('/admin/help?e=1');
-}
-
-async function logout() {
-  'use server';
-  (await cookies()).delete(COOKIE);
-  redirect('/admin/help');
-}
-
-export default async function StaffHelpPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ e?: string }>;
-}) {
-  const authed = (await cookies()).get(COOKIE)?.value === '1';
-  const sp = await searchParams;
+// The guide shares the CMS session and account permissions.
+export default async function StaffHelpPage() {
+  const payload = await getPayload();
+  const { user } = await payload.auth({ headers: await headers(), canSetHeaders: false });
+  const authed = user?.role === 'admin' || user?.role === 'editor';
 
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      {authed ? <Guide /> : <Gate error={sp?.e === '1'} />}
+      {authed ? <Guide /> : <Gate />}
     </>
   );
 }
 
 // ── Gate screen ─────────────────────────────────────────────────────────────
-function Gate({ error }: { error: boolean }) {
+function Gate() {
   return (
     <main className="gate">
-      <form action={login} className="gate-card">
+      <div className="gate-card">
         <div className="gate-mark">VH</div>
         <h1 className="gate-title">Khu vực nội bộ</h1>
         <p className="gate-sub">
-          Trang hướng dẫn quản trị nội dung dành riêng cho nhân sự Apolo Lawyers.
-          Vui lòng nhập mật khẩu để tiếp tục.
+          Trang hướng dẫn quản trị nội dung dành riêng cho nhân sự Jurion &amp; Partners.
+          Vui lòng đăng nhập tài khoản CMS để tiếp tục.
         </p>
-        <input
-          type="password"
-          name="password"
-          placeholder="Mật khẩu nội bộ"
-          autoFocus
-          autoComplete="current-password"
-          className="gate-input"
-        />
-        {error && <p className="gate-error">Mật khẩu không đúng. Vui lòng thử lại.</p>}
-        <button type="submit" className="gate-btn">Truy cập hướng dẫn</button>
-      </form>
+        <Link href="/admin/login?redirect=%2Fadmin%2Fhelp" prefetch={false} className="gate-btn">Đăng nhập CMS</Link>
+      </div>
     </main>
   );
 }
@@ -98,9 +58,7 @@ function Guide() {
               <small>Hướng dẫn quản trị nội dung</small>
             </span>
           </div>
-          <form action={logout}>
-            <button type="submit" className="logout">Đăng xuất</button>
-          </form>
+          <Link href="/admin" prefetch={false} className="logout">Trang quản trị</Link>
         </div>
       </header>
 
@@ -141,9 +99,8 @@ function Guide() {
           </ul>
           <p>Nhập <b>email</b> và <b>mật khẩu</b> tài khoản quản trị của bạn, sau đó bấm <b>Login</b>.</p>
           <div className="callout warn">
-            <b>Lưu ý:</b> Nếu trang <code>/admin</code> báo lỗi “This page couldn’t load”, nghĩa là
-            cấu hình kết nối cơ sở dữ liệu trên máy chủ chưa đúng — báo cho bộ phận kỹ thuật
-            (xem tài liệu <code>DEPLOYMENT.md</code>).
+            <b>Lưu ý:</b> Nếu không mở được trang quản trị, hãy báo bộ phận kỹ thuật
+            kèm đường dẫn, thời điểm xảy ra lỗi và ảnh thông báo.
           </div>
         </Step>
 
@@ -169,7 +126,7 @@ function Guide() {
               <tr><td><b>Published Date</b><br /><i>Ngày đăng</i></td><td>—</td><td>Ngày đăng bài. Bài được sắp xếp mới → cũ theo trường này.</td></tr>
               <tr><td><b>Category</b><br /><i>Chuyên mục</i></td><td>—</td><td>Chọn 1 trong: <b>Analysis</b> (Phân tích), <b>Guide</b> (Hướng dẫn), <b>Commentary</b> (Bình luận), <b>Case Study</b> (Nghiên cứu vụ việc).</td></tr>
               <tr><td><b>Practice Area</b><br /><i>Lĩnh vực</i></td><td>—</td><td>Liên kết tới lĩnh vực hành nghề liên quan (tùy chọn).</td></tr>
-              <tr><td><b>Author</b><br /><i>Tác giả</i></td><td>—</td><td>Để mặc định <b>Apolo Editorial Team</b>. Chỉ chọn <b>Vo Thien Hien</b> nếu chính Luật sư là tác giả.</td></tr>
+              <tr><td><b>Author</b><br /><i>Tác giả</i></td><td>—</td><td>Để mặc định <b>Ban biên tập Jurion &amp; Partners</b> (tiếng Anh: Jurion &amp; Partners Editorial Team). Chỉ chọn <b>Vo Thien Hien</b> nếu chính Luật sư là tác giả.</td></tr>
               <tr><td><b>Featured Image</b><br /><i>Ảnh đại diện</i></td><td>—</td><td>Ảnh minh hoạ bài viết — xem Bước 5.</td></tr>
             </tbody>
           </table>
@@ -187,9 +144,9 @@ function Guide() {
           <ol>
             <li>Ở <b>góc trên</b> biểu mẫu có nút chuyển ngôn ngữ: <b>Tiếng Việt</b> / <b>English</b>.</li>
             <li>Chọn <b>Tiếng Việt</b> → nhập Tiêu đề, Nội dung, Tóm tắt bằng tiếng Việt.</li>
-            <li>Bấm <b>Save</b>.</li>
+            <li>Bấm <b>Save Draft</b> để lưu bản nháp riêng tư.</li>
             <li>Chuyển sang <b>English</b> → nhập lại Tiêu đề, Nội dung, Tóm tắt bằng tiếng Anh.</li>
-            <li>Bấm <b>Save</b> lần nữa.</li>
+            <li>Bấm <b>Save Draft</b> lần nữa.</li>
           </ol>
           <div className="callout">
             Các trường <b>Slug, Ngày đăng, Chuyên mục, Ảnh đại diện, Tác giả</b> dùng
@@ -206,11 +163,12 @@ function Guide() {
         </Step>
 
         <Step n={6} title="Lưu & xuất bản">
-          <p>Kiểm tra đã nhập <b>cả hai ngôn ngữ</b> + <b>Slug</b> + <b>Ngày đăng</b> + <b>Chuyên mục</b>, rồi bấm <b>Save</b>.</p>
+          <p>Kiểm tra nội dung pháp lý, nguồn và ảnh của <b>cả hai ngôn ngữ</b> cùng <b>Slug</b>, <b>Ngày đăng</b> và <b>Chuyên mục</b>, rồi bấm <b>Publish</b>.</p>
           <div className="callout tip">
-            <b>Bài hiện trên web khi nào?</b> Website tự làm mới <b>mỗi 1 giờ</b>. Sau khi
-            Save, bài mới sẽ tự xuất hiện trong vòng <b>tối đa 1 giờ</b> — không cần làm gì thêm.
-            Nếu cần <b>hiện ngay</b>, báo kỹ thuật bấm <b>Redeploy</b> trên Vercel.
+            <b>Save Draft</b> chỉ lưu bản nháp; bài đã xuất bản vẫn giữ nội dung cũ.
+            <b> Publish</b> đưa nội dung hiện tại lên web. Trạng thái xuất bản dùng chung
+            cho cả hai ngôn ngữ, vì vậy hãy duyệt cả hai trước khi đăng.
+            Các bài cũ được nhập dưới dạng nháp và cần được rà soát trước khi xuất bản.
           </div>
         </Step>
 
@@ -228,8 +186,9 @@ function Guide() {
         <section className="block" id="sua-go">
           <h2>Sửa hoặc gỡ bài</h2>
           <ul>
-            <li><b>Sửa:</b> vào <b>Publications</b> → bấm vào bài → chỉnh sửa → <b>Save</b> (chờ tối đa 1 giờ để cập nhật).</li>
-            <li><b>Gỡ:</b> mở bài → bấm <b>Delete</b> ở góc trên. Bài sẽ biến mất khỏi website và sitemap trong chu kỳ làm mới kế tiếp.</li>
+            <li><b>Sửa:</b> vào <b>Publications</b> → mở bài → chỉnh sửa → <b>Save Draft</b>. Sau khi duyệt, bấm <b>Publish</b> và kiểm tra trang công khai.</li>
+            <li><b>Gỡ tạm thời:</b> chọn <b>Unpublish</b>. Bài và lịch sử chỉnh sửa vẫn được giữ; kiểm tra danh sách và đường dẫn cũ ở cả hai ngôn ngữ.</li>
+            <li><b>Xóa:</b> chỉ dùng <b>Delete</b> khi thực sự cần xóa bản ghi. Dùng mục <b>Versions</b> để xem lịch sử trước khi quyết định.</li>
           </ul>
         </section>
 
@@ -245,7 +204,7 @@ function Guide() {
           </ul>
           <div className="callout">
             Các trường có biểu tượng ngôn ngữ là <b>song ngữ</b> — nhớ điền cả Tiếng Việt và English
-            (xem Bước 4). Sau khi <b>Save</b>, thay đổi hiện trên web trong vòng tối đa 1 giờ.
+            (xem Bước 4). Sau khi <b>Save</b> thành công, tải lại trang công khai để kiểm tra thay đổi.
           </div>
         </section>
 
@@ -255,7 +214,7 @@ function Guide() {
             <li>Dùng <b>tiêu đề phụ (heading)</b> cho từng mục, <b>danh sách</b> cho các ý liệt kê, <b>in đậm</b> cho ý chính.</li>
             <li>Bài phân tích chuyên sâu nên có <b>tối thiểu 5 căn cứ pháp lý</b> (điều luật, nghị định...).</li>
             <li>Khi dẫn nguồn, chỉ liên kết tới trang chính phủ: <code>*.gov.vn</code> hoặc <code>vbpl.vn</code>.</li>
-            <li>Liên kết nội bộ: nội dung tiếng Việt → <code>apolo.com.vn</code>; tiếng Anh → <code>apololawyers.com</code>.</li>
+            <li>Liên kết nội bộ: nội dung tiếng Việt → <code>jurion.com.vn</code>; tiếng Anh → <code>jurionpartners.com</code>.</li>
             <li><b>Tóm tắt (Excerpt)</b> nên hấp dẫn, đủ ý — đây chính là đoạn mô tả hiển thị trên Google.</li>
           </ul>
         </section>
@@ -269,9 +228,9 @@ function Guide() {
             <li><b>Excerpt</b> — 1–2 câu, cả hai ngôn ngữ</li>
             <li><b>Published Date</b> — đặt đúng ngày</li>
             <li><b>Category</b> — đã chọn chuyên mục</li>
-            <li><b>Author</b> — Apolo Editorial Team (mặc định) hoặc Vo Thien Hien</li>
+            <li><b>Author</b> — Ban biên tập Jurion &amp; Partners (mặc định) hoặc Vo Thien Hien</li>
             <li><b>Featured Image</b> — đã tải ảnh ngang chất lượng tốt</li>
-            <li>Đã bấm <b>Save</b> và kiểm tra bài hiển thị</li>
+            <li>Đã bấm <b>Publish</b> và kiểm tra bài hiển thị ở cả hai ngôn ngữ</li>
           </ul>
         </section>
 
@@ -279,18 +238,18 @@ function Guide() {
           <h2>Xử lý sự cố thường gặp</h2>
           <div className="faq">
             <p className="q">Trang <code>/admin</code> báo lỗi “A server error occurred”.</p>
-            <p>Máy chủ chưa kết nối được cơ sở dữ liệu — báo kỹ thuật kiểm tra biến môi trường
-              <code>DATABASE_URI</code> / <code>PAYLOAD_SECRET</code> trên Vercel rồi Redeploy.</p>
-            <p className="q">Đã Save nhưng bài chưa hiện trên web.</p>
-            <p>Website làm mới mỗi 1 giờ — hãy đợi tối đa 60 phút, hoặc nhờ kỹ thuật bấm Redeploy để hiện ngay.</p>
+            <p>Báo kỹ thuật kèm đường dẫn trang, thời điểm xảy ra lỗi và thao tác vừa thực hiện.
+              Không gửi mật khẩu qua tin nhắn.</p>
+            <p className="q">Đã lưu nhưng bài chưa hiện trên web.</p>
+            <p><b>Save Draft</b> giữ nội dung riêng tư. Kiểm tra trạng thái và chỉ bấm <b>Publish</b> sau khi đã duyệt. Nếu đã xuất bản mà chưa thấy bài, báo kỹ thuật kèm đường dẫn.</p>
             <p className="q">Bài hiện sai ngôn ngữ / thiếu một ngôn ngữ.</p>
             <p>Kiểm tra lại đã nhập đủ Title + Content + Excerpt ở <b>cả</b> Tiếng Việt và English (Bước 4).</p>
           </div>
         </section>
 
         <footer className="foot">
-          <p>Tài liệu nội bộ — Apolo Lawyers · vothienhien.com</p>
-          <p className="muted">Cập nhật 2026-05-29 · Phù hợp với cấu hình CMS hiện tại.</p>
+          <p>Tài liệu nội bộ — Jurion &amp; Partners · vothienhien.com</p>
+          <p className="muted">Cập nhật 2026-10-19.</p>
         </footer>
       </main>
     </div>
