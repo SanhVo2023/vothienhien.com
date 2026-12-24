@@ -5,15 +5,16 @@
 
 export const IMAGES = {
 // 24/12/2026: AI likenesses of Mr Hiển replaced (his 10/12 email: no AI images of him).
-  // Home hero: his real photo career/06 (Jurion office).
+  // Home hero: his real photo career/09 (standing at the lawyer's bench in a
+  // courtroom). career/06 (office sofa) was used first; too casual for the hero.
   heroPortrait: {
     id: "hero-portrait",
     name: "Homepage Hero Portrait",
     category: "hero",
-    cdn: "/images/career/06.webp",
+    cdn: "/images/career/09.webp",
     local: "/images/hero/hero-portrait.webp",
-    src: "/images/career/06.webp",
-    alt: "Luật sư Võ Thiện Hiển tại văn phòng Jurion & Partners",
+    src: "/images/career/09.webp",
+    alt: "Luật sư Võ Thiện Hiển tại bàn luật sư trong phòng xử án",
     width: 1920,
     aspect: "16:9",
   },

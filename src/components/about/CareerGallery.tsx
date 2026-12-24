@@ -35,13 +35,13 @@ type Moment = {
 const MOMENTS: Moment[] = [
   // 23/12/2026: tile 1 was an AI image (hien-contract-review) with an "APOLO
   // LAWYERS" wall sign and a generator watermark. Replaced by his real photo
-  // outside a courthouse (career/16). career/08 was tried first, but it is the
-  // same court session as tile 3 and sat beside it.
+  // outside a courthouse (career/16).
   { id: 1, image: '/images/career/16.webp', vi: 'Trước trụ sở Tòa án', en: 'Outside the Courthouse', pos: 'center 62%' },
   { id: 2, image: '/images/career/07.webp', vi: 'Trung tâm Trọng tài Quốc tế Việt Nam (VIAC)', en: 'Vietnam International Arbitration Centre (VIAC)', pos: 'center 30%' },
-  // 24/12/2026: tile 3 is his real photo (career/09). The former file
-  // (legacy/hien-court-luxury) was an AI edit of it with a generated courtroom.
-  { id: 3, image: '/images/career/09.webp', vi: 'Tại phiên tòa', en: 'At a Court Hearing', pos: 'center 32%' },
+  // 24/12/2026: tile 3 is his real photo career/08 (same hearing as career/09,
+  // which is now the home hero). The former file (legacy/hien-court-luxury)
+  // was an AI edit of career/09 with a generated courtroom.
+  { id: 3, image: '/images/career/08.webp', vi: 'Tại phiên tòa', en: 'At a Court Hearing', pos: 'center 32%' },
   { id: 4, image: '/images/career/12.webp', vi: 'Diễn đàn M&A Việt Nam', en: 'Vietnam M&A Forum', pos: 'center 26%' },
   { id: 5, image: '/images/career/05.webp', vi: 'Tại bàn làm việc', en: 'At His Desk', pos: 'center 38%' },
   { id: 6, image: '/images/career/18.webp', vi: 'Văn phòng Jurion & Partners', en: 'Jurion & Partners Office', pos: 'center 36%' },
