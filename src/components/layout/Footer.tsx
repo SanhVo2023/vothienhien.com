@@ -8,6 +8,7 @@ import {
   CALL_CENTER,
   CALL_CENTER_WA,
   CALL_CENTER_E164,
+  ZALO_OA_URL,
   HEAD_OFFICE,
   PERSONAL_CONTACT,
   contactLabels,
@@ -72,14 +73,11 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
             {/* flex-wrap: on narrow columns the name moves under the logo
                 instead of breaking across lines. */}
             <div className="flex flex-wrap items-center gap-3">
-              {/* Official Jurion & Partners logo, file 06 (transparent; crop and
-                  scale only), as in the header. File 04 carries its own pure-black
-                  ground, which showed as a box on this #0a0a0a footer (23/12/2026;
-                  same change as lawyer.id.vn and law.org.vn). */}
+              {/* Official Jurion & Partners logo for dark grounds (24/12/2026): the 01/04/05 artwork as a transparent web file, taken from jurion.com.vn's own web logo (its footer logo file, the same artwork as its dark header) (Mr Hiển, 22/11: "Bố trí logo tương tự website jurion.com.vn"; 01 navy, 04 black, 05 light navy). Margin trimmed only. Same file as the header. */}
               <Image
-                src="/asset/jurion/jurion-logo-transparent.webp"
+                src="/asset/jurion/jurion-logo-dark.webp"
                 alt="Jurion & Partners"
-                width={125}
+                width={128}
                 height={32}
                 className="h-8 w-auto"
               />
@@ -287,6 +285,28 @@ export default function Footer({ locale, data }: { locale: string; data?: Footer
                   className="transition-colors hover:text-accent"
                 >
                   WhatsApp
+                </a>
+              </div>
+
+              {/* Zalo OA (shared contact, Jurion & Partners standard 24/11/2026) */}
+              <div className="flex gap-3">
+                <svg
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent/60"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                </svg>
+                <a
+                  href={ZALO_OA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-accent"
+                >
+                  Zalo OA
                 </a>
               </div>
             </div>

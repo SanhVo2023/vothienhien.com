@@ -17,7 +17,7 @@ import { IMAGES } from '@/lib/images';
 import { practiceFallbackForSlug } from '@/lib/article-thumbs';
 import { siteImageSource } from '@/lib/cms-image';
 import { getPayload } from '@/lib/payload';
-import { SHORT_NAME_VN, SHORT_NAME_EN, parentBrandUrl, EDITORIAL_TEAM } from '@/lib/address';
+import { SHORT_NAME_VN, SHORT_NAME_EN, parentBrandUrl, EDITORIAL_TEAM, EDITORIAL_EMAIL } from '@/lib/address';
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -681,6 +681,13 @@ export default async function PublicationDetailPage({ params }: Props) {
               <p className="text-accent text-sm font-medium mt-1">
                 {isVi ? 'Công ty Luật Jurion & Partners' : 'Jurion & Partners'}
               </p>
+              {/* Editorial team email, per the 22/11/2026 brief (R55). */}
+              <a
+                href={`mailto:${EDITORIAL_EMAIL}`}
+                className="mt-1 inline-block text-sm text-text-secondary hover:text-accent transition-colors"
+              >
+                {EDITORIAL_EMAIL}
+              </a>
               <p className="text-text-secondary text-sm mt-3 leading-relaxed">
                 {isVi
                   ? 'Bài viết được biên soạn bởi Ban biên tập Jurion & Partners — gồm các luật sư cộng sự và chuyên gia nội dung, được Luật sư Điều hành Võ Thiện Hiển thẩm định nội dung pháp lý trước khi đăng tải.'

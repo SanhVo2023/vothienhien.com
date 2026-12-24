@@ -159,8 +159,12 @@ export default async function LawyerProfilePage({ params }: Props) {
             <div className="absolute -inset-3 border border-accent/30" aria-hidden="true" />
             <div className="absolute -bottom-4 -right-4 h-24 w-24 border-b-2 border-r-2 border-accent" aria-hidden="true" />
             <div className="relative aspect-[4/5] overflow-hidden">
+              {/* 24/12/2026: his real photo (career/01). The former file
+                  (legacy/hien-about-indoor) was an AI edit of this photo with a
+                  generated bookcase behind him (Mr Hiển, 10/12: no AI-edited
+                  photos of him). */}
               <Image
-                src="/images/legacy/hien-about-indoor-371d154d.webp"
+                src="/images/career/01.webp"
                 alt={isVi ? 'Luật sư Võ Thiện Hiển' : 'Attorney Vo Thien Hien'}
                 fill
                 priority
