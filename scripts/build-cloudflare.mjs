@@ -1,6 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 
@@ -24,37 +23,6 @@ if (environment === 'production') {
 const config = JSON.parse(readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'))
 const vars = environment ? config.env[environment].vars : config.vars
 const env = { ...process.env, ...vars, CLOUDFLARE_REMOTE: 'false', CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false' }
-// Workers Builds (Linux): @swc/core 1.16 (pulled in by the next-intl plugin) unpacks its native addon
-// into a cache dir and refuses any dir with an ancestor writable by group/others unless that ancestor
-// is a root-owned sticky dir. On the build machine both $HOME/.cache and /tmp fail that check, so pick
-// the first candidate whose whole ancestor chain passes it and point SWC_NATIVE_BINDING_CACHE there.
-if (process.platform === 'linux' && !process.env.SWC_NATIVE_BINDING_CACHE) {
-  const uid = process.getuid?.()
-  const safeChain = (dir) => {
-    for (let d = path.resolve(dir); ; d = path.dirname(d)) {
-      let s
-      try { s = statSync(d) } catch { return false }
-      const others = s.mode & 0o022, sticky = s.mode & 0o1000
-      if (s.uid !== uid && s.uid !== 0) return false
-      if (others && !(sticky && s.uid === 0)) return false
-      if (path.dirname(d) === d) return true
-    }
-  }
-  const candidates = [process.env.HOME, '/root', root, path.join(root, 'node_modules'), '/var/tmp', '/dev/shm', tmpdir()].filter(Boolean)
-  const chosen = candidates.find((d) => existsSync(d) && safeChain(d))
-  if (chosen) {
-    const cache = path.join(chosen, '.swc-native-cache')
-    mkdirSync(cache, { recursive: true, mode: 0o700 })
-    env.SWC_NATIVE_BINDING_CACHE = cache
-    console.log('SWC native cache: ' + cache)
-  } else {
-    console.log('SWC native cache: no safe candidate. uid=' + uid)
-    for (const d of ['/', '/opt', '/opt/buildhome', root, '/tmp', '/var/tmp', '/root', '/dev/shm']) {
-      try { const s = statSync(d); console.log('  ' + d + ' mode=' + (s.mode & 0o7777).toString(8) + ' uid=' + s.uid) } catch { console.log('  ' + d + ' (missing)') }
-    }
-  }
-}
-if (!environment && process.env.NEXT_PUBLIC_SITE_URL) env.NEXT_PUBLIC_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
 const adapterDir = path.join(root, 'node_modules/@opennextjs/cloudflare')
 const adapter = JSON.parse(readFileSync(path.join(adapterDir, 'package.json'), 'utf8'))
 const command = path.join(adapterDir, adapter.bin['opennextjs-cloudflare'])
