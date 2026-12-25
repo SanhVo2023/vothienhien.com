@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 
@@ -23,6 +24,10 @@ if (environment === 'production') {
 const config = JSON.parse(readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'))
 const vars = environment ? config.env[environment].vars : config.vars
 const env = { ...process.env, ...vars, CLOUDFLARE_REMOTE: 'false', CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false' }
+// Workers Builds (Linux): @swc/core 1.16's native addon refuses the default user cache root
+// (/opt/buildhome/.cache, whose parent is writable by another user). /tmp carries the sticky bit it
+// requires, so point XDG_CACHE_HOME there unless the environment already set one.
+if (process.platform === 'linux' && !process.env.XDG_CACHE_HOME) env.XDG_CACHE_HOME = path.join(tmpdir(), 'xdg-cache')
 if (!environment && process.env.NEXT_PUBLIC_SITE_URL) env.NEXT_PUBLIC_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
 const adapterDir = path.join(root, 'node_modules/@opennextjs/cloudflare')
 const adapter = JSON.parse(readFileSync(path.join(adapterDir, 'package.json'), 'utf8'))
