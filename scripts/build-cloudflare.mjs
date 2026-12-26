@@ -23,6 +23,7 @@ if (environment === 'production') {
 const config = JSON.parse(readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'))
 const vars = environment ? config.env[environment].vars : config.vars
 const env = { ...process.env, ...vars, CLOUDFLARE_REMOTE: 'false', CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false' }
+if (!environment && process.env.NEXT_PUBLIC_SITE_URL) env.NEXT_PUBLIC_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
 const adapterDir = path.join(root, 'node_modules/@opennextjs/cloudflare')
 const adapter = JSON.parse(readFileSync(path.join(adapterDir, 'package.json'), 'utf8'))
 const command = path.join(adapterDir, adapter.bin['opennextjs-cloudflare'])
