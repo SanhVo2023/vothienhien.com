@@ -71,6 +71,9 @@ export default buildConfig({
   email: cloudflareCMSEmail({ binding: bindings.EMAIL, from: bindings.EMAIL_FROM, name: 'Vo Thien Hien' }),
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   secret: process.env.PAYLOAD_SECRET,
+  // Cloudflare Workers rejects PBKDF2 above 100,000 iterations. Payload 3.93+ supports this natively
+  // (hash prefix pbkdf2-sha256-100k-v1:), replacing the node_modules patch used up to 3.91.
+  auth: { passwordHashIterations: 100000 },
   cors: ADMIN_ORIGINS,
   csrf: ADMIN_ORIGINS,
 
